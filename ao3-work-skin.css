@@ -913,3 +913,52 @@
 .ygo-gold .ygo-zone { border-color: #e8c25a; background: rgba(255, 232, 170, 0.18); }
 .ygo-ring-purple { box-shadow: 0 0 0 0.2em #b06ad9, 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
 .ygo-ring-gold { box-shadow: 0 0 0 0.2em #e0b040, 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
+
+/* =====================================================================
+   19. FICTION.LIVE
+   The same stylesheet works on fiction.live: paste it into your story's
+   CSS page (your story's address with /css at the end; scripting must
+   be on in Story Settings). Use the builder's "Copy the story CSS",
+   which leaves out these comments: fiction.live mangles anything in
+   them that looks like HTML. Fiction.live's editor breaks tables apart,
+   so a board made for fiction.live builds the field from divs instead,
+   and has ygo-fl on the board:
+     <div class="ygo-duel ygo-fl"> ...
+     <div class="ygo-field"><div class="ygo-row ygo-opp"><div class="ygo-cell"> ...
+   Any part that holds other parts (like the ATK/DEF strip, or a pop-up
+   holding its picture) is a div there too, since the editor splits a
+   span that holds other spans. So are the cards in a hand: the editor
+   merges identical spans that sit side by side into one.
+   When an update is posted, fiction.live puts every picture in a
+   <figure> of its own and drops its alt and width. These rules make
+   that version look the same as the table.
+   ===================================================================== */
+/* A row of 7 zones, all the same width, centred top to bottom like table cells. */
+.ygo-row { display: flex; align-items: center; }
+.ygo-cell { flex: 1 1 0; min-width: 0; padding: 0.35em 0.2em; text-align: center; }
+.ygo-mid .ygo-cell { padding-top: 0.7em; padding-bottom: 0.7em; }
+/* Pop-ups in the right-hand columns open on the left (as in section 13). */
+.ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell .ygo-pop { right: auto; left: 0.8em; }
+/* Posting drops each picture's alt text, so a picture card carries its
+   name in a hidden strip (for loading the board back into the builder). */
+.ygo-duel .ygo-fl-name { display: none; }
+/* The editor wraps loose text and small parts in paragraphs. These make
+   the paragraphs invisible to the layout, so the parts sit as if the
+   paragraph wasn't there. */
+.ygo-fl p { display: contents; }
+/* Fiction.live centres each <figure> as a table with space around it,
+   and puts space above and below each picture. Undo both, so pictures
+   fill their card, pop-up or tile as they do on AO3. (Repeating
+   ygo-fl makes these rules outrank fiction.live's own.) */
+.ygo-duel.ygo-fl figure { display: block; width: auto; margin: 0; padding: 0; text-align: inherit; }
+.ygo-duel.ygo-fl.ygo-fl img { margin: 0; max-width: 100%; }
+.ygo-mini-pic figure { height: 100%; }
+/* ...but a Defense Position picture keeps the margins that centre it
+   once it's turned (section 13). */
+.ygo-duel.ygo-fl .ygo-def.ygo-pic img { margin: -15.625% 0 0 15.625%; }
+/* Fiction.live runs a story's CSS through an HTML cleaner that turns
+   ">" into "&gt;", so its copy of this stylesheet (from the builder)
+   has no comments and no ">". There, section 13's turned picture for a
+   Defense Position card reaches every picture inside the card, so keep
+   the pop-up's and the info panel's pictures upright. */
+.ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
