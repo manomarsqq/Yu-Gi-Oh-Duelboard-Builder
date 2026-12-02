@@ -1,6 +1,6 @@
 # Duel Board Builder
 
-Make Yu-Gi-Oh! duel boards for your AO3 fic by clicking and typing — no code to write.
+Make Yu-Gi-Oh! duel boards for your AO3 or fiction.live story by clicking and typing — no code to write.
 
 **Open the builder:**
 
@@ -14,19 +14,28 @@ Make Yu-Gi-Oh! duel boards for your AO3 fic by clicking and typing — no code t
 - **Graveyard and Extra Deck lists:** readers point at or tap a Graveyard or Extra Deck to see the cards in it, with pictures. A Graveyard lists its newest card first; for an Extra Deck you list only the cards readers should know about.
 - Real card pictures: on the field, as a pop-up when a reader points at a card, or in the info panel. The builder checks each picture link and explains what's wrong with a bad one.
 - Pointing at a card can swap the info panel to that card's details.
-- **Copy board code** gives you HTML to paste into your chapter (in AO3's HTML mode). Paste a board back in to keep editing it next turn.
+- **Copy board code** gives you HTML to paste into your chapter (in AO3's HTML mode, or fiction.live's Source view). Paste a board back in to keep editing it next turn.
+- **Where you're posting** (AO3 or Fiction.live) at the top of the builder changes the board code and the steps to suit that site.
 
 ## Using it on AO3
 
 1. **Once per work:** copy the Work Skin (the button in the builder, or `ao3-work-skin.css`), create it under *Dashboard → Skins → My Work Skins → Create Work Skin*, and select it on your work's Edit page.
 2. Build your board, press **Copy board code**, and paste it into your chapter with the editor in **HTML** mode.
 
+## Using it on fiction.live
+
+1. Set **Where you're posting** to **Fiction.live** in the builder.
+2. **Once per story:** turn on **scripting** in your story's Story Settings (fiction.live only uses a story's CSS while it's on). Open your story's CSS page by adding `/css` to the end of the story's address, press **Copy the story CSS** in the builder, and paste it into the box. It saves by itself.
+3. Build your board, press **Copy board code**, click **Source** in the update editor's toolbar, paste, click **Source** again, and post the update.
+
+Fiction.live's editor breaks tables apart and cleans HTML out of a story's CSS, so its board code builds the field from divs and its stylesheet has no comments. Use the builder's fiction.live versions rather than the AO3 ones.
+
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The builder. Everything it needs is inside this one file. |
-| `ao3-work-skin.css` | The AO3 Work Skin, with comments explaining every part. |
+| `ao3-work-skin.css` | The AO3 Work Skin, with comments explaining every part. The builder makes fiction.live's copy from it. |
 | `duel-board-template.html` | A hand-written, commented example board, for anyone who wants to edit the HTML directly. |
 
 ## Pictures

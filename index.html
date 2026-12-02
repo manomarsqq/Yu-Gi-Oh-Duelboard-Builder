@@ -1183,13 +1183,62 @@ details[open] summary { margin-bottom: 8px; }
 .ygo-gold .ygo-zone { border-color: #e8c25a; background: rgba(255, 232, 170, 0.18); }
 .ygo-ring-purple { box-shadow: 0 0 0 0.2em #b06ad9, 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
 .ygo-ring-gold { box-shadow: 0 0 0 0.2em #e0b040, 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
+
+/* =====================================================================
+   19. FICTION.LIVE
+   The same stylesheet works on fiction.live: paste it into your story's
+   CSS page (your story's address with /css at the end; scripting must
+   be on in Story Settings). Use the builder's "Copy the story CSS",
+   which leaves out these comments: fiction.live mangles anything in
+   them that looks like HTML. Fiction.live's editor breaks tables apart,
+   so a board made for fiction.live builds the field from divs instead,
+   and has ygo-fl on the board:
+     <div class="ygo-duel ygo-fl"> ...
+     <div class="ygo-field"><div class="ygo-row ygo-opp"><div class="ygo-cell"> ...
+   Any part that holds other parts (like the ATK/DEF strip, or a pop-up
+   holding its picture) is a div there too, since the editor splits a
+   span that holds other spans. So are the cards in a hand: the editor
+   merges identical spans that sit side by side into one.
+   When an update is posted, fiction.live puts every picture in a
+   <figure> of its own and drops its alt and width. These rules make
+   that version look the same as the table.
+   ===================================================================== */
+/* A row of 7 zones, all the same width, centred top to bottom like table cells. */
+.ygo-row { display: flex; align-items: center; }
+.ygo-cell { flex: 1 1 0; min-width: 0; padding: 0.35em 0.2em; text-align: center; }
+.ygo-mid .ygo-cell { padding-top: 0.7em; padding-bottom: 0.7em; }
+/* Pop-ups in the right-hand columns open on the left (as in section 13). */
+.ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell .ygo-pop { right: auto; left: 0.8em; }
+/* Posting drops each picture's alt text, so a picture card carries its
+   name in a hidden strip (for loading the board back into the builder). */
+.ygo-duel .ygo-fl-name { display: none; }
+/* The editor wraps loose text and small parts in paragraphs. These make
+   the paragraphs invisible to the layout, so the parts sit as if the
+   paragraph wasn't there. */
+.ygo-fl p { display: contents; }
+/* Fiction.live centres each <figure> as a table with space around it,
+   and puts space above and below each picture. Undo both, so pictures
+   fill their card, pop-up or tile as they do on AO3. (Repeating
+   ygo-fl makes these rules outrank fiction.live's own.) */
+.ygo-duel.ygo-fl figure { display: block; width: auto; margin: 0; padding: 0; text-align: inherit; }
+.ygo-duel.ygo-fl.ygo-fl img { margin: 0; max-width: 100%; }
+.ygo-mini-pic figure { height: 100%; }
+/* ...but a Defense Position picture keeps the margins that centre it
+   once it's turned (section 13). */
+.ygo-duel.ygo-fl .ygo-def.ygo-pic img { margin: -15.625% 0 0 15.625%; }
+/* Fiction.live runs a story's CSS through an HTML cleaner that turns
+   ">" into "&gt;", so its copy of this stylesheet (from the builder)
+   has no comments and no ">". There, section 13's turned picture for a
+   Defense Position card reaches every picture inside the card, so keep
+   the pop-up's and the info panel's pictures upright. */
+.ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
 </script>
 
 <div class="page">
   <header class="top">
     <div>
       <h1>Duel Board <span>Builder</span></h1>
-      <p>Build a Yu-Gi-Oh! duel board for your AO3 fic by clicking and typing. No code to write: copy the result into your chapter.</p>
+      <p>Build a Yu-Gi-Oh! duel board for your AO3 or fiction.live story by clicking and typing. No code to write: copy the result into your chapter.</p>
     </div>
     <div class="top-actions">
       <button type="button" class="btn-ghost" id="example-btn">Load the example duel</button>
@@ -1198,15 +1247,26 @@ details[open] summary { margin-bottom: 8px; }
   </header>
 
   <section class="panel" aria-labelledby="skin-h">
-    <h2 id="skin-h"><span class="step-no">1</span> Install the Work Skin (once)</h2>
+    <h2 id="skin-h"><span class="step-no">1</span> <span class="site-ao3">Install the Work Skin (once)</span><span class="site-fl">Add the story CSS (once)</span></h2>
+    <div class="field"><span class="legend">Where you’re posting</span>
+      <div class="seg" role="radiogroup" aria-label="Where you’re posting">
+        <label><input type="radio" name="site" id="site-ao3" value="ao3"><span>AO3</span></label>
+        <label><input type="radio" name="site" id="site-fl" value="fl"><span>Fiction.live</span></label>
+      </div>
+    </div>
     <div class="skin-step">
-      <ol>
+      <ol class="site-ao3">
         <li>On AO3, go to <b>Dashboard → Skins → My Work Skins → Create Work Skin</b>.</li>
         <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
         <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
       </ol>
+      <ol class="site-fl">
+        <li>In your story's <b>Story Settings</b>, turn on <b>scripting</b>. Fiction.live only uses a story's CSS while scripting is on.</li>
+        <li>Open your story's CSS page: add <b>/css</b> to the end of the story's address, like <b>fiction.live/stories/Your-Story/abc123/css</b>.</li>
+        <li>Paste the stylesheet into the <b>css</b> box. It saves by itself.</li>
+      </ol>
       <div class="actions">
-        <button type="button" class="btn" id="copy-skin">Copy the Work Skin</button>
+        <button type="button" class="btn" id="copy-skin"><span class="site-ao3">Copy the Work Skin</span><span class="site-fl">Copy the story CSS</span></button>
         <span class="status" id="skin-status" aria-live="polite"></span>
       </div>
     </div>
@@ -1296,9 +1356,13 @@ details[open] summary { margin-bottom: 8px; }
 
     <section class="panel code-panel" aria-labelledby="code-h">
       <h2 id="code-h"><span class="step-no">3</span> Copy into your chapter</h2>
-      <ol>
+      <ol class="site-ao3">
         <li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li>
         <li>Paste the board where you want it in the story, then preview or post.</li>
+      </ol>
+      <ol class="site-fl">
+        <li>In the update box under your story, click <b>Source</b> in the editor's toolbar.</li>
+        <li>Paste the board, click <b>Source</b> again, then post the update.</li>
       </ol>
       <div class="code-bar">
         <button type="button" class="btn" id="copy-board">Copy board code</button>
@@ -1750,7 +1814,7 @@ details[open] summary { margin-bottom: 8px; }
   function parseRows(s, trs, rowNums) {
     rowNums.forEach(function (r, i) {
       if (!trs[i]) return;
-      var cells = trs[i].querySelectorAll(":scope > td");
+      var cells = trs[i].querySelectorAll(":scope > td, :scope > .ygo-cell");
       for (var c = 0; c < 7 && c < cells.length; c++) {
         var td = cells[c], role = LAYOUT[r][c], k = r + "-" + c;
         if (role === "blank") continue;
@@ -1766,7 +1830,7 @@ details[open] summary { margin-bottom: 8px; }
     var doc = new DOMParser().parseFromString(html, "text/html");
     var duel = doc.querySelector(".ygo-duel");
     var main = duel ? duel.querySelector(".ygo-field:not(.ygo-field-p2)") : null;
-    var rows = main ? main.querySelectorAll("tr") : [];
+    var rows = main ? main.querySelectorAll("tr, .ygo-row") : [];
     if (!duel || rows.length < 5) throw new Error("not a board");
     var s = emptyState(), cl = duel.classList;
     s.mode = cl.contains("ygo-ffa") ? "ffa" : cl.contains("ygo-tag-split") ? "split" : cl.contains("ygo-tag-shared") ? "shared" : "single";
@@ -1800,14 +1864,72 @@ details[open] summary { margin-bottom: 8px; }
     });
     parseRows(s, rows, MAIN_ROWS);
     var mats = duel.querySelectorAll(".ygo-field-p2");
-    if (mats[0]) parseRows(s, mats[0].querySelectorAll("tr"), PARTNER_ROWS.opp2);
-    if (mats[1]) parseRows(s, mats[1].querySelectorAll("tr"), PARTNER_ROWS.me2);
+    if (mats[0]) parseRows(s, mats[0].querySelectorAll("tr, .ygo-row"), PARTNER_ROWS.opp2);
+    if (mats[1]) parseRows(s, mats[1].querySelectorAll("tr, .ygo-row"), PARTNER_ROWS.me2);
     var spot = null;
     Array.prototype.forEach.call(duel.querySelectorAll(".ygo-spot"), function (el) { if (!spot && !el.classList.contains("ygo-hover")) spot = el; });
     s.showInfo = !!spot;
     var g = glowCard(s);
     if (g && spot) fillFromSpot(g, spot);
     return s;
+  }
+
+  /* ---------- Fiction.live ---------- */
+  /* Fiction.live's editor (CKEditor) squashes the parts of a card together inside a table cell,
+     and breaks apart a span that holds other spans. So a board for fiction.live builds the field
+     from divs (ygo-row, ygo-cell) and turns every span that holds other parts into a div.
+     ygo-fl on the board switches on the matching rules (section 19 of the Work Skin). */
+  function toFL(html) {
+    var doc = new DOMParser().parseFromString("<body>" + html + "</body>", "text/html");
+    function swap(el, tag, cls) {
+      var v = doc.createElement(tag);
+      Array.prototype.forEach.call(el.attributes, function (a) { v.setAttribute(a.name, a.value); });
+      if (cls) v.className = (cls + " " + v.className).trim();
+      while (el.firstChild) v.appendChild(el.firstChild);
+      el.parentNode.replaceChild(v, el);
+      return v;
+    }
+    Array.prototype.forEach.call(doc.body.querySelectorAll("table.ygo-field"), function (tb) {
+      Array.prototype.forEach.call(tb.querySelectorAll("td"), function (td) { swap(td, "div", "ygo-cell"); });
+      Array.prototype.forEach.call(tb.querySelectorAll("tbody"), function (b) { while (b.firstChild) b.parentNode.insertBefore(b.firstChild, b); b.parentNode.removeChild(b); });
+      Array.prototype.forEach.call(tb.querySelectorAll("tr"), function (tr) { swap(tr, "div", "ygo-row"); });
+      swap(tb, "div");
+    });
+    /* Posting also drops each picture's alt text, which is where a picture card keeps its name.
+       So picture cards get their name in a hidden strip, for loading the board back in later. */
+    Array.prototype.forEach.call(doc.body.querySelectorAll(".ygo-pic, .ygo-mini-pic"), function (card) {
+      var im = card.querySelector(":scope > img"); if (!im || !im.getAttribute("alt")) return;
+      var n = doc.createElement("span");
+      n.className = (card.classList.contains("ygo-mini") ? "ygo-mini-name" : "ygo-cname") + " ygo-fl-name";
+      n.textContent = im.getAttribute("alt");
+      card.insertBefore(n, im);
+    });
+    /* Any span with parts inside becomes a div, pictures included: when an update is posted,
+       fiction.live moves each picture into a <figure> of its own, which stays inside a div but
+       is pulled out of a span. Innermost first, so nested ones are all caught. */
+    var holders = Array.prototype.filter.call(doc.body.querySelectorAll("span"), function (s) { return s.children.length; });
+    holders.reverse().forEach(function (s) { swap(s, "div"); });
+    /* The editor also merges spans that sit side by side with the same class into one, so six
+       card backs in a hand would become one. Hand cards are divs on fiction.live. */
+    Array.prototype.forEach.call(doc.body.querySelectorAll("span.ygo-mini"), function (s) { swap(s, "div"); });
+    var duel = doc.body.querySelector(".ygo-duel"); if (duel) duel.classList.add("ygo-fl");
+    return doc.body.innerHTML;
+  }
+  var SITE_KEY = "ygo-duel-builder-site", site = "ao3";
+  try { if (localStorage.getItem(SITE_KEY) === "fl") site = "fl"; } catch (e) { /* storage unavailable */ }
+  /* Fiction.live runs a story's CSS through an HTML cleaner: it deletes anything that looks like
+     a tag (the Work Skin's comments show HTML examples) and turns ">" into "&gt;", breaking the rule.
+     So its copy has no comments, and "A > B" becomes "A B" (section 19 of the skin keeps that safe). */
+  function flCSS(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*>\s*/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim() + "\n";
+  }
+  function skinCode() { return site === "fl" ? flCSS(RAW_SKIN) : RAW_SKIN; }
+  function boardCode(s) { return site === "fl" ? toFL(boardHTML(s, false)) : boardHTML(s, false); }
+  /* Shows the steps for the site being posted to. */
+  function syncSite() {
+    $("#site-" + site).checked = true;
+    Array.prototype.forEach.call(document.querySelectorAll(".site-ao3, .site-fl"), function (el) { el.hidden = !el.classList.contains("site-" + site); });
+    $("#skin-out").value = skinCode();
   }
 
   /* ---------- State, saving ---------- */
@@ -1827,7 +1949,7 @@ details[open] summary { margin-bottom: 8px; }
   var preview = $("#preview"), boardOut = $("#board-out"), editor = $("#zone-editor");
   function render() {
     preview.innerHTML = boardHTML(state, true, sel);
-    boardOut.value = boardHTML(state, false);
+    boardOut.value = boardCode(state);
     $("#log-preview").innerHTML = logHTML(state);
     var g = glowCard(state), note = $("#info-note");
     if (!state.showInfo) note.textContent = anyHover(state) ? "Turned off. Cards set to swap the info panel will cover the hero's name plate instead, so keep it on." : "";
@@ -2349,17 +2471,23 @@ details[open] summary { margin-bottom: 8px; }
     else fallback();
   }
   var RAW_SKIN = $("#skin-css").textContent.trim() + "\n";
-  $("#skin-out").value = RAW_SKIN;
   $("#copy-skin").addEventListener("click", function () {
-    var d = $("#skin-out").closest("details"); copy(RAW_SKIN, d.open ? $("#skin-out") : null, $("#skin-status"));
+    var d = $("#skin-out").closest("details"); copy(skinCode(), d.open ? $("#skin-out") : null, $("#skin-status"));
   });
   $("#copy-board").addEventListener("click", function () { copy(boardOut.value, boardOut, $("#board-status")); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="site"]'), function (el) {
+    el.addEventListener("change", function () {
+      site = el.value; try { localStorage.setItem(SITE_KEY, site); } catch (e) { /* storage unavailable */ }
+      syncSite(); render();
+    });
+  });
   $("#copy-log").addEventListener("click", function () { copy(logHTML(state), null, $("#log-status")); });
 
   $("#load-btn").addEventListener("click", function () {
     var st = $("#load-status");
     try {
       state = parseBoard($("#load-in").value);
+      if (/ygo-fl|ygo-row/.test($("#load-in").value) && site !== "fl") { site = "fl"; try { localStorage.setItem(SITE_KEY, site); } catch (e) { /* storage unavailable */ } syncSite(); }
       sel = null; lookupMsg = ""; fillSideInputs(); render(); renderEditor();
       st.className = "hint ok"; st.textContent = "Loaded. Cards without their own info panel keep their name and stats, but not their level or text.";
     } catch (e) {
@@ -2388,7 +2516,7 @@ details[open] summary { margin-bottom: 8px; }
   logStyle.textContent = scoped.replace(/#workskin /g, "#workskin-log ");
   document.head.appendChild(logStyle);
 
-  fillSideInputs(); render(); renderEditor();
+  syncSite(); fillSideInputs(); render(); renderEditor();
 })();
 </script>
 
