@@ -1378,6 +1378,11 @@ details[open] summary { margin-bottom: 8px; }
         </details>
         <div id="replay-ctl" hidden>
           <div class="row2">
+            <div class="field"><label for="replay-name-0"><span id="replay-acc-0"></span> plays as</label><input type="text" id="replay-name-0" autocomplete="off"></div>
+            <div class="field"><label for="replay-name-1"><span id="replay-acc-1"></span> plays as</label><input type="text" id="replay-name-1" autocomplete="off"></div>
+          </div>
+          <p class="hint" style="margin:-4px 0 10px">The names to use in your story. The builder remembers them for these Dueling Nexus accounts, so later replays between you get them too. Leave one empty to keep the account name.</p>
+          <div class="row2">
             <div class="field"><label for="replay-hero">At the bottom (the hero)</label><select id="replay-hero"></select></div>
             <div class="field"><label for="replay-turn">Jump to</label><select id="replay-turn"></select></div>
           </div>
@@ -2729,6 +2734,22 @@ details[open] summary { margin-bottom: 8px; }
   /* The loaded replay: its steps, which one is shown, who is at the bottom, and the card
      details and pictures fetched for it (by card code, and by card name). */
   var replay = null, REPLAY_KEY = "ygo-duel-builder-replay";
+  /* The names to use in the story for Dueling Nexus accounts: { account name: story name }.
+     Kept in this browser, so every replay between the same accounts gets them at once. */
+  var NAMES_KEY = "ygo-duel-builder-nexus-names", storyNames = {};
+  try { storyNames = JSON.parse(localStorage.getItem(NAMES_KEY)) || {}; } catch (e) { storyNames = {}; }
+  function storyName(account) { return String(storyNames[account] || "").trim() || account; }
+  /* Puts the story names on the replay, its hero menu and its turn list. */
+  function rNames() {
+    replay.names = replay.accounts.map(storyName);
+    $("#replay-hero").innerHTML = opt([[0, replay.names[0]], [1, replay.names[1]]], replay.hero);
+    var turns = [];
+    replay.steps.forEach(function (st) { if (turns.indexOf(st.b.turn) < 0) turns.push(st.b.turn); });
+    $("#replay-turn").innerHTML = opt(turns.map(function (n) {
+      var first = replay.steps.filter(function (st) { return st.b.turn === n; })[0];
+      return [n, n ? "Turn " + n + " (" + replay.names[first.b.turnPlayer] + ")" : "Before the first turn"];
+    }), replay.steps[replay.i].b.turn);
+  }
   function rName(code) { var d = replay.info[code]; return d ? d.name : code ? "card " + code : "a face-down card"; }
   /* Who controls a card at a step, for events that don't say. */
   function rWho(ev, b) {
@@ -2877,15 +2898,15 @@ details[open] summary { margin-bottom: 8px; }
   function rLoad(text, keep) {
     var R = replayParse(text);  /* throws if it isn't a replay */
     if (R.steps.length < 2) throw new Error("empty");
-    replay = { text: text, names: R.names, steps: R.steps, codes: R.codes, info: {}, pics: {},
+    replay = { text: text, accounts: R.names, names: R.names, steps: R.steps, codes: R.codes, info: {}, pics: {},
       i: keep ? Math.min(keep.i || 0, R.steps.length - 1) : 0, hero: keep ? keep.hero || 0 : 0,
       opts: keep && keep.opts || { hand: true, pics: true, glow: true } };
-    $("#replay-hero").innerHTML = opt([[0, R.names[0]], [1, R.names[1]]], replay.hero);
-    var turns = []; R.steps.forEach(function (st) { if (turns.indexOf(st.b.turn) < 0) turns.push(st.b.turn); });
-    $("#replay-turn").innerHTML = opt(turns.map(function (n) {
-      var first = R.steps.filter(function (st) { return st.b.turn === n; })[0];
-      return [n, n ? "Turn " + n + " (" + R.names[first.b.turnPlayer] + ")" : "Before the first turn"];
-    }), 0);
+    [0, 1].forEach(function (i) {
+      $("#replay-acc-" + i).textContent = R.names[i];
+      $("#replay-name-" + i).value = storyNames[R.names[i]] || "";
+      $("#replay-name-" + i).placeholder = R.names[i];
+    });
+    rNames();
     ["hand", "pics", "glow"].forEach(function (o) { $("#replay-" + o).checked = replay.opts[o]; });
     $("#replay-ctl").hidden = false;
     /* Coming back to the builder keeps the board as it was left, edits included. */
@@ -3038,6 +3059,16 @@ details[open] summary { margin-bottom: 8px; }
     var n = +this.value; rGo(replay.steps.findIndex(function (st) { return st.b.turn === n; }));
   });
   $("#replay-hero").addEventListener("change", function () { replay.hero = +this.value; rShow(); });
+  [0, 1].forEach(function (i) {
+    var box = $("#replay-name-" + i), t;
+    box.addEventListener("input", function () {
+      var account = replay.accounts[i], v = box.value.trim();
+      if (v) storyNames[account] = v; else delete storyNames[account];
+      try { localStorage.setItem(NAMES_KEY, JSON.stringify(storyNames)); } catch (e) { /* storage unavailable */ }
+      clearTimeout(t);
+      t = setTimeout(function () { rNames(); rShow(); }, 250); /* redraw once typing pauses */
+    });
+  });
   ["hand", "pics", "glow"].forEach(function (o) {
     $("#replay-" + o).addEventListener("change", function () { replay.opts[o] = this.checked; rShow(); });
   });
