@@ -11,7 +11,8 @@ Make Yu-Gi-Oh! duel boards for your AO3 or fiction.live story by clicking and ty
 - Cards in hand can be kept secret or **revealed** face-up.
 - **Tag Duels** (two against two): each team can share one field and Graveyard, with each partner's own Deck and Extra Deck beside their hand, or every duelist can have their own field. Each team can share its Life Points, or every duelist can have their own. The board marks whose turn it is.
 - **All against all:** four duelists, each with their own field, Life Points and colour.
-- **Graveyard and Extra Deck lists:** readers point at or tap a Graveyard or Extra Deck to see the cards in it, with pictures. A Graveyard lists its newest card first; for an Extra Deck you list only the cards readers should know about.
+- **Dueling Nexus replays:** drag the builder's *Copy from Dueling Nexus* button to your bookmarks bar, click it on a replay at duelingnexus.com, and paste what it copies into the builder. Step through the duel (every summon, activation, attack and phase) and copy a board for any moment. Card details and pictures are filled in automatically. Bookmarks bars are a desktop-browser feature, so this part needs a computer.
+- **Graveyard, Extra Deck and banished lists:** readers point at or tap a Graveyard, Extra Deck or banished pile to see the cards in it, with pictures. A Graveyard lists its newest card first; for an Extra Deck you list only the cards readers should know about.
 - Real card pictures: on the field, as a pop-up when a reader points at a card, or in the info panel. The builder checks each picture link and explains what's wrong with a bad one.
 - Pointing at a card can swap the info panel to that card's details.
 - **Copy board code** gives you HTML to paste into your chapter (in AO3's HTML mode, or fiction.live's Source view). Paste a board back in to keep editing it next turn.

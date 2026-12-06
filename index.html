@@ -248,6 +248,11 @@ input:disabled + span { opacity: 0.5; }
 #workskin .ygo-mini-pile[data-z] { cursor: pointer; }
 #workskin .ygo-mini-pile[data-z]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
+.replay-how { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.bookmarklet { display: inline-block; margin-top: 4px; cursor: grab; text-decoration: none; }
+.replay-step { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.replay-step input[type="range"] { flex: 1; min-width: 0; }
+.replay-label { margin: 0 0 10px; font-weight: 600; min-height: 2.6em; }
 
 /* ---------- Code output ---------- */
 .code-panel ol { margin: 0 0 12px; padding-left: 1.3em; }
@@ -464,7 +469,9 @@ details[open] summary { margin-bottom: 8px; }
    The brown mat. In the HTML it's a <table> with 5 rows and 7 columns:
      row 1: opponent's Deck | 5 Spell/Trap zones | Extra Deck
      row 2: opponent's GY   | 5 Monster zones    | Field zone
-     row 3: Extra Monster Zones, phase badge, turn badge
+     row 3: opponent's banished cards | Extra Monster Zones, phase badge,
+            turn badge | your banished cards (a banished pile is a normal
+            pile, like the GY; with none banished the cell stays blank)
      row 4: your Field zone | 5 Monster zones    | GY
      row 5: your Extra Deck | 5 Spell/Trap zones | Deck
    A table is used because AO3 keeps tables intact, so the grid can't fall apart.
@@ -1068,8 +1075,9 @@ details[open] summary { margin-bottom: 8px; }
 .ygo-hand .ygo-hover { font-size: 1em; }
 
 /* =====================================================================
-   16. GRAVEYARD AND EXTRA DECK LISTS (optional)
-   Lets readers see the cards in a Graveyard or an Extra Deck. Pointing
+   16. GRAVEYARD, EXTRA DECK AND BANISHED LISTS (optional)
+   Lets readers see the cards in a Graveyard, an Extra Deck or a pile of
+   banished cards. Pointing
    at (or tapping) the pile shows its cards over the info panel, the same
    way a hover info panel does (section 14). Put this inside the pile,
    after its "GY" or "Extra" label (for a Graveyard, newest card first):
@@ -1346,6 +1354,40 @@ details[open] summary { margin-bottom: 8px; }
           <span class="status" id="log-status" aria-live="polite"></span>
         </div>
       </section>
+
+      <section class="panel" aria-labelledby="replay-h">
+        <h3 id="replay-h">Dueling Nexus replay (optional)</h3>
+        <p class="hint" style="margin-bottom:10px">Turn a duel from Dueling Nexus into boards, one step at a time.</p>
+        <ol class="replay-how">
+          <li>Drag this button to your browser’s bookmarks bar (once): <a class="btn-ghost bookmarklet" id="nexus-bm" href="#">Copy from Dueling Nexus</a></li>
+          <li>Open the replay on <b>duelingnexus.com</b>, wait until the duel starts playing, then click the bookmark. It copies the replay.</li>
+          <li>Paste it here and press <b>Load the replay</b>.</li>
+        </ol>
+        <textarea id="replay-in" rows="3" spellcheck="false" aria-label="Replay copied from Dueling Nexus"></textarea>
+        <div class="code-bar" style="margin-top:8px">
+          <button type="button" class="btn" id="replay-load">Load the replay</button>
+          <span class="hint" id="replay-status" aria-live="polite"></span>
+        </div>
+        <div id="replay-ctl" hidden>
+          <div class="row2">
+            <div class="field"><label for="replay-hero">At the bottom (the hero)</label><select id="replay-hero"></select></div>
+            <div class="field"><label for="replay-turn">Jump to</label><select id="replay-turn"></select></div>
+          </div>
+          <div class="replay-step">
+            <button type="button" class="btn-ghost" id="replay-prev" aria-label="Previous step">◀</button>
+            <input type="range" id="replay-range" min="0" value="0" aria-label="Step of the duel">
+            <button type="button" class="btn-ghost" id="replay-next" aria-label="Next step">▶</button>
+          </div>
+          <p class="replay-label" id="replay-label" aria-live="polite"></p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="replay-hand"><span>Show the hero’s hand face-up</span></label>
+            <label class="check"><input type="checkbox" id="replay-pics"><span>Show card pictures on the field</span></label>
+            <label class="check"><input type="checkbox" id="replay-glow"><span>Highlight the card each step is about</span></label>
+          </div>
+          <p class="hint">Each step replaces the board. Copy the board code before moving on if you changed anything by hand.</p>
+          <button type="button" class="btn-ghost danger" id="replay-close">Close the replay</button>
+        </div>
+      </section>
     </div>
 
     <section class="panel board-panel" aria-labelledby="board-h">
@@ -1402,7 +1444,7 @@ details[open] summary { margin-bottom: 8px; }
   var LAYOUT = [
     ["deck", "st", "st", "st", "st", "st", "extra"],
     ["gy", "mon", "mon", "mon", "mon", "mon", "field"],
-    ["blank", "blank", "emz", "phase", "emz", "blank", "turn"],
+    ["banished", "blank", "emz", "phase", "emz", "turn", "banished"],
     ["field", "mon", "mon", "mon", "mon", "mon", "gy"],
     ["extra", "st", "st", "st", "st", "st", "deck"]
   ];
@@ -1415,13 +1457,18 @@ details[open] summary { margin-bottom: 8px; }
   /* The four duelists, top of the board first: the opponent’s partner, the opponent, the hero and the hero’s partner. */
   var DUELISTS = ["opp2", "opp", "me", "me2"];
   var TEAM = { opp: "opp", opp2: "opp", me: "me", me2: "me" };
-  var PILES = ["deck", "extra", "gy"];
-  var PILE_LABEL = { deck: "Deck", extra: "Extra", gy: "GY" };
+  var PILES = ["deck", "extra", "gy", "banished"];
+  var PILE_LABEL = { deck: "Deck", extra: "Extra", gy: "GY", banished: "Banished" };
   /* Piles whose cards can be listed for readers (section 16 of the Work Skin). */
-  var LISTED = ["gy", "extra"];
-  var ROLE_NAME = { deck: "Deck", extra: "Extra Deck", gy: "Graveyard", st: "Spell & Trap Zone", mon: "Monster Zone", field: "Field Zone", emz: "Extra Monster Zone" };
+  var LISTED = ["gy", "extra", "banished"];
+  /* Face-up piles: their top card shows its frame colour, and their lists run newest first. */
+  var FACEUP = ["gy", "banished"];
+  var ROLE_NAME = { deck: "Deck", extra: "Extra Deck", gy: "Graveyard", st: "Spell & Trap Zone", mon: "Monster Zone", field: "Field Zone", emz: "Extra Monster Zone", banished: "banished cards" };
   var roleAt = function (k) { var p = k.split("-"); return LAYOUT[+p[0]][+p[1]]; };
   var ownerOfRow = function (r) { return r < 2 ? "opp" : r === 2 ? null : r < 5 ? "me" : r < 7 ? "opp2" : "me2"; };
+  /* Who a zone belongs to. In the middle row only the Banished piles have an owner: the
+     opponent's on the left (by their Graveyard), the hero's on the right (by theirs). */
+  var ownerAt = function (r, c) { return r === 2 ? (c === 0 ? "opp" : c === 6 ? "me" : null) : ownerOfRow(r); };
   var isTag = function (s) { return s.mode === "shared" || s.mode === "split"; };
   /* The duelists on this board, top to bottom. */
   /* All against all: four duelists, each with their own field and Life Points, and no teams. */
@@ -1450,8 +1497,9 @@ details[open] summary { margin-bottom: 8px; }
     return s.mode === "shared" && (roleAt(k) === "deck" || roleAt(k) === "extra");
   }
   /* Who a pile belongs to, for its title: on a shared field the Graveyard is the team's. */
-  function pileOwner(s, r, role) {
-    return s.mode === "shared" && r < 5 && role === "gy" ? teamName(s, ownerOfRow(r)) : s[ownerOfRow(r)].name;
+  function pileOwner(s, r, role, c) {
+    var who = ownerAt(r, c);
+    return s.mode === "shared" && r < 5 && FACEUP.indexOf(role) >= 0 ? teamName(s, who) : s[who].name;
   }
   var isMonster = function (c) { return c.frame !== "spell" && c.frame !== "trap"; };
 
@@ -1469,7 +1517,7 @@ details[open] summary { margin-bottom: 8px; }
     LAYOUT.forEach(function (row, r) {
       row.forEach(function (role, c) {
         var k = r + "-" + c;
-        if (PILES.indexOf(role) >= 0) zones[k] = { count: role === "deck" ? 35 : 0, top: role === "gy" ? "normal" : "back" };
+        if (PILES.indexOf(role) >= 0) zones[k] = { count: role === "deck" ? 35 : 0, top: FACEUP.indexOf(role) >= 0 ? "normal" : "back" };
         else if (["st", "mon", "field", "emz"].indexOf(role) >= 0) zones[k] = { kind: "empty" };
       });
     });
@@ -1639,7 +1687,7 @@ details[open] summary { margin-bottom: 8px; }
     var L = ['<div class="ygo-spot ygo-hover ygo-gy">',
       '<span class="ygo-spot-name">' + esc(owner) + "’s " + ROLE_NAME[role] + "</span>",
       '<span class="ygo-spot-type">[' + count + (count === 1 ? " card" : " cards") +
-        (count > list.length ? ", " + list.length + " shown" : "") + (role === "gy" && list.length > 1 ? ", newest first" : "") + "]</span>",
+        (count > list.length ? ", " + list.length + " shown" : "") + (FACEUP.indexOf(role) >= 0 && list.length > 1 ? ", newest first" : "") + "]</span>",
       '<span class="ygo-gy-list">'];
     list.forEach(function (it) {
       var name = esc(it.name || "?");
@@ -1657,10 +1705,11 @@ details[open] summary { margin-bottom: 8px; }
     else if (role === "turn") inner = '<span class="ygo-turn"><span class="ygo-turn-l">Turn</span> <span class="ygo-turn-n">' + s.turn + "</span></span>";
     else if (PILES.indexOf(role) >= 0) {
       var list = LISTED.indexOf(role) >= 0 && z.list || [], count = Math.max(z.count, list.length);
-      var top = role === "gy" && list.length ? list[0].frame : z.top; /* the Extra Deck stays face-down */
+      var top = FACEUP.indexOf(role) >= 0 && list.length ? list[0].frame : z.top; /* the Extra Deck stays face-down */
       inner = count > 0
         ? '<div class="ygo-card ' + (top === "back" ? "ygo-back" : "ygo-" + top) + ' ygo-pile"><span class="ygo-count">' + count + '</span> <span class="ygo-plabel">' + PILE_LABEL[role] + "</span>" +
-          (list.length ? "\n" + gyPanelHTML(list, count, pileOwner(s, r, role), role) + "\n" : "") + "</div>"
+          (list.length ? "\n" + gyPanelHTML(list, count, pileOwner(s, r, role, c), role) + "\n" : "") + "</div>"
+        : role === "banished" ? "&nbsp;" /* no banished cards: a blank space, as the middle row always had */
         : '<div class="ygo-zone">' + PILE_LABEL[role] + "</div>";
     } else {
       inner = z.kind === "card" ? cardHTML(z.card, role, s) : '<div class="ygo-zone">' + (role === "field" ? "Field" : "&nbsp;") + "</div>";
@@ -1803,7 +1852,7 @@ details[open] summary { margin-bottom: 8px; }
   /* A pile (on the field, or beside a partner's hand) and its card list. p = null: an empty zone. */
   function parsePile(p, role) {
     var z = p ? { count: clampInt(txt(p.querySelector(".ygo-count")), 0, 99), top: p.classList.contains("ygo-back") ? "back" : frameOf(p) || "normal" }
-      : { count: 0, top: role === "gy" ? "normal" : "back" };
+      : { count: 0, top: FACEUP.indexOf(role) >= 0 ? "normal" : "back" };
     if (p && LISTED.indexOf(role) >= 0) z.list = Array.prototype.map.call(p.querySelectorAll(".ygo-gy-card"), function (el) {
       var im = el.querySelector("img");
       return { name: txt(el.querySelector(".ygo-gy-name")) || (im ? im.getAttribute("alt") || "" : ""), frame: frameOf(el) || "normal", img: im ? im.getAttribute("src") || "" : "" };
@@ -1818,8 +1867,10 @@ details[open] summary { margin-bottom: 8px; }
       for (var c = 0; c < 7 && c < cells.length; c++) {
         var td = cells[c], role = LAYOUT[r][c], k = r + "-" + c;
         if (role === "blank") continue;
-        if (role === "phase") { s.phase = txt(td) || "MP1"; continue; }
-        if (role === "turn") { s.turn = clampInt(txt(td.querySelector(".ygo-turn-n")), 1, 999); continue; }
+        /* Phase and turn are read from anywhere in the middle row: boards made before the
+           Banished piles had the turn one zone further right. */
+        if (role === "phase") { s.phase = txt(trs[i].querySelector(".ygo-phase")) || "MP1"; continue; }
+        if (role === "turn") { s.turn = clampInt(txt(trs[i].querySelector(".ygo-turn-n")), 1, 999); continue; }
         if (PILES.indexOf(role) >= 0) { s.zones[k] = parsePile(td.querySelector(".ygo-pile"), role); continue; }
         var card = td.querySelector(".ygo-card");
         s.zones[k] = card ? { kind: "card", card: parseCard(card, role) } : { kind: "empty" };
@@ -2028,14 +2079,14 @@ details[open] summary { margin-bottom: 8px; }
     if (isHandKey(k)) { var t = target(); return state[t.side].name + "’s hand, card " + (t.i + 1) + " of " + state[t.side].cards.length; }
     var p = k.split("-"), r = +p[0], c = +p[1], role = LAYOUT[r][c];
     if (role === "emz") return "Extra Monster Zone (" + (c === 2 ? "left" : "right") + ")";
-    var who = PILES.indexOf(role) >= 0 ? pileOwner(state, r, role) : state.mode === "shared" ? teamName(state, ownerOfRow(r)) : state[ownerOfRow(r)].name;
+    var who = PILES.indexOf(role) >= 0 ? pileOwner(state, r, role, c) : state.mode === "shared" ? teamName(state, ownerOfRow(r)) : state[ownerOfRow(r)].name;
     return who + "’s " + ROLE_NAME[role] + (role === "st" || role === "mon" ? " " + c : "");
   }
 
   /* ---------- Graveyard list editor ---------- */
   var gyDraft = "";
   function gyRowsHTML(z) {
-    var list = z.list || [], isGY = roleAt(sel) === "gy";
+    var list = z.list || [], isGY = FACEUP.indexOf(roleAt(sel)) >= 0;
     if (!list.length) return '<li class="hint">No cards listed yet. Add one below.</li>';
     var label = {}; FRAMES.forEach(function (f) { label[f[0]] = f[1]; });
     return list.map(function (it, i) {
@@ -2097,7 +2148,7 @@ details[open] summary { margin-bottom: 8px; }
     var L = z.list;
     if (act === "del") { L.splice(i, 1); gyCount(z, L.length + 1); lookupMsg = ""; }
     else { var j = i + (act === "up" ? -1 : 1); if (j < 0 || j >= L.length) return; var m = L[i]; L[i] = L[j]; L[j] = m; }
-    if (!L.length) { if (roleAt(sel) === "gy") z.top = "normal"; renderEditor(); render(); return; } /* bring back the "Card on top" menu */
+    if (!L.length) { if (FACEUP.indexOf(roleAt(sel)) >= 0) z.top = "normal"; renderEditor(); render(); return; } /* bring back the "Card on top" menu */
     refreshGY(z); setGYMsg(z, lookupMsg);
     var b = document.querySelector('[data-gy="' + act + '"][data-i="' + Math.max(0, Math.min(L.length - 1, act === "up" ? i - 1 : act === "down" ? i + 1 : i)) + '"]');
     if (b && !b.disabled) b.focus();
@@ -2111,15 +2162,17 @@ details[open] summary { margin-bottom: 8px; }
       var listed = LISTED.indexOf(role) >= 0 && z.list ? z.list.length : 0;
       h += '<div class="field"><label for="f-count">Cards in this pile</label><input type="number" id="f-count" min="' + listed + '" max="99" data-f="count" value="' + Math.max(z.count, listed) + '"></div>';
       if (LISTED.indexOf(role) < 0) return h + '<p class="hint">At 0 the zone shows as empty.</p>';
-      var gy = role === "gy";
+      var gy = FACEUP.indexOf(role) >= 0, ban = role === "banished";
       if (gy && !listed) h += '<div class="field"><label for="f-top">Card on top</label><select id="f-top" data-f="top" data-struct>' +
         opt(FRAMES.filter(function (f) { return f[0] !== "token"; }), z.top) + "</select></div>";
-      h += '<div class="field"><span class="legend">' + (gy ? "Cards in the Graveyard (newest first)" : "Cards in the Extra Deck") + "</span>" +
+      h += '<div class="field"><span class="legend">' + (ban ? "Banished cards (newest first)" : gy ? "Cards in the Graveyard (newest first)" : "Cards in the Extra Deck") + "</span>" +
         '<ul class="gy-list" id="gy-list">' + gyRowsHTML(z) + "</ul>" +
         '<label for="gy-name">Add a card</label><div class="inline"><input type="text" id="gy-name" autocomplete="off" placeholder="Card name" value="' + esc(gyDraft) + '">' +
         '<button type="button" class="btn" id="lookup-btn">Look up</button></div>' +
         '<div class="lookup-out" id="lookup-out" aria-live="polite">' + lookupMsg + "</div>" +
-        '<p class="hint">' + (gy
+        '<p class="hint">' + (ban
+          ? "Readers see this list, with each card’s picture, when they point at or tap the pile. A newly banished card goes on top. With no banished cards, this spot stays blank on the board."
+          : gy
           ? "Readers see this list, with each card’s picture, when they point at or tap the Graveyard. A new card goes on top. You don’t have to list every card: the pile can hold more than you list."
           : "Readers see this list, with each card’s picture, when they point at or tap the Extra Deck. List only the cards readers should know about: the rest stay secret, and the pile still shows the full number.") + "</p></div>";
       return h;
@@ -2338,6 +2391,13 @@ details[open] summary { margin-bottom: 8px; }
     if (d && gyZone()) { addToGY(d.name, frameOfResult(d)); return; }
     var c = cur(); if (!c || !d) return;
     c.img = ""; /* the old picture may belong to another card; fetchPicture fills in the new one */
+    fillCard(c, d);
+    lookupMsg = '<p class="hint ok">✓ Filled in ' + esc(d.name) + ". Getting its picture from Cardsrealm…</p>";
+    render(); renderEditor();
+    fetchPicture(c, d.name);
+  }
+  /* Copies a YGOPRODeck card's details (name, frame, stats, text) onto a card. */
+  function fillCard(c, d) {
     var ft = frameOfResult(d);
     c.name = d.name; c.frame = ft;
     if (isMonster(c)) {
@@ -2354,9 +2414,6 @@ details[open] summary { margin-bottom: 8px; }
     var text = String(d.desc || "").replace(/\r?\n/g, " ");
     if (ft === "normal") text = text.replace(/^''|''$/g, "");
     c.text = text;
-    lookupMsg = '<p class="hint ok">✓ Filled in ' + esc(d.name) + ". Getting its picture from Cardsrealm…</p>";
-    render(); renderEditor();
-    fetchPicture(c, d.name);
   }
 
   /* ---------- Card pictures (Cardsrealm) ----------
@@ -2402,6 +2459,377 @@ details[open] summary { margin-bottom: 8px; }
             : "Press Look up again in a moment, or paste your own picture link below. If it keeps failing, a browser extension (like an ad blocker) may be blocking cardsrealm.com.") + "</p>");
         }, 150);
       });
+  }
+
+  /* Pictures for several cards in one request: resolves to { card name: picture link }. */
+  function getPictures(names) {
+    return fetch(CR_API + encodeURIComponent(names.join("|")))
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        var want = {}, out = {};
+        names.forEach(function (n) { want[n.toLowerCase()] = n; });
+        (Array.isArray(list) ? list : []).forEach(function (x) {
+          var n = want[String(x.name_ing || "").toLowerCase()];
+          if (n && !out[n] && x.image_of_card) out[n] = String(x.image_of_card).replace(/^http:/i, "https:");
+        });
+        return out;
+      });
+  }
+
+  /* ---------- Dueling Nexus replays ----------
+     The "Copy from Dueling Nexus" bookmark runs on a replay's page there. By the time the
+     duel starts playing, Dueling Nexus has loaded the whole duel as a list of game messages
+     (its YGOPro engine's: zone updates, card moves, turns, phases, damage). The bookmark
+     trims them and offers them to copy. Pasted here, they're played through to rebuild the
+     board after each step of the duel. */
+  var LOC = { DECK: 1, HAND: 2, MZONE: 4, SZONE: 8, GRAVE: 16, REMOVED: 32, EXTRA: 64, OVERLAY: 128 };
+  var PHASE_OF = { 1: "DP", 2: "SP", 4: "MP1", 8: "BP", 16: "BP", 32: "BP", 64: "BP", 128: "BP", 256: "MP2", 512: "EP" };
+  var PHASE_NAME = { DP: "Draw Phase", SP: "Standby Phase", MP1: "Main Phase 1", BP: "Battle Phase", MP2: "Main Phase 2", EP: "End Phase" };
+
+  /* The bookmark itself. It runs on duelingnexus.com, so it uses nothing from this page. */
+  function nexusGrab() {
+    var G = window.Game;
+    if (!G || !G.replayMessages || !G.replayMessages.length) {
+      alert("This works on a Dueling Nexus replay. Open the replay, wait until the duel starts playing, then click the bookmark again.");
+      return;
+    }
+    var KEEP = { RoomPlayerJoined: ["name", "position"], GameStart: ["lifePoints", "deckSize", "extraDeckSize"], GameUpdateData: ["controller", "location"],
+      GameDraw: ["player"], GameNewTurn: ["player", "currentTurn"], GameNewPhase: ["phase"],
+      GameMove: ["cardCode", "previousController", "previousLocation", "previousSequence", "currentController", "currentLocation", "currentSequence", "currentPosition"],
+      GamePosChange: ["cardCode", "controller", "location", "sequence", "currentPosition"], GameSummoning: ["cardCode"], GameSpSummoning: ["cardCode"],
+      GameFlipSummoning: ["cardCode"], GameChaining: ["cardCode", "controller"],
+      GameAttack: ["attackerController", "attackerSequence", "defenderController", "defenderLocation", "defenderSequence"],
+      GameDamage: ["player", "amount"], GameRecover: ["player", "amount"], GamePayLpCost: ["player", "amount"], GameLpUpdate: ["player", "lifePoints", "lp"], GameWin: ["player"] };
+    var seat = {}, msgs = [];
+    G.replayMessages.forEach(function (m) {
+      var keys = KEEP[m.type]; if (!keys) return;
+      var o = { t: m.type };
+      keys.forEach(function (k) { if (m[k] != null) o[k] = m[k]; });
+      if (m.type === "GameDraw") { o.n = (m.cards || []).length; o.cards = (m.cards || []).map(function (c) { return typeof c === "number" ? c : c && c.code || 0; }); }
+      if (m.type === "GameUpdateData") {
+        o.cards = m.location === 1 ? (m.cards || []).length : (m.cards || []).map(function (c) {
+          if (!c) return 0;
+          if (seat[c.owner] == null && c.ownerSeat != null) seat[c.owner] = c.ownerSeat;
+          return [c.code || 0, (c.locationInfo || {}).position || 0, c.attack, c.defence, (c.overlayCards || []).length];
+        });
+      }
+      msgs.push(o);
+    });
+    var names = msgs.filter(function (m) { return m.t === "RoomPlayerJoined"; }).map(function (m) { return m.name; }).join(" vs ");
+    var text = JSON.stringify({ duelboard: 1, from: "Dueling Nexus", url: location.href, seat: seat, msgs: msgs });
+    var old = document.getElementById("duelboard-copy"); if (old) old.parentNode.removeChild(old);
+    var box = document.createElement("div");
+    box.id = "duelboard-copy";
+    box.style.cssText = "position:fixed;z-index:2147483647;left:50%;top:20px;transform:translateX(-50%);width:520px;max-width:92vw;box-sizing:border-box;" +
+      "background:#1b2f63;color:#fff;border:2px solid #4f86e8;border-radius:10px;padding:14px;font:15px/1.4 sans-serif;box-shadow:0 6px 30px rgba(0,0,0,.6)";
+    box.innerHTML = "<b>Duel Board Builder</b><p style='margin:6px 0 10px'></p>" +
+      "<textarea readonly style='width:100%;height:70px;box-sizing:border-box;font:12px monospace'></textarea>" +
+      "<div style='margin-top:8px'><button type='button'>Copy</button> <button type='button'>Close</button></div>";
+    var ta = box.querySelector("textarea"), msg = box.querySelector("p"), btns = box.querySelectorAll("button");
+    Array.prototype.forEach.call(btns, function (b) { b.style.cssText = "font:600 14px sans-serif;padding:6px 14px;border-radius:6px;border:0;cursor:pointer;background:#ffd84a;color:#222"; });
+    ta.value = text;
+    msg.textContent = "The replay of " + names + " is ready to copy.";
+    function copied(ok) {
+      msg.textContent = ok ? "Copied. Paste it into the builder's Dueling Nexus replay box." : "Press Ctrl+C (or ⌘C) to copy it, then paste it into the builder.";
+      ta.focus(); ta.select();
+    }
+    btns[0].onclick = function () {
+      ta.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { copied(true); }, function () {
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } copied(ok);
+      });
+    };
+    btns[1].onclick = function () { box.parentNode.removeChild(box); };
+    document.body.appendChild(box);
+    btns[0].onclick();
+  }
+
+  /* Plays the copied messages through, and returns the duelists' names, every card code
+     seen, and a list of steps: what happened (ev) and the board right after it (b). */
+  function replayParse(text) {
+    var data = JSON.parse(text);
+    if (!data || !Array.isArray(data.msgs)) throw new Error("not a replay");
+    var seat = data.seat || {}, byPos = {};
+    data.msgs.forEach(function (m) { if (m.t === "RoomPlayerJoined") byPos[m.position] = m.name; });
+    var names = [0, 1].map(function (p) { return byPos[seat[p] != null ? seat[p] : p] || "Duelist " + (p + 1); });
+    function side() {
+      return { deck: 0, hand: [], mz: [null, null, null, null, null, null, null], sz: [null, null, null, null, null, null, null, null], gy: [], ban: [], extra: [], lp: 8000 };
+    }
+    var P = [side(), side()], turn = 0, turnPlayer = 0, phase = "DP", steps = [], codes = {};
+    /* A step is saved just before the next event's message changes anything, so its board
+       includes everything that followed its own event (zone updates, cards sent to the GY). */
+    var pending = { k: "start" }, next = null;
+    function flush() {
+      if (pending) steps.push({ ev: pending, b: JSON.parse(JSON.stringify({ p: P, turn: turn, turnPlayer: turnPlayer, phase: phase })) });
+      pending = null;
+    }
+    function step(ev) { next = ev; }
+    function seen(code) { if (code) codes[code] = 1; }
+    function zone(ctrl, loc) { var p = P[ctrl]; return !p ? null : loc === LOC.MZONE ? p.mz : loc === LOC.SZONE ? p.sz : null; }
+    function pile(ctrl, loc) { var p = P[ctrl]; return !p ? null : loc === LOC.GRAVE ? p.gy : loc === LOC.REMOVED ? p.ban : loc === LOC.EXTRA ? p.extra : null; }
+    /* Takes a card out of a pile: from its own spot if the code matches there, else the
+       newest copy of it, else whatever is at that spot. */
+    function takeOut(list, i, code) {
+      var j = list[i] === code ? i : list.lastIndexOf(code);
+      if (j < 0) j = Math.min(i, list.length - 1);
+      if (j >= 0) list.splice(j, 1);
+    }
+    /* Which messages start a new step (worked out before the message changes the board). */
+    function startsStep(m) {
+      /* A card coming onto the field ends the step before it: the summon or activation
+         that put it there comes right after, as a step of its own. */
+      if (m.t === "GameMove") return !!(m.currentLocation & (LOC.MZONE | LOC.SZONE)) && !(m.currentLocation & LOC.OVERLAY) && !(m.previousLocation & (LOC.MZONE | LOC.SZONE));
+      if (m.t === "GameDraw") return !!turn;
+      return /^Game(PosChange|NewTurn|NewPhase|Summoning|SpSummoning|FlipSummoning|Chaining|Attack|Damage|PayLpCost|Recover|Win)$/.test(m.t);
+    }
+    data.msgs.forEach(function (m) {
+      var p = P[m.controller], from, to, z;
+      if (startsStep(m)) flush();
+      next = null;
+      switch (m.t) {
+        case "GameStart":
+          [0, 1].forEach(function (i) {
+            if (m.lifePoints && m.lifePoints[i] != null) P[i].lp = m.lifePoints[i];
+            if (m.deckSize && m.deckSize[i] != null) P[i].deck = m.deckSize[i];
+          });
+          break;
+        case "GameUpdateData":
+          if (!p) break;
+          if (m.location === LOC.DECK) { p.deck = m.cards; break; }
+          var list = (m.cards || []).map(function (c) { if (c) seen(c[0]); return c || null; });
+          if (m.location === LOC.HAND) p.hand = list.map(function (c) { return c ? c[0] : 0; });
+          else if (m.location === LOC.MZONE) p.mz = list;
+          else if (m.location === LOC.SZONE) p.sz = list;
+          else if (m.location === LOC.GRAVE) p.gy = list.map(function (c) { return c ? c[0] : 0; });
+          else if (m.location === LOC.REMOVED) p.ban = list.map(function (c) { return c ? c[0] : 0; });
+          else if (m.location === LOC.EXTRA) p.extra = list.map(function (c) { return c ? c[0] : 0; });
+          break;
+        case "GameMove":
+          seen(m.cardCode);
+          var fl = m.previousLocation, tl = m.currentLocation, fc = P[m.previousController], tc = P[m.currentController];
+          /* Xyz materials (in the OVERLAY bit) sit under a monster: nothing to take out of a zone. */
+          if (fc && !(fl & LOC.OVERLAY)) {
+            if ((from = pile(m.previousController, fl))) takeOut(from, m.previousSequence, m.cardCode);
+            else if ((z = zone(m.previousController, fl)) && z[m.previousSequence]) z[m.previousSequence] = null;
+            else if (fl === LOC.HAND) takeOut(fc.hand, m.previousSequence, m.cardCode);
+            else if (fl === LOC.DECK) fc.deck = Math.max(0, fc.deck - 1);
+          }
+          if (tc && !(tl & LOC.OVERLAY)) {
+            if ((to = pile(m.currentController, tl))) to.splice(Math.min(m.currentSequence, to.length), 0, m.cardCode);
+            else if ((z = zone(m.currentController, tl))) z[m.currentSequence] = [m.cardCode, m.currentPosition, null, null, 0];
+            else if (tl === LOC.HAND) tc.hand.splice(Math.min(m.currentSequence, tc.hand.length), 0, m.cardCode);
+            else if (tl === LOC.DECK) tc.deck++;
+          }
+          /* A card going from the hand to the field face-down is a Set. */
+          if (fl === LOC.HAND && (tl === LOC.MZONE || tl === LOC.SZONE) && m.currentPosition & 10) step({ k: "set", who: m.currentController, code: m.cardCode, mon: tl === LOC.MZONE });
+          break;
+        case "GamePosChange":
+          z = zone(m.controller, m.location);
+          if (z && z[m.sequence]) z[m.sequence][1] = m.currentPosition;
+          step({ k: "pos", who: m.controller, code: m.cardCode, pos: m.currentPosition });
+          break;
+        case "GameNewTurn": turn = m.currentTurn; turnPlayer = m.player; phase = "DP"; step({ k: "turn", who: m.player, n: m.currentTurn }); break;
+        case "GameNewPhase": phase = PHASE_OF[m.phase] || phase; step({ k: "phase", who: turnPlayer, ph: phase }); break;
+        case "GameDraw":
+          /* The drawn cards go to the hand now: the hand's own update can come a few messages later. */
+          var drawn = m.cards || []; if (!drawn.length) for (var d = 0; d < (m.n || 0); d++) drawn.push(0);
+          drawn.forEach(seen);
+          if (P[m.player]) { P[m.player].hand = P[m.player].hand.concat(drawn); P[m.player].deck = Math.max(0, P[m.player].deck - drawn.length); }
+          if (turn) step({ k: "draw", who: m.player, n: drawn.length });
+          break;
+        case "GameSummoning": seen(m.cardCode); step({ k: "summon", code: m.cardCode }); break;
+        case "GameSpSummoning": seen(m.cardCode); step({ k: "special", code: m.cardCode }); break;
+        case "GameFlipSummoning": seen(m.cardCode); step({ k: "flip", code: m.cardCode }); break;
+        case "GameChaining": seen(m.cardCode); step({ k: "activate", who: m.controller, code: m.cardCode }); break;
+        case "GameAttack":
+          var att = P[m.attackerController] && P[m.attackerController].mz[m.attackerSequence];
+          var def = m.defenderLocation && P[m.defenderController] ? P[m.defenderController].mz[m.defenderSequence] : null;
+          step({ k: "attack", who: m.attackerController, code: att ? att[0] : 0, target: def ? def[0] : 0, direct: !m.defenderLocation });
+          break;
+        case "GameDamage": case "GamePayLpCost":
+          if (P[m.player]) P[m.player].lp = Math.max(0, P[m.player].lp - (m.amount || 0));
+          step({ k: m.t === "GameDamage" ? "damage" : "cost", who: m.player, n: m.amount });
+          break;
+        case "GameRecover":
+          if (P[m.player]) P[m.player].lp += m.amount || 0;
+          step({ k: "recover", who: m.player, n: m.amount });
+          break;
+        case "GameLpUpdate":
+          if (P[m.player]) P[m.player].lp = m.lifePoints != null ? m.lifePoints : m.lp != null ? m.lp : P[m.player].lp;
+          break;
+        case "GameWin": step({ k: "win", who: m.player }); break;
+      }
+      if (next) pending = next;
+    });
+    flush();
+    return { names: names, steps: steps, codes: Object.keys(codes).map(Number) };
+  }
+
+  /* The loaded replay: its steps, which one is shown, who is at the bottom, and the card
+     details and pictures fetched for it (by card code, and by card name). */
+  var replay = null, REPLAY_KEY = "ygo-duel-builder-replay";
+  function rName(code) { var d = replay.info[code]; return d ? d.name : code ? "card " + code : "a face-down card"; }
+  /* Who controls a card at a step, for events that don't say. */
+  function rWho(ev, b) {
+    if (ev.who != null) return ev.who;
+    for (var i = 0; i < 2; i++) if (b.p[i].mz.concat(b.p[i].sz).some(function (e) { return e && e[0] === ev.code; })) return i;
+    return b.turnPlayer;
+  }
+  function rLabel(st) {
+    var ev = st.ev, b = st.b, nm = function (i) { return replay.names[i] || "?"; }, who = nm(rWho(ev, b)), card = rName(ev.code);
+    switch (ev.k) {
+      case "start": return "Before the first turn: both opening hands";
+      case "turn": return "Turn " + ev.n + ": " + who + "’s turn";
+      case "phase": return who + "’s " + PHASE_NAME[ev.ph];
+      case "draw": return who + " draws " + (ev.n === 1 ? "a card" : ev.n + " cards");
+      case "set": return who + " Sets " + (ev.mon ? "a monster" : "a card") + " (" + card + ")";
+      case "summon": return who + " Normal Summons " + card;
+      case "special": return who + " Special Summons " + card;
+      case "flip": return who + " Flip Summons " + card;
+      case "activate": return who + " activates " + card;
+      case "attack": return card + " attacks " + (ev.direct ? "directly" : rName(ev.target));
+      case "pos": return card + " changes to " + (ev.pos & 12 ? "Defense" : "Attack") + " Position";
+      case "damage": return who + " takes " + ev.n + " damage";
+      case "cost": return who + " pays " + ev.n + " LP";
+      case "recover": return who + " gains " + ev.n + " LP";
+      case "win": return who + " wins the duel";
+    }
+    return "";
+  }
+  /* A card on the board from a card code. ent = its zone entry [code, position, ATK, DEF]. */
+  function rCard(code, role, ent) {
+    var c = role === "hand" ? newHandCard() : newCard(role), d = replay.info[code];
+    if (d) {
+      fillCard(c, d);
+      if (replay.pics[d.name]) c.img = replay.pics[d.name];
+    } else if (code) c.name = "Card " + code; /* not in the card database (yet): its Dueling Nexus number */
+    c.pop = !!c.img;
+    c.usePic = role === "hand" || !!(replay.opts.pics && c.img);
+    if (ent) {
+      var pos = ent[1] || 1;
+      c.faceDown = !!(pos & 10);                 /* face-down Attack (2) or Defense (8) */
+      c.pos = pos & 12 ? "def" : "atk";          /* face-up (4) or face-down (8) Defense */
+      if (isMonster(c) && !c.faceDown) {         /* the stats right now, boosts included */
+        if (ent[2] != null && ent[2] >= 0) c.atk = String(ent[2]);
+        if (ent[3] != null && ent[3] >= 0 && c.frame !== "link") c.def = String(ent[3]);
+      }
+    }
+    return c;
+  }
+  function rListItem(code) {
+    var d = replay.info[code];
+    return { name: d ? d.name : rName(code), frame: d ? frameOfResult(d) : "normal", img: d && replay.pics[d.name] || "" };
+  }
+  /* The board at the shown step, with the hero's side at the bottom. */
+  function rBoard() {
+    var st = replay.steps[replay.i], b = st.b, me = replay.hero, s = emptyState(), glowCode = st.ev.code;
+    s.turn = Math.max(1, b.turn); s.phase = b.phase;
+    [[me, "me"], [1 - me, "opp"]].forEach(function (pair) {
+      var P = b.p[pair[0]], side = pair[1], mine = side === "me";
+      s[side].name = replay.names[pair[0]];
+      s[side].lp = P.lp;
+      s[side].cards = P.hand.map(function (code) { var c = rCard(code, "hand"); c.revealed = mine && replay.opts.hand && !!code; return c; });
+      function put(k, code, role, ent) {
+        var c = rCard(code, role, ent);
+        if (role === "emz") c.owner = side;
+        if (replay.opts.glow && code && code === glowCode && !c.faceDown) { allCards(s, function (o) { o.glow = false; }); c.glow = true; }
+        s.zones[k] = { kind: "card", card: c };
+      }
+      /* Zone 0 is each duelist's leftmost; the opponent faces the hero, so theirs is mirrored. */
+      P.mz.forEach(function (e, q) {
+        if (!e) return;
+        if (q < 5) put(mine ? "3-" + (q + 1) : "1-" + (5 - q), e[0], "mon", e);
+        else put("2-" + ((q === 5) === mine ? 2 : 4), e[0], "emz", e);  /* zone 5 is the duelist's left EMZ */
+      });
+      P.sz.forEach(function (e, q) {
+        if (!e) return;
+        if (q < 5) put(mine ? "4-" + (q + 1) : "0-" + (5 - q), e[0], "st", e);
+        else if (q === 5) put(mine ? "3-0" : "1-6", e[0], "field", e);
+        /* zones 6 and 7 are Master Rule 4's Pendulum Zones, which this board doesn't have */
+      });
+      var keys = mine ? { deck: "4-6", extra: "4-0", gy: "3-6", ban: "2-6" } : { deck: "0-0", extra: "0-6", gy: "1-0", ban: "2-0" };
+      s.zones[keys.deck] = { count: P.deck, top: "back" };
+      s.zones[keys.extra] = { count: P.extra.length, top: "back" };
+      s.zones[keys.gy] = { count: P.gy.length, top: "normal", list: P.gy.slice().reverse().map(rListItem) };
+      s.zones[keys.ban] = { count: P.ban.length, top: "normal", list: P.ban.slice().reverse().map(rListItem) };
+    });
+    return s;
+  }
+  function rSave() {
+    try { localStorage.setItem(REPLAY_KEY, JSON.stringify({ text: replay.text, i: replay.i, hero: replay.hero, opts: replay.opts })); } catch (e) { /* storage unavailable or full */ }
+  }
+  /* Shows the current step: rebuilds the board and the step controls. */
+  function rShow() {
+    state = rBoard();
+    sel = null; lookupMsg = "";
+    fillSideInputs(); render(); renderEditor();
+    rControls();
+  }
+  function rControls() {
+    var n = replay.steps.length, st = replay.steps[replay.i];
+    $("#replay-range").max = n - 1; $("#replay-range").value = replay.i;
+    $("#replay-prev").disabled = replay.i === 0; $("#replay-next").disabled = replay.i === n - 1;
+    $("#replay-label").textContent = "Step " + (replay.i + 1) + " of " + n + " · Turn " + Math.max(1, st.b.turn) + " · " + rLabel(st);
+    $("#replay-turn").value = String(st.b.turn);
+    rSave();
+  }
+  function rGo(i) { if (!replay) return; replay.i = Math.max(0, Math.min(replay.steps.length - 1, i)); rShow(); }
+  function rStatus(msg, cls) { var el = $("#replay-status"); el.className = "hint" + (cls ? " " + cls : ""); el.textContent = msg; }
+  /* Fetches the details of every card in the replay from YGOPRODeck (by code, 50 at a time),
+     then their pictures from Cardsrealm (by name, 20 at a time), redrawing as they come. */
+  function rFetch(quiet) {
+    var R = replay, ids = R.codes.filter(function (c) { return !R.info[c]; }), batches = [];
+    for (var i = 0; i < ids.length; i += 50) batches.push(ids.slice(i, i + 50));
+    rStatus("Getting the details of " + R.codes.length + " cards…");
+    var failed = false;
+    var chain = batches.reduce(function (p, ids) {
+      return p.then(function () {
+        return fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?id=" + ids.join(","))
+          .then(function (r) { return r.json(); })
+          .then(function (j) { (j && j.data || []).forEach(function (d) {
+            R.info[d.id] = d;
+            (d.card_images || []).forEach(function (im) { if (!R.info[im.id]) R.info[im.id] = d; }); /* other artworks */
+          }); }, function () { failed = true; });
+      });
+    }, Promise.resolve());
+    chain.then(function () {
+      if (replay !== R) return;
+      if (!quiet) rShow();
+      var names = Object.keys(R.codes.reduce(function (o, c) { if (R.info[c]) o[R.info[c].name] = 1; return o; }, {}));
+      var nb = [];
+      for (var i = 0; i < names.length; i += 20) nb.push(names.slice(i, i + 20));
+      rStatus("Getting card pictures from Cardsrealm…");
+      return nb.reduce(function (p, list) {
+        return p.then(function () {
+          return getPictures(list).then(function (pics) { Object.keys(pics).forEach(function (n) { R.pics[n] = pics[n]; }); }, function () { failed = true; });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      if (replay !== R) return;
+      if (!quiet) rShow();
+      var missing = R.codes.filter(function (c) { return !R.info[c]; }).length;
+      rStatus(failed ? "Some card details or pictures couldn’t be fetched. " + (blocked.connect ? BLOCKED_TIP : "Load the replay again in a moment to retry.")
+        : missing ? "Loaded. " + missing + " card" + (missing === 1 ? "" : "s") + " weren’t found in the card database, so they show by number."
+        : "Loaded, with every card’s details and picture.", failed ? "bad" : "ok");
+    });
+  }
+  function rLoad(text, keep) {
+    var R = replayParse(text);  /* throws if it isn't a replay */
+    if (R.steps.length < 2) throw new Error("empty");
+    replay = { text: text, names: R.names, steps: R.steps, codes: R.codes, info: {}, pics: {},
+      i: keep ? Math.min(keep.i || 0, R.steps.length - 1) : 0, hero: keep ? keep.hero || 0 : 0,
+      opts: keep && keep.opts || { hand: true, pics: true, glow: true } };
+    $("#replay-hero").innerHTML = opt([[0, R.names[0]], [1, R.names[1]]], replay.hero);
+    var turns = []; R.steps.forEach(function (st) { if (turns.indexOf(st.b.turn) < 0) turns.push(st.b.turn); });
+    $("#replay-turn").innerHTML = opt(turns.map(function (n) {
+      var first = R.steps.filter(function (st) { return st.b.turn === n; })[0];
+      return [n, n ? "Turn " + n + " (" + R.names[first.b.turnPlayer] + ")" : "Before the first turn"];
+    }), 0);
+    ["hand", "pics", "glow"].forEach(function (o) { $("#replay-" + o).checked = replay.opts[o]; });
+    $("#replay-ctl").hidden = false;
+    /* Coming back to the builder keeps the board as it was left, edits included. */
+    if (keep && keep.restore) rControls(); else rShow();
+    rFetch(keep && keep.restore);
   }
 
   /* ---------- Side panels ---------- */
@@ -2516,7 +2944,34 @@ details[open] summary { margin-bottom: 8px; }
   logStyle.textContent = scoped.replace(/#workskin /g, "#workskin-log ");
   document.head.appendChild(logStyle);
 
+  /* ---------- Replay controls ---------- */
+  var bm = $("#nexus-bm");
+  bm.href = "javascript:" + encodeURIComponent("(" + nexusGrab.toString() + ")()");
+  bm.addEventListener("click", function (e) { e.preventDefault(); rStatus("Drag the button to your bookmarks bar instead, then click it there while a Dueling Nexus replay is open."); });
+  $("#replay-load").addEventListener("click", function () {
+    try { rLoad($("#replay-in").value.trim()); $("#replay-in").value = ""; }
+    catch (e) { rStatus("That isn’t a replay from the bookmark. Click the bookmark on the Dueling Nexus replay page, press Copy, and paste here.", "bad"); }
+  });
+  $("#replay-prev").addEventListener("click", function () { rGo(replay.i - 1); });
+  $("#replay-next").addEventListener("click", function () { rGo(replay.i + 1); });
+  $("#replay-range").addEventListener("input", function () { rGo(+this.value); });
+  $("#replay-turn").addEventListener("change", function () {
+    var n = +this.value; rGo(replay.steps.findIndex(function (st) { return st.b.turn === n; }));
+  });
+  $("#replay-hero").addEventListener("change", function () { replay.hero = +this.value; rShow(); });
+  ["hand", "pics", "glow"].forEach(function (o) {
+    $("#replay-" + o).addEventListener("change", function () { replay.opts[o] = this.checked; rShow(); });
+  });
+  $("#replay-close").addEventListener("click", function () {
+    replay = null; $("#replay-ctl").hidden = true; rStatus("");
+    try { localStorage.removeItem(REPLAY_KEY); } catch (e) { /* storage unavailable */ }
+  });
+
   syncSite(); fillSideInputs(); render(); renderEditor();
+  try {
+    var savedReplay = JSON.parse(localStorage.getItem(REPLAY_KEY));
+    if (savedReplay && savedReplay.text) { savedReplay.restore = true; rLoad(savedReplay.text, savedReplay); }
+  } catch (e) { /* no replay saved, or storage unavailable */ }
 })();
 </script>
 
