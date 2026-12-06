@@ -248,7 +248,9 @@ input:disabled + span { opacity: 0.5; }
 #workskin .ygo-mini-pile[data-z] { cursor: pointer; }
 #workskin .ygo-mini-pile[data-z]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
-.replay-how { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.replay-how { margin: 8px 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.replay-alt { margin: 4px 0 8px; }
+.replay-alt summary { cursor: pointer; font-size: 13px; }
 .bookmarklet { display: inline-block; margin-top: 4px; cursor: grab; text-decoration: none; }
 .replay-step { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
 .replay-step input[type="range"] { flex: 1; min-width: 0; }
@@ -1358,16 +1360,22 @@ details[open] summary { margin-bottom: 8px; }
       <section class="panel" aria-labelledby="replay-h">
         <h3 id="replay-h">Dueling Nexus replay (optional)</h3>
         <p class="hint" style="margin-bottom:10px">Turn a duel from Dueling Nexus into boards, one step at a time.</p>
-        <ol class="replay-how">
-          <li>Drag this button to your browser’s bookmarks bar (once): <a class="btn-ghost bookmarklet" id="nexus-bm" href="#">Copy from Dueling Nexus</a></li>
-          <li>Open the replay on <b>duelingnexus.com</b>, wait until the duel starts playing, then click the bookmark. It copies the replay.</li>
-          <li>Paste it here and press <b>Load the replay</b>.</li>
-        </ol>
-        <textarea id="replay-in" rows="3" spellcheck="false" aria-label="Replay copied from Dueling Nexus"></textarea>
-        <div class="code-bar" style="margin-top:8px">
-          <button type="button" class="btn" id="replay-load">Load the replay</button>
-          <span class="hint" id="replay-status" aria-live="polite"></span>
+        <div class="field"><label for="replay-url">Replay link</label>
+          <div class="inline"><input type="url" id="replay-url" placeholder="https://duelingnexus.com/replay/…" autocomplete="off">
+            <button type="button" class="btn" id="replay-fetch">Load</button></div>
+          <p class="hint" id="replay-status" aria-live="polite"></p>
         </div>
+        <details class="replay-alt">
+          <summary>If the link won’t load: copy the replay with a bookmark (Chrome)</summary>
+          <ol class="replay-how">
+            <li>Drag this button to your bookmarks bar (once): <a class="btn-ghost bookmarklet" id="nexus-bm" href="#">Copy from Dueling Nexus</a></li>
+            <li>Open the replay on <b>duelingnexus.com</b>, wait until the duel starts playing, then click the bookmark. It copies the replay.</li>
+            <li>Paste it here and press <b>Load the copied replay</b>.</li>
+          </ol>
+          <p class="hint">Some browsers, like Edge and Vivaldi, don’t keep a script as a bookmark, so this only works in browsers that do, like Chrome.</p>
+          <textarea id="replay-in" rows="3" spellcheck="false" aria-label="Replay copied from Dueling Nexus"></textarea>
+          <div class="code-bar" style="margin-top:8px"><button type="button" class="btn-ghost" id="replay-load">Load the copied replay</button></div>
+        </details>
         <div id="replay-ctl" hidden>
           <div class="row2">
             <div class="field"><label for="replay-hero">At the bottom (the hero)</label><select id="replay-hero"></select></div>
@@ -2486,13 +2494,10 @@ details[open] summary { margin-bottom: 8px; }
   var PHASE_OF = { 1: "DP", 2: "SP", 4: "MP1", 8: "BP", 16: "BP", 32: "BP", 64: "BP", 128: "BP", 256: "MP2", 512: "EP" };
   var PHASE_NAME = { DP: "Draw Phase", SP: "Standby Phase", MP1: "Main Phase 1", BP: "Battle Phase", MP2: "Main Phase 2", EP: "End Phase" };
 
-  /* The bookmark itself. It runs on duelingnexus.com, so it uses nothing from this page. */
-  function nexusGrab() {
-    var G = window.Game;
-    if (!G || !G.replayMessages || !G.replayMessages.length) {
-      alert("This works on a Dueling Nexus replay. Open the replay, wait until the duel starts playing, then click the bookmark again.");
-      return;
-    }
+  /* Trims Dueling Nexus's replay messages to what the board needs: zone contents, card
+     moves, turns, phases, LP, and the event messages that make the steps. Used by the link
+     loader here, and by the bookmark on duelingnexus.com, so it uses nothing else from this page. */
+  function nexusTrim(list) {
     var KEEP = { RoomPlayerJoined: ["name", "position"], GameStart: ["lifePoints", "deckSize", "extraDeckSize"], GameUpdateData: ["controller", "location"],
       GameDraw: ["player"], GameNewTurn: ["player", "currentTurn"], GameNewPhase: ["phase"],
       GameMove: ["cardCode", "previousController", "previousLocation", "previousSequence", "currentController", "currentLocation", "currentSequence", "currentPosition"],
@@ -2501,7 +2506,7 @@ details[open] summary { margin-bottom: 8px; }
       GameAttack: ["attackerController", "attackerSequence", "defenderController", "defenderLocation", "defenderSequence"],
       GameDamage: ["player", "amount"], GameRecover: ["player", "amount"], GamePayLpCost: ["player", "amount"], GameLpUpdate: ["player", "lifePoints", "lp"], GameWin: ["player"] };
     var seat = {}, msgs = [];
-    G.replayMessages.forEach(function (m) {
+    list.forEach(function (m) {
       var keys = KEEP[m.type]; if (!keys) return;
       var o = { t: m.type };
       keys.forEach(function (k) { if (m[k] != null) o[k] = m[k]; });
@@ -2515,8 +2520,21 @@ details[open] summary { margin-bottom: 8px; }
       }
       msgs.push(o);
     });
-    var names = msgs.filter(function (m) { return m.t === "RoomPlayerJoined"; }).map(function (m) { return m.name; }).join(" vs ");
-    var text = JSON.stringify({ duelboard: 1, from: "Dueling Nexus", url: location.href, seat: seat, msgs: msgs });
+    return { duelboard: 1, from: "Dueling Nexus", seat: seat, msgs: msgs };
+  }
+
+  /* The bookmark (for browsers that keep a script as a bookmark, like Chrome). It runs on
+     duelingnexus.com, where the replay has already loaded, and is given nexusTrim. */
+  function nexusGrab(trim) {
+    var G = window.Game;
+    if (!G || !G.replayMessages || !G.replayMessages.length) {
+      alert("This works on a Dueling Nexus replay. Open the replay, wait until the duel starts playing, then click the bookmark again.");
+      return;
+    }
+    var data = trim(G.replayMessages);
+    data.url = location.href;
+    var names = data.msgs.filter(function (m) { return m.t === "RoomPlayerJoined"; }).map(function (m) { return m.name; }).join(" vs ");
+    var text = JSON.stringify(data);
     var old = document.getElementById("duelboard-copy"); if (old) old.parentNode.removeChild(old);
     var box = document.createElement("div");
     box.id = "duelboard-copy";
@@ -2530,7 +2548,7 @@ details[open] summary { margin-bottom: 8px; }
     ta.value = text;
     msg.textContent = "The replay of " + names + " is ready to copy.";
     function copied(ok) {
-      msg.textContent = ok ? "Copied. Paste it into the builder's Dueling Nexus replay box." : "Press Ctrl+C (or ⌘C) to copy it, then paste it into the builder.";
+      msg.textContent = ok ? "Copied. Paste it into the builder's Dueling Nexus replay box." : "Press Ctrl+C (or \u2318C) to copy it, then paste it into the builder.";
       ta.focus(); ta.select();
     }
     btns[0].onclick = function () {
@@ -2542,6 +2560,49 @@ details[open] summary { margin-bottom: 8px; }
     btns[1].onclick = function () { box.parentNode.removeChild(box); };
     document.body.appendChild(box);
     btns[0].onclick();
+  }
+
+  /* Loading by link: the builder asks Dueling Nexus's replay server for the duel itself, the
+     same way the replay page does, so it works in any browser. Each replay page names its
+     server; if that page can't be read from here, the usual server is tried. */
+  var NEXUS_HOST = "wss://eu.duelingnexus.com";
+  function nexusId(s) { var m = String(s || "").match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i); return m ? m[0].toLowerCase() : null; }
+  function nexusHost(id) {
+    return fetch("https://duelingnexus.com/replay/" + id)
+      .then(function (r) { return r.text(); })
+      .then(function (html) { var m = html.match(/var Host\s*=\s*"(wss:\/\/[a-z0-9.-]+\.duelingnexus\.com)"/i); return m ? m[1] : NEXUS_HOST; })
+      .catch(function () { return NEXUS_HOST; });
+  }
+  /* Resolves to the replay's messages: the server sends the whole duel at once, ending with
+     the result, so it stops at GameWin or once the messages stop coming. */
+  function nexusFetch(id) {
+    return nexusHost(id).then(function (host) {
+      return new Promise(function (resolve, reject) {
+        var got = [], idle = null, done = false, opened = false, ws;
+        /* Connected but no duel came back: the replay doesn't exist or has expired. */
+        function finish() {
+          if (done) return; done = true;
+          clearTimeout(idle); clearTimeout(limit);
+          try { ws.close(); } catch (e) { /* already closed */ }
+          if (got.some(function (m) { return m.type === "GameStart"; })) resolve(got); else reject(new Error(opened ? "empty" : "connect"));
+        }
+        var limit = setTimeout(finish, 30000);
+        try { ws = new WebSocket(host + "/gameserver/"); } catch (e) { finish(); return; }
+        ws.onopen = function () {
+          opened = true;
+          ws.send(JSON.stringify({ type: "LoadReplay", replayId: id }));
+          idle = setTimeout(finish, 10000);  /* nothing at all after 10 seconds */
+        };
+        ws.onmessage = function (e) {
+          var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+          got.push(m);
+          clearTimeout(idle);
+          if (m.type === "GameWin") finish(); else idle = setTimeout(finish, 2000);
+        };
+        ws.onerror = finish;
+        ws.onclose = finish;
+      });
+    });
   }
 
   /* Plays the copied messages through, and returns the duelists' names, every card code
@@ -2946,8 +3007,26 @@ details[open] summary { margin-bottom: 8px; }
 
   /* ---------- Replay controls ---------- */
   var bm = $("#nexus-bm");
-  bm.href = "javascript:" + encodeURIComponent("(" + nexusGrab.toString() + ")()");
+  bm.href = "javascript:" + encodeURIComponent("(" + nexusGrab.toString() + ")(" + nexusTrim.toString() + ")");
   bm.addEventListener("click", function (e) { e.preventDefault(); rStatus("Drag the button to your bookmarks bar instead, then click it there while a Dueling Nexus replay is open."); });
+  function replayFromLink() {
+    var id = nexusId($("#replay-url").value);
+    if (!id) { rStatus("Paste a replay link from Dueling Nexus, like https://duelingnexus.com/replay/9a27dfda-….", "bad"); return; }
+    var btn = $("#replay-fetch"); btn.disabled = true;
+    rStatus("Getting the replay from Dueling Nexus…");
+    nexusFetch(id).then(function (list) {
+      btn.disabled = false;
+      var data = nexusTrim(list); data.url = "https://duelingnexus.com/replay/" + id;
+      try { rLoad(JSON.stringify(data)); } catch (e) { rStatus("That replay has no duel in it to show.", "bad"); }
+    }, function (e) {
+      btn.disabled = false;
+      rStatus(e && e.message === "empty"
+        ? "Dueling Nexus sent nothing for this replay. Check the link, or open it on duelingnexus.com: old replays expire."
+        : "Couldn’t reach Dueling Nexus’s replay server. Check your connection and try again, or copy the replay with the bookmark below.", "bad");
+    });
+  }
+  $("#replay-fetch").addEventListener("click", replayFromLink);
+  $("#replay-url").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); replayFromLink(); } });
   $("#replay-load").addEventListener("click", function () {
     try { rLoad($("#replay-in").value.trim()); $("#replay-in").value = ""; }
     catch (e) { rStatus("That isn’t a replay from the bookmark. Click the bookmark on the Dueling Nexus replay page, press Copy, and paste here.", "bad"); }
