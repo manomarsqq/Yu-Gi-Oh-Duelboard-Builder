@@ -194,7 +194,9 @@
    The brown mat. In the HTML it's a <table> with 5 rows and 7 columns:
      row 1: opponent's Deck | 5 Spell/Trap zones | Extra Deck
      row 2: opponent's GY   | 5 Monster zones    | Field zone
-     row 3: Extra Monster Zones, phase badge, turn badge
+     row 3: opponent's banished cards | Extra Monster Zones, phase badge,
+            turn badge | your banished cards (a banished pile is a normal
+            pile, like the GY; with none banished the cell stays blank)
      row 4: your Field zone | 5 Monster zones    | GY
      row 5: your Extra Deck | 5 Spell/Trap zones | Deck
    A table is used because AO3 keeps tables intact, so the grid can't fall apart.
@@ -798,8 +800,9 @@
 .ygo-hand .ygo-hover { font-size: 1em; }
 
 /* =====================================================================
-   16. GRAVEYARD AND EXTRA DECK LISTS (optional)
-   Lets readers see the cards in a Graveyard or an Extra Deck. Pointing
+   16. GRAVEYARD, EXTRA DECK AND BANISHED LISTS (optional)
+   Lets readers see the cards in a Graveyard, an Extra Deck or a pile of
+   banished cards. Pointing
    at (or tapping) the pile shows its cards over the info panel, the same
    way a hover info panel does (section 14). Put this inside the pile,
    after its "GY" or "Extra" label (for a Graveyard, newest card first):
