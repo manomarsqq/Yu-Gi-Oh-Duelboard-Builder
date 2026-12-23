@@ -1097,12 +1097,78 @@
 .ygo-link-step { padding: 0.32em 0; }
 .ygo-link-step strong { color: #ffd479; }
 .ygo-outcome { color: #becfe3; }
-.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-bar { background: #102957; }
-.ygo-theme-city .ygo-zone { border-color: #5592d8; }
-.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-bar { background: #6a2130; }
-.ygo-theme-academy .ygo-zone { border-color: #bc8763; }
-.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-bar { background: #083843; }
-.ygo-theme-future .ygo-zone { border-color: #47becd; box-shadow: inset 0 0 0.75em #125068; }
+.ygo-night .ygo-slot .ygo-rule, .ygo-night .ygo-traits { display: none; }
+.ygo-reading .ygo-materials { display: block; margin-top: 0.5em; font-weight: bold; }
+.ygo-reading .ygo-materials + .ygo-spot-text { margin-top: 0.1em; }
+.ygo-reading .ygo-rule { display: block; padding: 0.4em 0; font-weight: bold; font-size: 0.9em; }
+
+/* Battle City at sunset */
+.ygo-night.ygo-theme-city { background: #0d1838; border-color: #436aa4; }
+.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-ground .ygo-bar {
+  background: linear-gradient(115deg, #192860 20%, #254b90 39%, #0a1530 39%, #0a1530 61%, #254b90 61%, #192860 80%);
+  border-bottom: 3px solid #ffad66;
+}
+.ygo-theme-city .ygo-score .ygo-pname, .ygo-theme-city .ygo-lp-num { font-style: italic; }
+.ygo-theme-city .ygo-clock div:first-child, .ygo-theme-city .ygo-reading .ygo-spot-type { color: #ffbc81; }
+.ygo-theme-city .ygo-ground { background: linear-gradient(#091432, #394b94 22%, #ad638c 37%, #ffb66a 50%, #443063 54%, #101b41 82%, #0a1028); }
+.ygo-skyline { position: absolute; top: 24%; left: 0; width: 100%; height: 29%; text-align: center; overflow: hidden; }
+.ygo-skyline p { height: 100%; }
+.ygo-tower {
+  display: inline-block; width: 5.88%; vertical-align: bottom; border-top: 0.2em solid #16183b;
+  background: repeating-linear-gradient(90deg, #171c40 0, #171c40 5px, transparent 5px, transparent 8px), repeating-linear-gradient(#202348 0, #202348 9px, #bd876e 9px, #bd876e 11px);
+}
+.ygo-tower-s { height: 24%; }
+.ygo-tower-m { height: 42%; }
+.ygo-tower-l { height: 68%; }
+.ygo-tower-t { height: 100%; }
+.ygo-theme-city .ygo-zone { background: rgba(6,17,48,0.66); border: 1px solid #afcfff; box-shadow: inset 0 0 0.6em #173970; }
+.ygo-theme-city .ygo-hand { background: rgba(9,19,46,0.58); border-bottom: 1px solid #436aa4; }
+.ygo-theme-city .ygo-hand-label, .ygo-theme-city .ygo-phase, .ygo-theme-city .ygo-turn { background: #102451; border-left: 3px solid #ffad66; border-radius: 0; }
+.ygo-theme-city .ygo-list, .ygo-theme-city .ygo-reading.ygo-spot { background: #101f40; border-top: 2px solid #ffad66; border-radius: 0; }
+.ygo-theme-city .ygo-reading .ygo-spot-name { color: #fff4d4; font-style: italic; }
+
+/* Duel Academy */
+.ygo-night.ygo-theme-academy { background: #f3e5c7; border: 3px double #c7a15c; }
+.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-ground .ygo-bar {
+  font-family: Georgia, serif; background: linear-gradient(110deg, #70192c 40%, #361828 40%, #172239 60%, #173965 60%); border-bottom: 4px double #e8bf73;
+}
+.ygo-theme-academy .ygo-plate .ygo-lp-num { color: #ffe19b; }
+.ygo-theme-academy .ygo-plate .ygo-lp-fill { background: #f6cd7d; }
+.ygo-theme-academy .ygo-ground { background: linear-gradient(#761c33, #ad4851 46%, #e0b869 46%, #faeaca 47%, #faeaca 53%, #e0b869 54%, #3768a0 54%, #142f54); }
+.ygo-theme-academy .ygo-zone { background: rgba(27,15,29,0.55); border: 3px double #f3d89a; border-radius: 0.48em; color: #ffeccc; }
+.ygo-theme-academy .ygo-hand { background: rgba(25,12,27,0.35); border-top: 1px solid #e0b869; border-bottom: 1px solid #e0b869; }
+.ygo-theme-academy .ygo-hand .ygo-hand-label, .ygo-theme-academy .ygo-turn, .ygo-theme-academy .ygo-phase {
+  background: #fff0ce; color: #491b23; font-family: Georgia, serif; border: 1px solid #bb8a43;
+}
+.ygo-theme-academy .ygo-hand .ygo-hand-size { color: #4b3b30; }
+.ygo-theme-academy .ygo-list, .ygo-theme-academy .ygo-reading.ygo-spot { background: #fff4da; color: #362129; border-top: 3px double #be8e4a; font-family: Georgia, serif; }
+.ygo-theme-academy .ygo-reading .ygo-spot-name, .ygo-theme-academy .ygo-reading .ygo-spot-type, .ygo-theme-academy .ygo-gy-card .ygo-gy-name, .ygo-theme-academy .ygo-gy-card summary:after { color: #731d2d; }
+.ygo-theme-academy .ygo-reading .ygo-spot-text, .ygo-theme-academy .ygo-reading .ygo-original, .ygo-theme-academy .ygo-reading .ygo-bullet { color: #31232a; }
+.ygo-theme-academy .ygo-reading .ygo-s-atk, .ygo-theme-academy .ygo-reading .ygo-down { color: #96222b; }
+.ygo-theme-academy .ygo-reading .ygo-s-def { color: #174777; }
+.ygo-theme-academy .ygo-reading .ygo-up { color: #126143; }
+
+/* Holographic */
+.ygo-night.ygo-theme-future { border-radius: 0; border-color: #52edde; background: #050c22; }
+.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-ground .ygo-bar {
+  background: linear-gradient(125deg, #40146b, #111032 36%, #071024 62%, #035762); border-radius: 0; border-bottom: 2px solid #65ffe3; font-family: Consolas, monospace;
+}
+.ygo-theme-future .ygo-score .ygo-plate-opp { color: #f4a5ff; }
+.ygo-theme-future .ygo-score .ygo-plate-me, .ygo-theme-future .ygo-clock div:first-child { color: #68ffed; }
+.ygo-theme-future .ygo-score .ygo-lp-fill { box-shadow: 0 0 0.6em currentColor; }
+.ygo-theme-future .ygo-ground {
+  background: repeating-linear-gradient(60deg, rgba(120,227,255,0.13) 0, rgba(120,227,255,0.13) 1px, transparent 1px, transparent 1.6em),
+    repeating-linear-gradient(-60deg, rgba(120,227,255,0.13) 0, rgba(120,227,255,0.13) 1px, transparent 1px, transparent 1.6em),
+    linear-gradient(150deg, #080b1d, #390f64 39%, #111339 54%, #074257 73%, #05091d); border-radius: 0;
+}
+.ygo-theme-future .ygo-zone { background: rgba(14,29,64,0.72); color: #97fff0; border: 1px solid #61f4dc; border-radius: 0; box-shadow: 0 0 0.55em #217d9c, inset 0 0 0.85em #1c6480; }
+.ygo-theme-future .ygo-hand { background: rgba(2,7,24,0.65); border-left: 3px solid #cb76ff; border-right: 3px solid #44efd4; }
+.ygo-theme-future .ygo-hand-label, .ygo-theme-future .ygo-turn, .ygo-theme-future .ygo-phase { background: #051730; color: #8cffee; border-radius: 0; border-bottom: 2px solid #61f4dc; font-family: Consolas, monospace; }
+.ygo-theme-future .ygo-list, .ygo-theme-future .ygo-reading.ygo-spot { background: linear-gradient(120deg, #21103a, #08102a 65%, #05303c); border: 1px solid #65ffe3; border-radius: 0; }
+.ygo-theme-future .ygo-reading .ygo-spot-name, .ygo-theme-future .ygo-gy-card .ygo-gy-name { color: #87ffec; font-family: Consolas, monospace; }
+.ygo-theme-future .ygo-reading .ygo-spot-type { color: #ebb2ff; }
+.ygo-night .ygo-ground.ygo-terrain { background: #000; }
+.ygo-night .ygo-terrain .ygo-zone { background: rgba(0,0,0,0.42); }
 .ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
 .ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
 

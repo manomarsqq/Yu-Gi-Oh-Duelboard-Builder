@@ -1,6 +1,6 @@
 # Duel Board Builder
 
-Open [index.html](index.html) in a browser to build a Yu-Gi-Oh! duel for AO3 or fiction.live. The editor saves your current board in that browser. Copy a scene before switching examples or replay steps.
+Open [index.html](index.html) in a browser to build a Yu-Gi-Oh! duel for AO3 or fiction.live. The editor saves your current board in that browser. A local file and the hosted site keep separate drafts, including the selected posting platform. Copy a scene before switching examples or replay steps.
 
 ## Try the example
 
@@ -15,11 +15,21 @@ Open [index.html](index.html) in a browser to build a Yu-Gi-Oh! duel for AO3 or 
 3. Check the chapter with and without creator styling. The field layout needs the Work Skin. Cards and piles use native expandable HTML, so the text still opens without JavaScript or hover. Remote pictures require a working host and the reader’s image settings must allow them.
 4. To continue the duel, paste the HTML into **Edit a board you made before**. A pasted scene restores what readers could see. Hidden identities stay in the browser draft only. Loading another board replaces that draft.
 
+## Make your own theme
+
+1. In **Board appearance**, choose a theme and open **Customize theme**. Pick colors or enter six-digit hex codes. Set one mat color for a solid field or both for a gradient. Changing the mat replaces the preset pattern. A direct HTTPS image can sit over the mat, and a face-up Field Spell takes priority. The image link will be public in the board code.
+2. Change the lettering and zone style. Use the arrow beside a color to undo that override, or **Restore preset** to remove all edits to this preset. Every preset keeps its own edits in the current draft.
+3. Give your design a name and choose **Save** to keep it in this browser. Choose a saved theme and **Apply** to reuse it. A board pasted back into the builder restores its own design even on a different computer.
+4. Copy the **board code** and **Work Skin** after customizing. The full stylesheet includes your current design and saved themes. To keep custom designs from other chapters that aren't saved in this browser, use **Copy theme CSS** and append those rules to your existing updated skin. The same approach works with the story CSS on fiction.live.
+
 ## Setting the scene
 
-- **Board appearance** offers a black field, Battle City, Duel Academy and holographic accents. Choose classic DM / GX to hide both Extra Monster Zones. Switching back restores their draft contents. The classic export omits those zones’ cards.
+- **Board appearance** controls the theme, layout, field scenery and stat changes. Choose classic DM / GX to hide both Extra Monster Zones. Switching back restores their draft contents. The classic export omits those zones’ cards.
 - **Field Spells** use the artwork area of the linked card image. Set a landscape URL in the Field Zone for a different crop or custom card. Automatic selection checks the bottom and top fields, then the partners. Choose a preferred field when multiple spells are active, or turn scenery off. Set cards do not reveal their scenery.
-- **Stats** show the current ATK in Attack Position or DEF in Defense Position. Green and red arrows mark changes. The details show both current and printed values. Each active Sogen adds 200 to Warriors and Beast-Warriors identified by the type line. You can disable this rule. Use **Current ATK** and **Current DEF** for other effects. Explicit current values override the automatic bonus. Replay stats come from the replay.
+- **Stat changes** are attached to the card that causes them. Select a Field Spell, Spell/Trap or monster and choose **Add ATK / DEF change**. Enter signed values such as +500 and -200. Leave a stat blank to keep it unchanged. Choose whose monsters are affected and optionally limit them by type (comma-separated) and attribute. Add a second change for a different group. Sogen starts with its editable +200/+200 rule.
+- **Stats** show ATK in Attack Position and DEF in Defense Position. Open the card for current and printed values. Matching changes stack while their sources are face-up in play. A manual **Current ATK** or **Current DEF** takes priority for that stat. Imported replays start with changes disabled to preserve their numbers.
+- **Themes** include Black void, Battle City at sunset, Duel Academy with a two-tone mat, and Holographic with a neon grid. An active Field Spell’s scenery replaces the mat. Its stat changes are independent of the scenery setting.
+- **Missing pile descriptions** can be filled from YGOPRODeck using **Fill missing descriptions** in a Graveyard, Extra Deck or banished pile. Only names of revealed cards with blank text are queried. For your own cards, open **Edit card or visibility** and enter **Card text**.
 - **Portraits and card sleeves** take direct image links for each duelist. Leave a sleeve blank to use the classic back.
 - **Visibility** is per card. Reveal individual hand cards, set cards face-down and mark pile entries as concealed, or enter a total larger than the visible list. The Main Deck shows a count. The export omits hidden names, pictures and effects. Check that your own chain descriptions and damage lines avoid spoilers.
 - **Card reveals** can be copied from a selected public card for use between paragraphs. Use **Highlight this card** to feature its details below the field.

@@ -291,6 +291,28 @@ details[open] summary { margin-bottom: 8px; }
 
 #workskin.preview [data-z] .ygo-banish-empty { visibility: visible; }
 
+.stat-controls { border-top: 1px solid #364153; margin: 1em 0; padding-top: 0.8em; }
+.stat-rule { padding: 0.75em; margin: 0.6em 0; background: #101621; border: 1px solid #344159; border-radius: 0.55em; }
+.stat-rule label.field { display: block; margin-bottom: 0.5em; }
+.stat-rule input, .stat-rule select { display: block; width: 100%; margin-top: 0.25em; }
+.stat-controls .hint, #pile-status { margin: 0.35em 0 0.6em; }
+#paint-editor { padding: 0.6em 0.75em; margin: 0 0 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+#paint-editor[open] summary { margin-bottom: 0.65em; }
+#paint-editor .hint { margin: 0.35em 0 0.8em; }
+#paint-editor .field { margin-bottom: 9px; }
+#paint-editor .inline > input, #paint-saved { min-width: 0; }
+#paint-count { font-size: 0.83em; font-weight: 600; color: var(--accent); }
+.paint-pair { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); }
+.paint-pair:focus-within { outline: 2px solid var(--accent); }
+.paint-pair input[type="color"] { width: 28px; height: 28px; padding: 0; border: none; background: none; cursor: pointer; flex: 0 0 auto; }
+.paint-pair input[type="text"] { min-width: 0; font: 0.8rem var(--f-mono); padding: 3px 0; border: none; background: none; outline: none; }
+.paint-pair input[aria-invalid="true"] { color: var(--bad); text-decoration: underline wavy; }
+.paint-pair button { background: none; color: var(--accent); border: none; font-size: 1em; padding: 2px 3px; cursor: pointer; }
+.paint-pair button:disabled { opacity: 0.25; cursor: default; }
+#paint-status:empty { display: none; }
+@media (max-width: 410px) { #paint-editor { padding: 8px; } #paint-colors { gap: 0 6px; } .paint-pair { gap: 1px; } .paint-pair input[type="text"] { font-size: 0.73rem; } }
+@media (max-width: 350px) { #paint-colors { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -1395,12 +1417,78 @@ details[open] summary { margin-bottom: 8px; }
 .ygo-link-step { padding: 0.32em 0; }
 .ygo-link-step strong { color: #ffd479; }
 .ygo-outcome { color: #becfe3; }
-.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-bar { background: #102957; }
-.ygo-theme-city .ygo-zone { border-color: #5592d8; }
-.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-bar { background: #6a2130; }
-.ygo-theme-academy .ygo-zone { border-color: #bc8763; }
-.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-bar { background: #083843; }
-.ygo-theme-future .ygo-zone { border-color: #47becd; box-shadow: inset 0 0 0.75em #125068; }
+.ygo-night .ygo-slot .ygo-rule, .ygo-night .ygo-traits { display: none; }
+.ygo-reading .ygo-materials { display: block; margin-top: 0.5em; font-weight: bold; }
+.ygo-reading .ygo-materials + .ygo-spot-text { margin-top: 0.1em; }
+.ygo-reading .ygo-rule { display: block; padding: 0.4em 0; font-weight: bold; font-size: 0.9em; }
+
+/* Battle City at sunset */
+.ygo-night.ygo-theme-city { background: #0d1838; border-color: #436aa4; }
+.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-ground .ygo-bar {
+  background: linear-gradient(115deg, #192860 20%, #254b90 39%, #0a1530 39%, #0a1530 61%, #254b90 61%, #192860 80%);
+  border-bottom: 3px solid #ffad66;
+}
+.ygo-theme-city .ygo-score .ygo-pname, .ygo-theme-city .ygo-lp-num { font-style: italic; }
+.ygo-theme-city .ygo-clock div:first-child, .ygo-theme-city .ygo-reading .ygo-spot-type { color: #ffbc81; }
+.ygo-theme-city .ygo-ground { background: linear-gradient(#091432, #394b94 22%, #ad638c 37%, #ffb66a 50%, #443063 54%, #101b41 82%, #0a1028); }
+.ygo-skyline { position: absolute; top: 24%; left: 0; width: 100%; height: 29%; text-align: center; overflow: hidden; }
+.ygo-skyline p { height: 100%; }
+.ygo-tower {
+  display: inline-block; width: 5.88%; vertical-align: bottom; border-top: 0.2em solid #16183b;
+  background: repeating-linear-gradient(90deg, #171c40 0, #171c40 5px, transparent 5px, transparent 8px), repeating-linear-gradient(#202348 0, #202348 9px, #bd876e 9px, #bd876e 11px);
+}
+.ygo-tower-s { height: 24%; }
+.ygo-tower-m { height: 42%; }
+.ygo-tower-l { height: 68%; }
+.ygo-tower-t { height: 100%; }
+.ygo-theme-city .ygo-zone { background: rgba(6,17,48,0.66); border: 1px solid #afcfff; box-shadow: inset 0 0 0.6em #173970; }
+.ygo-theme-city .ygo-hand { background: rgba(9,19,46,0.58); border-bottom: 1px solid #436aa4; }
+.ygo-theme-city .ygo-hand-label, .ygo-theme-city .ygo-phase, .ygo-theme-city .ygo-turn { background: #102451; border-left: 3px solid #ffad66; border-radius: 0; }
+.ygo-theme-city .ygo-list, .ygo-theme-city .ygo-reading.ygo-spot { background: #101f40; border-top: 2px solid #ffad66; border-radius: 0; }
+.ygo-theme-city .ygo-reading .ygo-spot-name { color: #fff4d4; font-style: italic; }
+
+/* Duel Academy */
+.ygo-night.ygo-theme-academy { background: #f3e5c7; border: 3px double #c7a15c; }
+.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-ground .ygo-bar {
+  font-family: Georgia, serif; background: linear-gradient(110deg, #70192c 40%, #361828 40%, #172239 60%, #173965 60%); border-bottom: 4px double #e8bf73;
+}
+.ygo-theme-academy .ygo-plate .ygo-lp-num { color: #ffe19b; }
+.ygo-theme-academy .ygo-plate .ygo-lp-fill { background: #f6cd7d; }
+.ygo-theme-academy .ygo-ground { background: linear-gradient(#761c33, #ad4851 46%, #e0b869 46%, #faeaca 47%, #faeaca 53%, #e0b869 54%, #3768a0 54%, #142f54); }
+.ygo-theme-academy .ygo-zone { background: rgba(27,15,29,0.55); border: 3px double #f3d89a; border-radius: 0.48em; color: #ffeccc; }
+.ygo-theme-academy .ygo-hand { background: rgba(25,12,27,0.35); border-top: 1px solid #e0b869; border-bottom: 1px solid #e0b869; }
+.ygo-theme-academy .ygo-hand .ygo-hand-label, .ygo-theme-academy .ygo-turn, .ygo-theme-academy .ygo-phase {
+  background: #fff0ce; color: #491b23; font-family: Georgia, serif; border: 1px solid #bb8a43;
+}
+.ygo-theme-academy .ygo-hand .ygo-hand-size { color: #4b3b30; }
+.ygo-theme-academy .ygo-list, .ygo-theme-academy .ygo-reading.ygo-spot { background: #fff4da; color: #362129; border-top: 3px double #be8e4a; font-family: Georgia, serif; }
+.ygo-theme-academy .ygo-reading .ygo-spot-name, .ygo-theme-academy .ygo-reading .ygo-spot-type, .ygo-theme-academy .ygo-gy-card .ygo-gy-name, .ygo-theme-academy .ygo-gy-card summary:after { color: #731d2d; }
+.ygo-theme-academy .ygo-reading .ygo-spot-text, .ygo-theme-academy .ygo-reading .ygo-original, .ygo-theme-academy .ygo-reading .ygo-bullet { color: #31232a; }
+.ygo-theme-academy .ygo-reading .ygo-s-atk, .ygo-theme-academy .ygo-reading .ygo-down { color: #96222b; }
+.ygo-theme-academy .ygo-reading .ygo-s-def { color: #174777; }
+.ygo-theme-academy .ygo-reading .ygo-up { color: #126143; }
+
+/* Holographic */
+.ygo-night.ygo-theme-future { border-radius: 0; border-color: #52edde; background: #050c22; }
+.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-ground .ygo-bar {
+  background: linear-gradient(125deg, #40146b, #111032 36%, #071024 62%, #035762); border-radius: 0; border-bottom: 2px solid #65ffe3; font-family: Consolas, monospace;
+}
+.ygo-theme-future .ygo-score .ygo-plate-opp { color: #f4a5ff; }
+.ygo-theme-future .ygo-score .ygo-plate-me, .ygo-theme-future .ygo-clock div:first-child { color: #68ffed; }
+.ygo-theme-future .ygo-score .ygo-lp-fill { box-shadow: 0 0 0.6em currentColor; }
+.ygo-theme-future .ygo-ground {
+  background: repeating-linear-gradient(60deg, rgba(120,227,255,0.13) 0, rgba(120,227,255,0.13) 1px, transparent 1px, transparent 1.6em),
+    repeating-linear-gradient(-60deg, rgba(120,227,255,0.13) 0, rgba(120,227,255,0.13) 1px, transparent 1px, transparent 1.6em),
+    linear-gradient(150deg, #080b1d, #390f64 39%, #111339 54%, #074257 73%, #05091d); border-radius: 0;
+}
+.ygo-theme-future .ygo-zone { background: rgba(14,29,64,0.72); color: #97fff0; border: 1px solid #61f4dc; border-radius: 0; box-shadow: 0 0 0.55em #217d9c, inset 0 0 0.85em #1c6480; }
+.ygo-theme-future .ygo-hand { background: rgba(2,7,24,0.65); border-left: 3px solid #cb76ff; border-right: 3px solid #44efd4; }
+.ygo-theme-future .ygo-hand-label, .ygo-theme-future .ygo-turn, .ygo-theme-future .ygo-phase { background: #051730; color: #8cffee; border-radius: 0; border-bottom: 2px solid #61f4dc; font-family: Consolas, monospace; }
+.ygo-theme-future .ygo-list, .ygo-theme-future .ygo-reading.ygo-spot { background: linear-gradient(120deg, #21103a, #08102a 65%, #05303c); border: 1px solid #65ffe3; border-radius: 0; }
+.ygo-theme-future .ygo-reading .ygo-spot-name, .ygo-theme-future .ygo-gy-card .ygo-gy-name { color: #87ffec; font-family: Consolas, monospace; }
+.ygo-theme-future .ygo-reading .ygo-spot-type { color: #ebb2ff; }
+.ygo-night .ygo-ground.ygo-terrain { background: #000; }
+.ygo-night .ygo-terrain .ygo-zone { background: rgba(0,0,0,0.42); }
 .ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
 .ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
 
@@ -1435,7 +1523,7 @@ details[open] summary { margin-bottom: 8px; }
   </header>
 
   <section class="panel" aria-labelledby="skin-h">
-    <h2 id="skin-h"><span class="step-no">1</span> <span class="site-ao3">Install the Work Skin (once)</span><span class="site-fl">Add the story CSS (once)</span></h2>
+    <h2 id="skin-h"><span class="step-no">1</span> <span class="site-ao3">Install the Work Skin</span><span class="site-fl">Add the story CSS</span></h2>
     <div class="field"><span class="legend">Where you’re posting</span>
       <div class="seg" role="radiogroup" aria-label="Where you’re posting">
         <label><input type="radio" name="site" id="site-ao3" value="ao3"><span>AO3</span></label>
@@ -1458,6 +1546,7 @@ details[open] summary { margin-bottom: 8px; }
         <span class="status" id="skin-status" aria-live="polite"></span>
       </div>
     </div>
+    <p class="hint" id="paint-reminder" hidden>This stylesheet includes your current and saved theme colors. After editing, update the stylesheet or append the new rules with <b>Copy theme CSS</b>.</p>
     <details>
       <summary>Show stylesheet code</summary>
       <textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea>
@@ -1529,10 +1618,43 @@ details[open] summary { margin-bottom: 8px; }
             <option value="modern">Modern · Extra Zones</option><option value="classic">DM / GX · Classic</option>
           </select></div>
         </div>
+        <details id="paint-editor">
+          <summary>Customize theme <span id="paint-count"></span></summary>
+          <p class="hint">Choose a color or type its hex code. Each preset keeps its own edits in this draft.</p>
+          <div class="row2" id="paint-colors"></div>
+          <div class="row2">
+            <div class="field"><label for="paint-font">Lettering</label>
+              <select id="paint-font"><option value="">Preset</option><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select>
+            </div>
+            <div class="field"><label for="paint-edge">Zone style</label>
+              <select id="paint-edge"><option value="">Preset</option><option value="sharp">Square</option><option value="soft">Rounded</option><option value="double">Double line</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="paint-photo">Playmat image URL (optional)</label>
+            <input id="paint-photo" type="url" placeholder="https://" autocomplete="off">
+            <p class="hint" id="paint-photo-note">A Field Spell takes priority over this image.</p>
+          </div>
+          <div class="code-bar">
+            <button type="button" class="btn-ghost" id="paint-reset">Restore preset</button>
+            <button type="button" class="btn-ghost" id="paint-copy">Copy theme CSS</button>
+          </div>
+          <p class="hint" id="paint-help">For a new skin, copy the full stylesheet above. To keep previous custom themes, append this theme’s CSS to your updated skin.</p>
+          <div class="field"><label for="paint-name">Save this design in this browser</label>
+            <div class="inline"><input type="text" id="paint-name" maxlength="40" placeholder="Theme name">
+              <button type="button" class="btn" id="paint-save">Save</button></div>
+          </div>
+          <div class="field" id="paint-library" hidden><label for="paint-saved">Saved themes</label>
+            <div class="inline"><select id="paint-saved"></select>
+              <button type="button" class="btn-ghost" id="paint-apply">Apply</button>
+              <button type="button" class="btn-ghost danger" id="paint-delete">Delete</button></div>
+          </div>
+          <p id="paint-status" class="hint" aria-live="polite"></p>
+        </details>
+
         <div class="field"><label for="scenery">Field Spell background</label><select id="scenery" data-p="scenery"></select>
           <p class="hint" id="scene-note"></p></div>
-        <label class="check"><input type="checkbox" id="autoStats" data-p="autoStats"><span>Apply Sogen’s +200 ATK/DEF to Warriors and Beast-Warriors</span></label>
-        <p class="hint">Current values entered by hand or supplied by a replay take priority. Set other modifiers in the monster’s zone.</p>
+        <label class="check"><input type="checkbox" id="autoStats" data-p="autoStats"><span>Apply stat changes from face-up cards</span></label>
+        <p class="hint">Select the card causing the change. Under Stat changes, enter amounts like +500 or -200 and choose the affected monsters. Current stats and replay values take priority.</p>
         <details><summary>Portraits and card sleeves</summary>
           <p class="hint">Use direct HTTPS picture links. A blank sleeve uses the classic spiral back.</p>
           <div id="duel-art"></div>
@@ -1750,12 +1872,42 @@ details[open] summary { margin-bottom: 8px; }
       mode: "single", teamLP: true, active: "me", turn: 1, phase: "DP",
       showInfo: true, zones: zones, log: { text: "⚔ Attack!", who: "opp", delta: -1000 } };
   }
+  // Match both the name and artwork before repairing old copies of the example.
+  var SAMPLE_TEXT = {
+    "Armored Lizard": [15480588, "A lizard with a very tough hide and a vicious bite."],
+    "Axe Raider": [48305365, "An axe-wielding monster of tremendous strength and agility."],
+    "Baby Dragon": [88819587, "Much more than just a child, this dragon is gifted with untapped power."],
+    "Beaver Warrior": [32452818, "What this creature lacks in size it makes up for in defense when battling in the prairie."],
+    "Celtic Guardian": [91152256, "An elf who learned to wield a sword, he baffles enemies with lightning-swift attacks."],
+    "Dark Magician": [46986414, "The ultimate wizard in terms of attack and defense."],
+    "Flame Swordsman": [45231177, "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\""],
+    "Gaia the Dragon Champion": [66889139, "\"Gaia The Fierce Knight\" + \"Curse of Dragon\""],
+    "Mystical Elf": [15025844, "A delicate elf that lacks offense, but has a terrific defense backed by mystical power."],
+    "Polymerization": [24094653, "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material."],
+    "Red-Eyes Black Dragon": [74677422, "A ferocious dragon with a deadly attack."],
+    "Sogen": [86318356, "All Warrior and Beast-Warrior monsters on the field gain 200 ATK/DEF."],
+    "Thousand Dragon": [41462083, "\"Time Wizard\" + \"Baby Dragon\""],
+    "Tiger Axe": [49791927, "A fast and powerful axe-wielding beast-warrior."],
+    "Time Wizard": [71625222, "Once per turn: You can toss a coin and call it. If you call it right, destroy all monsters your opponent controls. If you call it wrong, destroy as many monsters you control as possible, and if you do, take damage equal to half the total ATK those destroyed monsters had while face-up on the field."]
+  };
+  function upgradeCard(c) {
+    if (c.hidden) return;
+    if (!Array.isArray(c.changes)) c.changes = defaultChanges(c);
+    var sample = SAMPLE_TEXT[c.name];
+    if (Array.isArray(sample) && !c.text && (c.img || "").includes("/Karvp/ygocards@") &&
+        c.img.endsWith("/images/" + sample[0] + ".jpg")) c.text = sample[1];
+  }
   /* Boards saved before Tag Duels existed get the partners and their zones. */
   function upgrade(s) {
     var e = emptyState();
     ["opp2", "me2", "mode", "teamLP", "active", "theme", "era", "scenery", "autoStats", "chain", "includeChain"].forEach(function (f) { if (s[f] == null) s[f] = e[f]; });
     Object.keys(e.zones).forEach(function (k) { if (!s.zones[k]) s.zones[k] = e.zones[k]; });
     Object.values(s.zones).forEach(function(z){ if(z.list) z.list=z.list.map(function(it){return Object.assign(newCard("mon"),it);}); });
+    if (!s.hasRules) {
+      allCards(s, upgradeCard);
+      Object.values(s.zones).forEach(function (z) { (z.list || []).forEach(upgradeCard); });
+      s.hasRules = true;
+    }
     return s;
   }
 
@@ -1788,7 +1940,7 @@ details[open] summary { margin-bottom: 8px; }
     s.zones["4-0"].list=[monster(41462083,"Thousand Dragon","Dragon",7,2400,2000,"wind",{frame:"fusion",typeLine:"Dragon / Fusion",text:"Time Wizard + Baby Dragon"}),monster(45231177,"Flame Swordsman","Warrior",5,1800,1600,"fire",{frame:"fusion",typeLine:"Warrior / Fusion",text:"Flame Manipulator + Masaki the Legendary Swordsman"})];
     ["0-6","4-0","1-0","3-6"].forEach(function(k){s.zones[k].count=2;});
     s.log={text:"Axe Raider attacks Celtic Guardian!",who:"opp",delta:-300};
-    return s;
+    return upgrade(s);
   }
 
   function lpClass(lp) { return "ygo-w" + Math.max(0, Math.min(100, Math.round(lp / 80 / 5) * 5)); }
@@ -1816,6 +1968,261 @@ details[open] summary { margin-bottom: 8px; }
   /* Public HTML is built only from visible cards. Hidden slots carry no card metadata. */
   var DEFAULT_BACK = "https://cdn.jsdelivr.net/gh/RedRaptor10/ygopro-classic@e743fc8be02e016f5e38ffd90b38e67921f83498/_main/_repository/themes/_default/extras/textures/covers/Back-EN.png";
   var THEMES = ["void", "city", "academy", "future"];
+  /* Theme edits travel with the board as validated class names. The Work Skin
+     uses the same names so different chapters can share one stylesheet. */
+  var PAINTS = {
+    top: "Mat top", bottom: "Mat bottom", line: "Zone borders", glow: "Card glow",
+    opp: "Opponent LP", me: "Hero LP", hand: "Hand strip", panel: "Card details",
+    score: "Scoreboard", fill: "Zone fill"
+  };
+  var BASE_COLORS = {
+    void:    ["000000","000000","515462","ffdb72","ffa39e","8ccaff","131825","141722","12121d","000000"],
+    city:    ["091432","0a1028","afcfff","ffdb72","ffa39e","8ccaff","09132e","101f40","192860","061130"],
+    academy: ["761c33","142f54","f3d89a","ffdb72","ffe19b","ffe19b","351425","fff4da","361828","1b0f1d"],
+    future:  ["080b1d","05091d","61f4dc","ffdb72","f4a5ff","68ffed","020718","08102a","111032","0e1d40"]
+  };
+  var FONTS = {sans:'"Segoe UI", Arial, sans-serif', serif:"Georgia, serif", mono:"Consolas, monospace"};
+  var EDGES = {sharp:"border-radius: 0; border-style: solid; border-width: 1px;",
+    soft:"border-radius: 0.6em; border-style: solid; border-width: 1px;",
+    double:"border-radius: 0.25em; border-style: double; border-width: 3px;"};
+  var PAINT_KEY = "ygo-saved-themes-v1", designs = [];
+  var paintStyle = document.createElement("style");
+  document.head.appendChild(paintStyle);
+
+  function safePaint(input) {
+    var p = {};
+    if (!input || typeof input !== "object") return p;
+    Object.keys(PAINTS).forEach(function (k) {
+      if (typeof input[k] === "string" && /^[0-9a-f]{6}$/i.test(input[k])) p[k] = input[k].toLowerCase();
+    });
+    if (Object.keys(FONTS).includes(input.font)) p.font = input.font;
+    if (Object.keys(EDGES).includes(input.edge)) p.edge = input.edge;
+    var src = picture(input.photo);
+    if (src.startsWith("https://")) p.photo = src;
+    return p;
+  }
+  function paintFor(s) { return safePaint(s.paints && s.paints[s.theme]); }
+  function paintTokens(p) {
+    return Object.keys(p).filter(function (key) { return key !== "photo"; })
+      .map(function (key) { return "ygo-ink-" + key + "-" + p[key]; });
+  }
+  function readPaint(s,duel) {
+    var input = {};
+    duel.classList.forEach(function (name) {
+      var m = /^ygo-ink-([a-z]+)-([a-z0-9]+)$/.exec(name);
+      if (m) input[m[1]] = m[2];
+    });
+    var image = duel.querySelector(".ygo-playmat");
+    if (image) input.photo = image.getAttribute("title");
+    s.paints = {};
+    s.paints[s.theme] = safePaint(input);
+  }
+  function darkSurface(rgb) {
+    var c = rgb.match(/../g).map(function (v) {
+      var n = parseInt(v,16)/255;
+      return n <= 0.04045 ? n/12.92 : Math.pow((n+0.055)/1.055,2.4);
+    });
+    return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2] < 0.18;
+  }
+  function paintCSS(p) {
+    var css = [];
+    function rule(key, parts, body) {
+      var prefix = ".ygo-duel.ygo-night" + key.split(" ").map(function (k) {
+        return ".ygo-ink-" + k + "-" + p[k];
+      }).join("");
+      css.push(parts.split(",").map(function (part) { return prefix + " " + part; }).join(", ") + " { " + body + " }");
+    }
+    if (p.top || p.bottom) {
+      var keys = p.top && p.bottom ? "top bottom" : p.top ? "top" : "bottom";
+      rule(keys, ".ygo-mat", "background: linear-gradient(#"+(p.top || p.bottom)+", #"+(p.bottom || p.top)+");");
+    }
+    if (p.score) {
+      var light = !darkSurface(p.score);
+      rule("score",".ygo-score,.ygo-ground .ygo-bar","background: #"+p.score+"; border-bottom-color: "+(light?"#372132":"#d6dce8")+";");
+      rule("score",".ygo-plate .ygo-pname,.ygo-clock,.ygo-clock div:first-child","color: "+(light?"#101018":"#fff")+";");
+      rule("score",".ygo-plate .ygo-lp-track","background: "+(light?"#393544":"#454554")+";");
+      if (light) rule("score",".ygo-plate .ygo-lp","color: #171728; background: #fff;");
+    }
+    if (p.fill) {
+      var rgb = p.fill.match(/../g).map(function (v) { return parseInt(v,16); });
+      rule("fill",".ygo-zone","background: rgba("+rgb.join(",")+",0.8); color: "+(darkSurface(p.fill)?"#fff":"#080814")+";");
+    }
+    if (p.line) rule("line",".ygo-zone","border-color: #"+p.line+"; box-shadow: inset 0 0 0.25em #"+p.line+";");
+    if (p.glow) rule("glow",".ygo-focus,.ygo-pick[open] .ygo-slot .ygo-card,.ygo-pick[open] .ygo-slot .ygo-mini",
+      "box-shadow: 0 0 0 2px #"+p.glow+", 0 0 0.8em #"+p.glow+";");
+    ["opp","me"].forEach(function (side) {
+      if (!p[side]) return;
+      var selector = ".ygo-plate-"+side;
+      rule(side,selector+" .ygo-lp","display: inline-block; color: #"+p[side]+"; background: "+(darkSurface(p[side])?"#fff":"#080b15")+"; padding: 0 0.2em; border-radius: 0.18em;");
+      rule(side,selector+" .ygo-lp-num","color: inherit;");
+      rule(side,selector+" .ygo-lp-fill","background: #"+p[side]+";");
+    });
+    if (p.hand) rule("hand",".ygo-hand","background: #"+p.hand+";");
+    if (p.panel) {
+      var dark = darkSurface(p.panel), ink = dark ? "#fff" : "#101018";
+      rule("panel",".ygo-reading.ygo-spot,.ygo-list","background: #"+p.panel+"; color: "+ink+";");
+      rule("panel",".ygo-reading .ygo-spot-name,.ygo-reading .ygo-spot-text,.ygo-reading .ygo-spot-type,.ygo-reading .ygo-original,.ygo-reading .ygo-bullet,.ygo-gy-card .ygo-gy-name,.ygo-gy-card summary:after","color: "+ink+";");
+      rule("panel",".ygo-reading .ygo-s-atk","color: "+(dark?"#ffdb75":"#772319")+";");
+      rule("panel",".ygo-reading .ygo-s-def","color: "+(dark?"#a8dfff":"#103770")+";");
+      rule("panel",".ygo-reading .ygo-up","color: "+(dark?"#90ffaf":"#064327")+";");
+      rule("panel",".ygo-reading .ygo-down","color: "+(dark?"#ffaba3":"#720420")+";");
+    }
+    if (p.font) rule("font",".ygo-score,.ygo-plate,.ygo-pname,.ygo-lp-num,.ygo-hand-label,.ygo-phase,.ygo-turn,.ygo-list,.ygo-reading.ygo-spot,.ygo-reading .ygo-spot-name,.ygo-gy-card .ygo-gy-name","font-family: "+FONTS[p.font]+";");
+    if (p.edge) rule("edge",".ygo-zone",EDGES[p.edge]);
+    return css.join("\n");
+  }
+  function libraryCSS() {
+    var all = designs.map(function (d) { return paintCSS(d.paint); });
+    all.push(paintCSS(paintFor(state)));
+    return Array.from(new Set(all.join("\n").split("\n").filter(Boolean))).join("\n");
+  }
+
+  try {
+    var stored = JSON.parse(localStorage.getItem(PAINT_KEY));
+    if (Array.isArray(stored)) stored.forEach(function (d) {
+      if (d && THEMES.includes(d.theme) && typeof d.name === "string")
+        designs.push({name:d.name.slice(0,40), theme:d.theme, paint:safePaint(d.paint)});
+    });
+  } catch (e) { /* Private browsing can disable storage. */ }
+
+  function library(index) {
+    var list = $("#paint-saved");
+    list.replaceChildren();
+    designs.forEach(function (d,i) { list.add(new Option(d.name,String(i))); });
+    if (index != null && designs[index]) list.selectedIndex = index;
+    $("#paint-library").hidden = !designs.length;
+    $("#paint-delete").textContent = "Delete";
+  }
+  function persistDesigns(message,index) {
+    library(index);
+    try { localStorage.setItem(PAINT_KEY, JSON.stringify(designs)); }
+    catch (e) { message = "Browser storage unavailable. This change lasts only until you reload."; }
+    flash($("#paint-status"),message);
+    syncPaint();
+  }
+  $("#paint-save").addEventListener("click", function () {
+    var name = $("#paint-name").value.trim();
+    if (!name) { $("#paint-name").focus(); flash($("#paint-status"),"Enter a theme name."); return; }
+    if (designs.some(function (d) { return d.name.toLowerCase() === name.toLowerCase(); })) {
+      flash($("#paint-status"),"That name is taken. Choose another name to keep both designs."); return;
+    }
+    designs.push({name:name,theme:state.theme,paint:paintFor(state)});
+    $("#paint-name").value = "";
+    persistDesigns("Saved in this browser.",designs.length-1);
+  });
+  $("#paint-saved").addEventListener("change",function () { $("#paint-delete").textContent = "Delete"; });
+  $("#paint-delete").addEventListener("click",function () {
+    if (this.textContent === "Delete") {
+      this.textContent = "Confirm";
+      clearTimeout(this.resetTimer);
+      this.resetTimer = setTimeout(function () { $("#paint-delete").textContent = "Delete"; },4000);
+      return;
+    }
+    designs.splice($("#paint-saved").selectedIndex,1);
+    persistDesigns("Removed from saved themes. Your current board is unchanged.");
+  });
+  $("#paint-apply").addEventListener("click",function () {
+    var d = designs[$("#paint-saved").selectedIndex];
+    if (!d) return;
+    $("#paint-delete").textContent = "Delete";
+    state.theme = d.theme;
+    $("#theme").value = d.theme;
+    setPaint(d.paint);
+  });
+  $("#paint-reset").addEventListener("click",function () { setPaint({}); });
+  $("#paint-copy").addEventListener("click",function () { copy(paintCSS(paintFor(state)),null,$("#paint-status")); });
+  library();
+
+  function setPaint(p, editing) {
+    if (!state.paints) state.paints = {};
+    state.paints[state.theme] = safePaint(p);
+    if (!editing) fillPaint();
+    render();
+  }
+  function fillPaint() {
+    var p = paintFor(state), base = BASE_COLORS[state.theme] || BASE_COLORS.void;
+    Object.keys(PAINTS).forEach(function (key,i) {
+      var value = "#" + (p[key] || (key === "top" && p.bottom) || (key === "bottom" && p.top) || base[i]);
+      $("#pick-"+key).value = $("#hex-"+key).value = value;
+      $("#hex-"+key).removeAttribute("aria-invalid");
+    });
+    $("#paint-font").value = p.font || "";
+    $("#paint-edge").value = p.edge || "";
+    $("#paint-photo").value = p.photo || "";
+    $("#paint-photo-note").textContent = "A Field Spell takes priority over this image.";
+  }
+  Object.keys(PAINTS).forEach(function (key) {
+    var label = PAINTS[key], row = document.createElement("div");
+    row.className = "field";
+    row.innerHTML = '<label for="pick-'+key+'">'+label+'</label><div class="paint-pair">'+
+      '<input type="color" id="pick-'+key+'"><input type="text" id="hex-'+key+'" maxlength="7" spellcheck="false" aria-label="'+label+' hex code">'+
+      '<button type="button" id="undo-'+key+'" title="Restore '+label+'" aria-label="Restore '+label+'">↺</button></div>';
+    $("#paint-colors").appendChild(row);
+    var pick = $("#pick-"+key), hex = $("#hex-"+key);
+    function edit(value) {
+      var p = paintFor(state);
+      p[key] = value;
+      setPaint(p,true);
+      if (key === "top" || key === "bottom") {
+        var other = key === "top" ? "bottom" : "top";
+        if (!p[other]) $("#pick-"+other).value = $("#hex-"+other).value = "#"+value;
+      }
+    }
+    pick.addEventListener("input",function () {
+      hex.value = pick.value;
+      hex.removeAttribute("aria-invalid");
+      edit(pick.value.slice(1));
+    });
+    hex.addEventListener("input",function () {
+      var value = hex.value.trim().replace(/^#/,"");
+      if (!/^[a-f0-9]{6}$/i.test(value)) { hex.setAttribute("aria-invalid","true"); return; }
+      hex.removeAttribute("aria-invalid");
+      pick.value = "#"+value;
+      edit(value);
+    });
+    hex.addEventListener("blur",function () {
+      if (hex.hasAttribute("aria-invalid")) flash($("#paint-status"),"Use six hex digits, such as #42BCCD.");
+      hex.value = pick.value;
+      hex.removeAttribute("aria-invalid");
+    });
+    $("#undo-"+key).addEventListener("click",function () {
+      var p = paintFor(state); delete p[key]; setPaint(p);
+    });
+  });
+  ["edge","font"].forEach(function (key) {
+    $("#paint-"+key).addEventListener("change",function () {
+      var p = paintFor(state); p[key] = this.value; setPaint(p,true);
+    });
+  });
+  $("#paint-photo").addEventListener("change",function () {
+    var p = paintFor(state), url = this.value.trim();
+    if (url && !picture(url).startsWith("https://")) {
+      $("#paint-photo-note").textContent = "Use a direct HTTPS link. The previous playmat is unchanged.";
+      this.value = p.photo || ""; return;
+    }
+    p.photo = url; setPaint(p);
+  });
+
+  var previousPaint = "", previousLibrary = "";
+  function syncPaint() {
+    var p = paintFor(state), css = paintCSS(p), count = Object.keys(p).length;
+    if (previousPaint !== css) {
+      paintStyle.textContent = scopeSkin(css);
+      previousPaint = css;
+    }
+    $("#paint-count").textContent = count ? "· Edited" : "";
+    $("#paint-reset").disabled = !count;
+    $("#paint-copy").disabled = !css;
+    Object.keys(PAINTS).forEach(function (key) { $("#undo-"+key).disabled = !p[key]; });
+    var combined = libraryCSS();
+    $("#paint-reminder").hidden = !combined;
+    if (previousLibrary !== combined) {
+      previousLibrary = combined;
+      $("#skin-out").value = skinCode();
+    }
+  }
+
+
   var FIELD_KEYS = ["3-0", "1-6", "7-0", "6-6"];
   function picture(value) {
     try {
@@ -1841,6 +2248,13 @@ details[open] summary { margin-bottom: 8px; }
   function sceneKey(s) {
     var fields=FIELD_KEYS.filter(function(k){return isField(s,k);});
     return fields.includes(s.scenery)?s.scenery:fields.find(function(k){var c=s.zones[k].card;return picture(c.img)||picture(c.landscape);})||fields[0];
+  }
+  function themeScenery(s) {
+    if (s.theme !== "city") return "";
+    return '<div class="ygo-skyline">' +
+      "msltmslsmtlmstsml".split("").map(function (size) {
+        return '<span class="ygo-tower ygo-tower-' + size + '">&nbsp;</span>';
+      }).join("") + '</div>';
   }
   function environment(s) {
     if (s.scenery === "off") return "";
@@ -1890,6 +2304,8 @@ details[open] summary { margin-bottom: 8px; }
       '<span class="ygo-spot-top">'+top+'</span><span class="ygo-spot-name">'+esc(c.name || "Unnamed card")+'</span>'+
       '<span class="ygo-spot-type">['+esc(typeText(c))+']</span>'+
       (mon ? statsHTML(c,true)+originalStats(c) : "")+
+      (c.frame === "fusion" && c.text && !/[.\n]/.test(c.text) && c.text.includes(" + ") ? '<span class="ygo-materials">Fusion Materials</span>' : "")+
+      changeMarkup(c)+
       (c.text ? '<span class="ygo-spot-text">'+esc(c.text.replace(/\s+/g," ")).replace(/\s*●\s*/g,' <span class="ygo-bullet">● </span>')+'</span>' : "")+
       '</div>';
   }
@@ -1918,7 +2334,10 @@ details[open] summary { margin-bottom: 8px; }
     if (c.pop && picture(c.img)) face+='<span class="ygo-pop">'+imageTag(c.img,name,140,"ygo-zoom")+'</span>';
     if (picture(c.landscape)) face+='<span class="ygo-landscape" title="'+esc(picture(c.landscape))+'">&nbsp;</span>';
     var panel = c.hover ? spotHTML(c) : "";
-    if (!panel) face+=originalStats(c);
+    if (!panel) {
+      face+=originalStats(c)+changeMarkup(c);
+      face+='<span class="ygo-traits '+artClass(c)+'">'+esc(isMonster(c)?c.typeLine:c.kind)+'</span>';
+    }
     return slot('<span class="'+cls+'">'+face+'</span>',panel,name,attrs);
   }
   function pilePanel(list, count, owner, role, s, who) {
@@ -1982,14 +2401,21 @@ details[open] summary { margin-bottom: 8px; }
   }
   function boardHTML(s,preview,selected) {
     var four=isFour(s), split=four && s.mode!=="shared", team=teamLP(s);
-    var cls="ygo-duel ygo-night ygo-theme-"+s.theme+(!four?" ygo-solo":"")+(s.autoStats?"":" ygo-manual")+(s.era==="classic"?" ygo-classic":"")+
+    var cls="ygo-duel ygo-night ygo-rules ygo-theme-"+s.theme+(!four?" ygo-solo":"")+(s.autoStats?"":" ygo-manual")+(s.era==="classic"?" ygo-classic":"")+
       (isFfa(s)?" ygo-ffa":isTag(s)?" ygo-tag ygo-tag-"+s.mode+(team?" ygo-tag-team":""):"")+
       (s.scenery==="off"?" ygo-no-scene":FIELD_KEYS.indexOf(s.scenery)>=0?" ygo-prefer-"+s.scenery:"")+(s.showInfo?"":" ygo-no-info");
+    var paint = paintFor(s), tokens = paintTokens(paint);
+    if (tokens.length) cls += " " + tokens.join(" ");
     var L=['<div class="'+cls+'">'];
+    if (paint.photo) L.push('<div class="ygo-custom ygo-playmat" title="'+esc(paint.photo)+'">&nbsp;</div>');
     inPlay(s).forEach(function(w){var src=picture(s[w].sleeve); if(src)L.push('<div class="ygo-custom ygo-custom-'+w+'" title="'+esc(src)+'">&nbsp;</div>');});
     function hand(who){return handHTML(s,who,preview,selected);}
     if (!four) L.push(score(s,preview,selected));
-    L.push('<div class="ygo-ground">'+environment(s));
+    var scene=environment(s);
+    var mat = paint.top || paint.bottom;
+    var photo = !scene && paint.photo ? '<div class="ygo-scenery ygo-wide">'+imageTag(paint.photo,"",1,"ygo-scene-img")+'</div>' : "";
+    L.push('<div class="ygo-ground'+(scene?" ygo-terrain":mat?" ygo-mat":"")+'">'+
+      (scene || photo || (mat ? "" : themeScenery(s))));
     if (four) {
       L.push(plateHTML(s,team?"opp":"opp2"),hand("opp2"));
       if (split) L.push(fieldHTML(s,PARTNER_ROWS.opp2,"ygo-field-p2",preview,selected));
@@ -2256,7 +2682,11 @@ details[open] summary { margin-bottom: 8px; }
   function flCSS(css) {
     return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*>\s*/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim() + "\n";
   }
-  function skinCode() { return site === "fl" ? flCSS(RAW_SKIN) : RAW_SKIN; }
+  function skinCode() {
+    var extra = libraryCSS();
+    var css = RAW_SKIN + (extra ? "\n/* Custom duel themes */\n" + extra + "\n" : "");
+    return site === "fl" ? flCSS(css) : css;
+  }
   function boardCode(s) { s=withModifiers(s); return site === "fl" ? toFL(boardHTML(s, false)) : boardHTML(s, false); }
   /* Shows the steps for the site being posted to. */
   function syncSite() {
@@ -2280,38 +2710,186 @@ details[open] summary { margin-bottom: 8px; }
 
   /* ---------- Rendering ---------- */
   var preview = $("#preview"), boardOut = $("#board-out"), editor = $("#zone-editor");
-  /* Compute the reader's numbers without overwriting printed stats in the draft. */
+  // Each source owns its changes. Resolve from printed values on every render,
+  // including after a card is set, moved, removed, or read back from a chapter.
+  var TARGETS = [
+    ["all", "All players’ monsters"], ["own", "Controller’s monsters"],
+    ["other", "Opposing monsters"], ["self", "This monster only"]
+  ];
+  function defaultChanges(c) {
+    // Keep the previous example and pre-existing boards working. Nothing in
+    // the calculation depends on a particular card name.
+    if (c.frame === "spell" && c.kind === "Field" && /^sogen$/i.test(c.name.trim())) {
+      return [{ atk: "200", def: "200", target: "all", types: "Warrior, Beast-Warrior", attr: "" }];
+    }
+    return [];
+  }
+  function changeNumber(v) {
+    var raw = String(v == null ? "" : v).trim().replace(/^−/, "-");
+    return /^[+-]?\d+$/.test(raw) && Number.isSafeInteger(+raw) ? +raw : 0;
+  }
+  function signed(n) { return (n > 0 ? "+" : "") + n; }
+  function sideFor(s, key, card) {
+    var owner = ownerOfRow(+key[0]) || card.owner;
+    return isTag(s) ? TEAM[owner] : owner;
+  }
+  function appliesTo(s, source, rule, key, c) {
+    if (rule.target === "self" && source !== key) return false;
+    var same = sideFor(s, source, s.zones[source].card) === sideFor(s, key, c);
+    if (rule.target === "own" && !same || rule.target === "other" && same) return false;
+    if (rule.attr && c.attr !== rule.attr) return false;
+    function normalize(type) { return type.trim().toLowerCase().replace(/[ -]+/g, "-"); }
+    var types = (rule.types || "").split(",").map(normalize).filter(Boolean);
+    return !types.length || types.includes(normalize((c.typeLine || "").split("/")[0]));
+  }
   function withModifiers(s) {
     if (!s.autoStats) return s;
-    var boosts=FIELD_KEYS.filter(function(k){return isField(s,k) && /^sogen$/i.test(s.zones[k].card.name.trim());}).length;
-    if (!boosts) return s;
-    var view=Object.assign({},s,{zones:Object.assign({},s.zones)});
-    eachCard(s,function(c,k){
-      if (!k || !/^(mon|emz)$/.test(roleAt(k)) || !isMonster(c) || !/^(beast[- ]warrior|warrior)\b/i.test(c.typeLine.trim())) return;
-      var clone=Object.assign({},c);
-      ["atk","def"].forEach(function(key){
-        if (key==="def" && c.frame==="link") return;
+    var rules = [], view = Object.assign({}, s, { zones: Object.assign({}, s.zones) });
+    eachCard(s, function (c, k) {
+      if (!k || (roleAt(k) === "field" && !isField(s,k))) return;
+      (c.changes || []).forEach(function (rule) {
+        rules.push({ source: k, rule: rule });
+      });
+    });
+    if (!rules.length) return s;
+    eachCard(s, function (c, k) {
+      if (!k || !["mon", "emz"].includes(roleAt(k)) || !isMonster(c)) return;
+      var total = { atk: 0, def: 0 };
+      rules.forEach(function (entry) {
+        if (!appliesTo(s, entry.source, entry.rule, k, c)) return;
+        total.atk += changeNumber(entry.rule.atk);
+        total.def += changeNumber(entry.rule.def);
+      });
+      var clone = Object.assign({}, c);
+      ["atk", "def"].forEach(function (key) {
+        if (!total[key] || (key === "def" && c.frame === "link")) return;
         if (!c["now"+key] && /^\d+$/.test(c[key])) {
-          clone["now"+key]=String(+c[key]+200*boosts);
-          clone["auto"+key]=true;
+          clone["now"+key] = String(Math.max(0, +c[key] + total[key]));
+          clone["auto"+key] = true;
         }
       });
-      view.zones[k]={kind:"card",card:clone};
+      view.zones[k] = { kind: "card", card: clone };
     });
     return view;
   }
+
+  // Use ordinary AO3-safe markup. Only public cards reach this function.
+  function changeMarkup(c) {
+    if (!c.changes || !c.changes.length) return "";
+    return c.changes.map(function (r) {
+      var target = TARGETS.find(function (t) { return t[0] === r.target; }) || TARGETS[0];
+      var attr = ATTRS[r.attr] ? r.attr : "";
+      return '<span class="ygo-rule ygo-to-' + target[0] + (attr ? ' ygo-for-' + attr : '') + '">' +
+        esc(target[1]) + (attr ? ' · ' + ATTRS[attr][1] : '') +
+        (r.types ? ' · <span class="ygo-types">' + esc(r.types) + '</span>' : '') +
+        ' · ATK <span class="ygo-add-a">' + signed(changeNumber(r.atk)) + '</span>' +
+        ' · DEF <span class="ygo-add-d">' + signed(changeNumber(r.def)) + '</span></span>';
+    }).join("");
+  }
+  function readChanges(c, el) {
+    c.changes = Array.from(el.querySelectorAll(".ygo-rule"), function (node) {
+      var target = TARGETS.find(function (t) { return node.classList.contains("ygo-to-" + t[0]); });
+      return {
+        target: target ? target[0] : "all",
+        attr: Object.keys(ATTRS).find(function (a) { return node.classList.contains("ygo-for-" + a); }) || "",
+        types: txt(node.querySelector(".ygo-types")),
+        atk: String(changeNumber(txt(node.querySelector(".ygo-add-a")))),
+        def: String(changeNumber(txt(node.querySelector(".ygo-add-d"))))
+      };
+    });
+  }
+  function changesEditor(c, t) {
+    var field = c.frame === "spell" && c.kind === "Field";
+    if (t.hand && !field) return "";
+    var self = isMonster(c) && ["mon","emz"].includes(t.role);
+    var attrs = [["", "Any attribute"]].concat(Object.keys(ATTRS).map(function (a) { return [a, ATTRS[a][1]]; }));
+    function box(key, value, label, hint) {
+      return '<label class="field">' + label + '<input type="text" data-change="' + key +
+        '" placeholder="' + hint + '" value="' + esc(value) + '"></label>';
+    }
+    var rows = (c.changes || []).map(function (r, i) {
+      return '<div class="stat-rule" data-rule="' + i + '">' +
+        '<div class="row2">' + box("atk", r.atk, "ATK change", "+500") + box("def", r.def, "DEF change", "-200") + '</div>' +
+        '<label class="field">Applies to<select data-change="target">' + opt(self ? TARGETS : TARGETS.slice(0,3), r.target) + '</select></label>' +
+        (r.target === "self" ? "" : box("types", r.types, "Monster types (optional)", "Warrior, Beast-Warrior") +
+          '<label class="field">Attribute<select data-change="attr">' + opt(attrs, r.attr) + '</select></label>') +
+        '<button type="button" class="btn-ghost danger" data-remove-rule="' + i + '">Remove change</button></div>';
+    }).join("");
+    return '<div class="stat-controls"><span class="legend">Stat changes</span>' +
+      '<p class="hint">Use + for a gain and − for a loss. Leave unchanged stats blank. Separate types with commas. Edit the card text separately.</p>' +
+      rows + '<button type="button" id="add-rule" class="btn-ghost">' +
+      (rows ? "Add another change" : "Add ATK / DEF change") + '</button>' +
+      '<p class="hint" id="change-status" aria-live="polite"></p></div>';
+  }
+  function changeStatus() {
+    var status = $("#change-status"), c = cur();
+    if (!status || !c || !c.changes || !c.changes.length) return;
+    var bad = c.changes.some(function (r) {
+      return [r.atk, r.def].some(function (n) { return n && !changeNumber(n) && !/^[+−-]?0+$/.test(n.trim()); });
+    });
+    if (bad) { status.textContent = "Use whole numbers such as +300 or -200. Invalid values count as zero."; return; }
+    if (!state.autoStats) { status.textContent = "Stat changes are off under Board appearance."; return; }
+    if (isHandKey(sel) || c.faceDown || (roleAt(sel) === "field" && !isField(state,sel))) {
+      status.textContent = "This change applies when the card is face-up in play.";
+      return;
+    }
+    var hits = [];
+    eachCard(state, function (m, k) {
+      if (k && ["mon","emz"].includes(roleAt(k)) && isMonster(m) &&
+          c.changes.some(function (r) { return appliesTo(state,sel,r,k,m); })) hits.push(m.name || "Unnamed monster");
+    });
+    status.textContent = hits.length ? "Matching monsters · " + hits.join(", ") : "No face-up monsters match yet.";
+  }
+  editor.addEventListener("click", function (e) {
+    var c = cur(), el = e.target;
+    if (!c) return;
+    if (el.id === "add-rule") {
+      if (!c.changes) c.changes = [];
+      c.changes.push({ target: isMonster(c) && ["mon","emz"].includes(roleAt(sel)) ? "self" : "all",
+        atk:"", def:"", attr:"", types:"" });
+    } else if (el.dataset.removeRule != null) c.changes.splice(+el.dataset.removeRule,1);
+    else return;
+    renderEditor(); render();
+    if (el.id === "add-rule") {
+      var boxes = editor.querySelectorAll('[data-change="atk"]');
+      boxes[boxes.length-1].focus();
+    }
+  });
+  function changeInput(e) {
+    var el = e.target, key = el.dataset.change;
+    if (!key || (el.tagName === "SELECT") !== (e.type === "change")) return;
+    var rule = cur().changes[+el.closest("[data-rule]").dataset.rule];
+    rule[key] = el.value;
+    if (key === "target") {
+      if (el.value === "self") { rule.attr = ""; rule.types = ""; }
+      renderEditor();
+    }
+    render();
+  }
+  editor.addEventListener("input", changeInput);
+  editor.addEventListener("change", changeInput);
+
+
   function parseReading(el,c) {
     var pick=el.closest(".ygo-pick"), panel=pick && pick.querySelector(".ygo-reading");
     var bg=el.querySelector(".ygo-landscape");
     if (bg) c.landscape=picture(bg.getAttribute("title"));
     c.hover=!!panel;
     if (panel) fillFromSpot(c,panel);
-    else if (el.querySelector(".ygo-original")) readOriginal(c,el);
+    else {
+      if (el.querySelector(".ygo-original")) readOriginal(c,el);
+      var traits=el.querySelector(".ygo-traits");
+      if (traits && isMonster(c)) { c.typeLine=txt(traits); c.attr=attrOf(traits) || c.attr; }
+      else if (traits) c.kind=txt(traits);
+    }
+    if (el.closest(".ygo-rules")) readChanges(c,panel || el);
     return c;
   }
   function readOptions(s,duel) {
     var classes=duel.classList;
+    s.hasRules=classes.contains("ygo-rules");
     s.theme=THEMES.find(function(t){return classes.contains("ygo-theme-"+t);}) || "void";
+    readPaint(s,duel);
     s.era=classes.contains("ygo-classic")?"classic":"modern";
     s.scenery=classes.contains("ygo-no-scene")?"off":FIELD_KEYS.find(function(k){return classes.contains("ygo-prefer-"+k);}) || "auto";
     s.autoStats=!classes.contains("ygo-manual");
@@ -2330,7 +2908,7 @@ details[open] summary { margin-bottom: 8px; }
     return s;
   }
   function fieldChoices() {
-    return [["auto","Automatic"],["off","No background"]].concat(FIELD_KEYS.filter(function(k){return zoneShown(state,k);}).map(function(k){
+    return [["auto","Automatic"],["off","Keep the theme background"]].concat(FIELD_KEYS.filter(function(k){return zoneShown(state,k);}).map(function(k){
       return [k,state[ownerOfRow(+k[0])].name+"’s field"];
     }));
   }
@@ -2342,6 +2920,7 @@ details[open] summary { margin-bottom: 8px; }
     }).join("");
   }
   function fillDesign() {
+    fillPaint();
     $("#theme").value=state.theme; $("#era").value=state.era;
     $("#scenery").innerHTML=opt(fieldChoices(),state.scenery);
     $("#autoStats").checked=state.autoStats; $("#chain").value=state.chain;
@@ -2360,7 +2939,7 @@ details[open] summary { margin-bottom: 8px; }
     $("#copy-chain").disabled=!chainHTML(state);
     $("#chain-preview").innerHTML=chainHTML(state);
     var chosen=sceneKey(state);
-    $("#scene-note").textContent=state.scenery==="off"?"The field stays black.":!chosen?
+    $("#scene-note").textContent=state.scenery==="off"?"The selected theme stays visible, even with a Field Spell in play.":!chosen?
       "A face-up Field Spell supplies the scenery. Select its zone to add a landscape.":
       (environment(state)?"Showing ":"Add a picture or landscape for ")+(state.zones[chosen].card.name || "the Field Spell")+".";
     $("#board-length").textContent=boardOut.value.length.toLocaleString()+" characters";
@@ -2406,6 +2985,7 @@ details[open] summary { margin-bottom: 8px; }
         h+='<button type="button" class="btn" id="play-field"'+(busy?' disabled':'')+'>'+(busy?"Empty the Field Zone first":"Play face-up in the Field Zone")+'</button>';
       }
     }
+    h+=changesEditor(c,t);
     return h;
   }
   function pileEdit(it,i){
@@ -2422,6 +3002,49 @@ details[open] summary { margin-bottom: 8px; }
         '<label>Kind<select data-item="'+i+'" data-prop="kind">'+opt(KINDS[it.frame].map(function(k){return [k,k];}),it.kind)+'</select></label>')+
       box("text","Card text","area")+'</details></li>';
   }
+  // A legacy list can contain only pictures and names. Enrich it on demand,
+  // without replacing authored text or sending concealed entries to lookup.
+  async function fillPileText(button) {
+    var z = gyZone(), status = $("#pile-status");
+    if (!z) return;
+    var missing = (z.list || []).filter(function (it) {
+      return !it.hidden && it.name.trim() && !it.text.trim();
+    });
+    if (!missing.length) {
+      status.textContent = "No revealed cards with a name and blank text.";
+      return;
+    }
+    var filled = 0;
+    button.disabled = true;
+    for (var it of missing) {
+      if (z !== gyZone() || !button.isConnected) return;
+      if (it.hidden || !it.name.trim() || it.text.trim() || !z.list.includes(it)) continue;
+      var name = it.name.trim();
+      status.textContent = "Looking up " + name + "…";
+      try {
+        var response = await fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + encodeURIComponent(name));
+        if (response.ok) {
+          var result = (await response.json()).data.find(function (d) { return d.name.toLowerCase() === name.toLowerCase(); });
+          if (z !== gyZone() || !button.isConnected) return;
+          if (result && result.desc && z.list.includes(it) && !it.hidden && !it.text.trim() && it.name.trim() === name) {
+            var card = newCard("mon");
+            fillCard(card, result);
+            it.text = card.text;
+            var area = editor.querySelector('[data-item="' + z.list.indexOf(it) + '"][data-prop="text"]');
+            if (area) area.value = it.text;
+            filled++;
+            render();
+          }
+        } else if (response.status === 429) break;
+      } catch (err) { break; }
+      if (missing.length > 1) await new Promise(function (resolve) { setTimeout(resolve, 175); });
+    }
+    button.disabled = false;
+    status.textContent = "Filled " + filled + " of " + missing.length + " descriptions." +
+      (filled < missing.length ? " Check the names, try again later or enter the card text manually." : "");
+  }
+
+
   function pileChange(e){
     var d=e.target.dataset, z=gyZone();
     if (!d.prop || !z) return;
@@ -2450,6 +3073,7 @@ details[open] summary { margin-bottom: 8px; }
 
 
   function render() {
+    syncPaint();
     var reading=$("#reader-mode").checked;
     preview.innerHTML = reading && site==="fl" ? boardCode(state) : boardHTML(withModifiers(state), !reading, sel);
     // Table cells use display:contents. Keep keyboard focus on their visible slots.
@@ -2460,6 +3084,7 @@ details[open] summary { margin-bottom: 8px; }
       item.setAttribute("aria-label", item.title || ROLE_NAME[roleAt(cell.dataset.z)] || item.textContent.trim());
     });
     boardOut.value = boardCode(state);
+    changeStatus();
     $("#log-preview").innerHTML = logHTML(state);
     var g = glowCard(state), note = $("#info-note");
     note.textContent=state.showInfo && g?"Featured card · "+(g.name||"Unnamed card"):"Highlight a visible card to feature it below the board.";
@@ -2635,6 +3260,8 @@ details[open] summary { margin-bottom: 8px; }
         '<button type="button" class="btn" id="lookup-btn">Look up</button></div>' +
         '<div class="lookup-out" id="lookup-out" aria-live="polite">' + lookupMsg + "</div>" +
         '<div class="code-bar"><button type="button" class="btn-ghost" id="custom-pile">Add custom card</button><button type="button" class="btn-ghost" id="hidden-pile">Add face-down</button></div>'+
+        '<button type="button" id="fill-pile" class="btn-ghost">Fill missing descriptions</button>'+
+        '<p class="hint" id="pile-status" aria-live="polite">Looks up revealed cards with blank text by name on YGOPRODeck.</p>'+
         '<p class="hint">' + (ban
           ? "Readers can open the pile to see revealed cards. A newly banished card goes on top. With no banished cards, this spot stays blank on the board."
           : gy
@@ -2700,6 +3327,7 @@ details[open] summary { margin-bottom: 8px; }
   function renderEditor() {
     var focusId = document.activeElement && editor.contains(document.activeElement) ? document.activeElement.id : null;
     editor.innerHTML = editorHTML();
+    changeStatus();
     if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
     checkPicture();
   }
@@ -2718,6 +3346,9 @@ details[open] summary { margin-bottom: 8px; }
     var c = t.card, v = el.type === "checkbox" ? el.checked : el.value;
     if (f === "level") v = clampInt(v, 0, 13);
     if (f === "frame" && v === "link") c.nowdef="";
+    if (f === "frame" && (v === "spell" || v === "trap") && c.changes) {
+      c.changes = c.changes.filter(function (r) { return r.target !== "self"; });
+    }
     if (f === "glow" && v) allCards(state, function (o) { o.glow = false; });
     if (f==="img" && !c.img && v.trim()){c.usePic=true;$("#f-usepic").checked=true;}
     c[f] = v;
@@ -2743,6 +3374,7 @@ details[open] summary { margin-bottom: 8px; }
   editor.addEventListener("click", function (e) {
     if(e.target.id==="quick-reveal"){copyReveal($("#quick-status"));return;}
     if(e.target.id==="play-field"){playField();return;}
+    if(e.target.id==="fill-pile"){fillPileText(e.target);return;}
     if(e.target.id==="custom-pile" || e.target.id==="hidden-pile"){addCustom(e.target.id==="hidden-pile");return;}
     if (e.target.id === "lookup-btn") { doLookup(); return; }
     if (e.target.id === "clear-zone") { state.zones[sel] = { kind: "empty" }; lookupMsg = ""; render(); renderEditor(); return; }
@@ -2888,6 +3520,7 @@ details[open] summary { margin-bottom: 8px; }
     var text = String(d.desc || "").replace(/\r?\n/g, " ");
     if (ft === "normal") text = text.replace(/^''|''$/g, "");
     c.text = text;
+    c.changes = defaultChanges(c);
   }
 
   /* ---------- Card pictures (Cardsrealm) ----------
@@ -3267,7 +3900,7 @@ details[open] summary { margin-bottom: 8px; }
   function rBoard() {
     var st = replay.steps[replay.i], b = st.b, me = replay.hero, s = emptyState(), glowCode = st.ev.code;
     s.turn = Math.max(1, b.turn); s.phase = b.phase; s.active=b.turnPlayer===me?"me":"opp";
-    s.theme=state.theme;s.era=state.era;s.autoStats=false;
+    s.theme=state.theme;s.paints=state.paints;s.era=state.era;s.autoStats=false;
     [[me, "me"], [1 - me, "opp"]].forEach(function (pair) {
       var P = b.p[pair[0]], side = pair[1], mine = side === "me";
       s[side].name = replay.names[pair[0]];s[side].portrait=state[side].portrait;s[side].sleeve=state[side].sleeve;
@@ -3393,6 +4026,7 @@ details[open] summary { margin-bottom: 8px; }
            shared per team on a shared field (official rules), one each on separate fields (anime). */
         if (el.id === "mode" && !isTag(state)) state.teamLP = v === "shared";
         state[path[0]] = v;
+        if (el.id === "theme") fillPaint();
       }
       render();
       if (el.id === "mode" || el.id === "shared-life") { fillSideInputs(); render(); checkSel(); if (sel) renderEditor(); }
@@ -3482,10 +4116,13 @@ details[open] summary { margin-bottom: 8px; }
   });
 
   /* ---------- Preview uses the real Work Skin, scoped like AO3 does ---------- */
-  var scoped = RAW_SKIN.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{/g, function (m, sels) {
-    return sels.split(",").map(function (x) { return "#workskin " + x.trim(); }).join(", ") + " {";
-  });
-  var style = document.createElement("style"); style.textContent = scoped; document.head.appendChild(style);
+  function scopeSkin(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{/g, function (m, sels) {
+      return sels.split(",").map(function (x) { return "#workskin " + x.trim(); }).join(", ") + " {";
+    });
+  }
+  var scoped = scopeSkin(RAW_SKIN);
+  var style = document.createElement("style"); style.textContent = scoped; document.head.insertBefore(style,paintStyle);
   /* the damage line preview sits outside the board, so give it the same scope */
   var logStyle = document.createElement("style");
   logStyle.textContent = scoped.replace(/#workskin /g, "#workskin-log ");
