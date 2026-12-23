@@ -965,3 +965,160 @@
    Defense Position card reaches every picture inside the card, so keep
    the pop-up's and the info panel's pictures upright. */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
+
+/* 20. Night board. Earlier selectors remain for previously published boards. */
+.ygo-duel.ygo-night {
+  padding: 0; border: 1px solid #303442; border-radius: 0.65em;
+  color: #f9faff; background: #000; font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.35; word-wrap: break-word; max-width: 44em;
+}
+.ygo-night *, .ygo-reading, .ygo-chain { box-sizing: border-box; }
+.ygo-night p, .ygo-reading p, .ygo-chain p { margin: 0; padding: 0; }
+.ygo-night .ygo-custom, .ygo-night .ygo-landscape { display: none; }
+.ygo-score { display: flex; align-items: center; background: #13121e; background: linear-gradient(110deg, #3c101b, #12121d 48%, #0b2654); padding: 0.75em 4%; border-radius: 0.6em 0.6em 0 0; }
+.ygo-score .ygo-bar { flex: 1; min-width: 0; }
+.ygo-night .ygo-bar { margin: 0; text-align: right; }
+.ygo-night .ygo-bar-opp { text-align: left; }
+.ygo-night .ygo-plate { display: block; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; text-align: inherit; color: #8ccaff; }
+.ygo-night .ygo-plate-opp { color: #ffa39e; }
+.ygo-night .ygo-plate-purple { color: #ceb0ff; }
+.ygo-night .ygo-plate-gold { color: #ffdb86; }
+.ygo-night .ygo-pname { font-size: 1em; color: #fff; text-shadow: none; }
+.ygo-night .ygo-lp-num { font-size: 1.5em; letter-spacing: 0; color: inherit; text-shadow: none; }
+.ygo-night .ygo-lp-tag { padding: 0; margin: 0; color: inherit; background: none; }
+.ygo-night .ygo-lp-track { background: #ffffff; background: rgba(255,255,255,0.15); height: 4px; clear: both; }
+.ygo-night .ygo-lp-fill { background: currentColor; height: 4px; }
+.ygo-night .ygo-plate-me .ygo-lp-fill { margin-left: auto; }
+.ygo-clock { padding: 0 3%; max-width: 36%; text-align: center; font-size: 0.9em; }
+.ygo-clock div:first-child { font-size: 1.15em; color: #ffda76; font-weight: bold; text-transform: uppercase; }
+.ygo-night .ygo-portrait { display: inline-block; width: 2.6em; max-width: 45%; height: auto; max-height: 3.2em; border-radius: 0.25em; vertical-align: middle; margin: 0 0.3em; }
+.ygo-ground { position: relative; background: #000; padding: 0.5em 1.5%; border-radius: 0.55em; }
+.ygo-scenery { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.58; }
+.ygo-night .ygo-scenery img { display: block; position: absolute; width: 130%; height: 198%; max-width: none; max-height: none; left: -15%; top: -41%; }
+.ygo-night .ygo-wide img { width: 100%; height: 100%; left: 0; top: 0; }
+.ygo-ground .ygo-bar, .ygo-ground .ygo-hand, .ygo-ground .ygo-scroll { position: relative; }
+.ygo-ground .ygo-bar { padding: 0.55em; background: #151b2c; }
+.ygo-night .ygo-hand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; margin: 0.25em 0 0.5em; }
+.ygo-night .ygo-hand-label { padding: 0.25em; margin: 0.2em; font-size: 0.78em; color: #dce5f8; background: #131825; border: 0; max-width: 24%; border-radius: 0.35em; }
+.ygo-night .ygo-pic .ygo-stat-label, .ygo-night .ygo-stats .ygo-stat-label { display: none; }
+.ygo-night .ygo-card .ygo-stats .ygo-up:before, .ygo-night .ygo-card .ygo-stats .ygo-down:before { font-size: 0.76em; }
+.ygo-night .ygo-pic .ygo-stats .ygo-a, .ygo-night .ygo-pic .ygo-stats .ygo-d { font-family: "Arial Narrow", Arial, sans-serif; font-size: 0.95em; }
+.ygo-night .ygo-clock, .ygo-night .ygo-score .ygo-pname { font-size: 0.9em; }
+.ygo-night .ygo-score { align-items: flex-end; }
+.ygo-night .ygo-clock { align-self: center; }
+.ygo-night .ygo-slot .ygo-card .ygo-stats { padding: 0; }
+.ygo-night .ygo-open .ygo-reading { position: static; }
+.ygo-night .ygo-pick[open] .ygo-slot .ygo-pop { display: none; }
+.ygo-night .ygo-hand-act { color: #ffdb82; }
+.ygo-night .ygo-scroll { overflow: visible; margin: 0.4em 0; }
+.ygo-night .ygo-field { display: block; min-width: 0; width: 100%; background: none; border: none; padding: 0; margin: 0; font-size: 1em; }
+.ygo-night .ygo-field tbody { display: block; }
+.ygo-night .ygo-field tr, .ygo-night .ygo-field .ygo-row { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border: none; background: none; }
+.ygo-night .ygo-field td, .ygo-night .ygo-field .ygo-cell, .ygo-night .ygo-pick { display: contents; }
+.ygo-night .ygo-pick[open]::details-content { display: contents; }
+.ygo-night details, .ygo-night summary { margin: 0; padding: 0; border: none; color: inherit; background: none; }
+.ygo-night summary { cursor: pointer; list-style: none; }
+.ygo-night summary::-webkit-details-marker { display: none; }
+.ygo-night .ygo-slot { display: block; text-align: center; min-width: 0; font-size: 1em; line-height: 1.2; font-weight: normal; }
+.ygo-night .ygo-field .ygo-slot { width: 14.28%; padding: 0.25em 0; }
+.ygo-night .ygo-hand .ygo-slot { width: 10%; max-width: 3.3em; margin: 0.16em 0.14em; }
+.ygo-night .ygo-slot .ygo-original { display: none; }
+.ygo-night .ygo-slot .ygo-card .ygo-stats .ygo-a, .ygo-night .ygo-slot .ygo-card .ygo-stats .ygo-d { overflow: hidden; text-overflow: ellipsis; }
+.ygo-night .ygo-card .ygo-pop, .ygo-night .ygo-mini .ygo-pop { z-index: 15; width: 18em; max-width: 45%; margin-top: -9em; }
+.ygo-night .ygo-card .ygo-pop img, .ygo-night .ygo-mini .ygo-pop img { width: 100%; height: auto; margin: 0; transform: none; }
+.ygo-night .ygo-field .ygo-card.ygo-def .ygo-stats .ygo-d { display: block; }
+.ygo-night .ygo-card.ygo-def .ygo-stats .ygo-a { display: none; }
+.ygo-night .ygo-card.ygo-def .ygo-cname { height: 1.3em; }
+.ygo-night .ygo-card.ygo-def .ygo-stats { margin: 0; }
+.ygo-night .ygo-open .ygo-reading .ygo-spot-img img { max-width: 100%; }
+.ygo-night .ygo-score .ygo-bar { flex-basis: 32%; }
+.ygo-night .ygo-card .ygo-stats .ygo-compact { font-size: 0.82em; }
+.ygo-night .ygo-slot .ygo-back, .ygo-night .ygo-slot .ygo-pile { cursor: inherit; }
+.ygo-night .ygo-card, .ygo-night .ygo-zone, .ygo-night .ygo-mini {
+  display: block; box-sizing: border-box; width: 88%; max-width: 5.3em; margin: auto;
+  aspect-ratio: 69 / 100; height: auto; border: 0; border-radius: 0.22em; padding: 0;
+  font-size: 0.65em; line-height: 1.2; overflow: hidden;
+}
+.ygo-night .ygo-zone { border: 1px solid #515462; background: rgba(0,0,0,0.47); display: flex; align-items: center; justify-content: center; color: #c8cbd7; text-transform: none; font-weight: normal; }
+.ygo-scenery ~ .ygo-scroll .ygo-zone { border-color: rgba(235,245,255,0.58); }
+.ygo-night .ygo-mini { width: 100%; max-width: none; }
+.ygo-night .ygo-mini-name, .ygo-night .ygo-cname { display: block; font-size: 1em; padding: 0.15em; text-align: center; height: 2.5em; line-height: 1.1; }
+.ygo-night .ygo-art, .ygo-night .ygo-mini-art { display: block; margin: 0; height: 36%; border: 0; line-height: 1.5; font-size: 1.65em; }
+.ygo-night .ygo-mini-art { height: 65%; }
+.ygo-night .ygo-mid .ygo-zone { width: 66%; max-width: 3.5em; }
+.ygo-night .ygo-phase, .ygo-night .ygo-turn, .ygo-banish-empty { display: inline-block; background: #131825; border: 0; padding: 0.25em; margin: 0; font-size: 0.74em; font-weight: bold; letter-spacing: 0; color: #e2e6f5; border-radius: 0.2em; }
+.ygo-night .ygo-turn-n { display: inline; color: inherit; font-size: 1em; }
+.ygo-banish-empty { color: #939bab; background: transparent; }
+.ygo-night .ygo-sleeve, .ygo-night .ygo-face, .ygo-night .ygo-top { width: 100%; height: 100%; display: block; margin: 0; }
+.ygo-night .ygo-back, .ygo-night .ygo-pic, .ygo-night .ygo-mini-pic { border: none; padding: 0; }
+.ygo-night .ygo-pile, .ygo-night .ygo-mini-pile { position: relative; box-shadow: 1px 1px #92775a, 2px 2px #111, 3px 3px #92775a; }
+.ygo-total { position: absolute; bottom: 0; left: 0; right: 0; display: block; background: rgba(7,10,22,0.85); padding: 0.22em 0; }
+.ygo-night .ygo-count, .ygo-night .ygo-plabel { display: block; text-align: center; text-transform: none; margin: 0; color: white; font-size: 1.05em; line-height: 1.1; letter-spacing: 0; text-shadow: none; }
+.ygo-night .ygo-count { font-size: 1.7em; }
+.ygo-night .ygo-stats { text-align: center; font-size: 1em; padding: 0; }
+.ygo-night .ygo-pic .ygo-stats { margin-top: -1.4em; height: 1.4em; line-height: 1.4; font-size: 1.16em; }
+.ygo-night .ygo-pic .ygo-a { color: white; }
+.ygo-night .ygo-pic .ygo-d, .ygo-night .ygo-pic.ygo-spell .ygo-stats, .ygo-night .ygo-pic.ygo-trap .ygo-stats { display: none; }
+.ygo-night .ygo-card.ygo-def { display: block; width: 94%; max-width: 7.6em; aspect-ratio: 100 / 69; height: auto; padding: 0; }
+.ygo-night .ygo-def .ygo-face, .ygo-night .ygo-def .ygo-sleeve { width: 69%; height: 145%; margin: -15.5% auto 0; transform: rotate(270deg); }
+.ygo-night .ygo-def.ygo-pic .ygo-stats { margin-top: -15.5%; top: -1.4em; }
+.ygo-night .ygo-def.ygo-pic .ygo-d { display: block; }
+.ygo-night .ygo-def .ygo-art { display: none; }
+.ygo-night .ygo-focus, .ygo-night .ygo-pick[open] .ygo-slot .ygo-card, .ygo-night .ygo-pick[open] .ygo-slot .ygo-mini { box-shadow: 0 0 0 2px #ffdb72, 0 0 0.8em #eab041; }
+.ygo-night summary:hover .ygo-card, .ygo-night summary:hover .ygo-mini { outline: 2px solid #fff2b9; }
+.ygo-night .ygo-open { display: block; order: 2; width: 100%; padding: 0.4em 0; text-align: left; }
+.ygo-night .ygo-list, .ygo-reading.ygo-spot, .ygo-chain {
+  display: block; width: 100%; margin: 0; padding: 1em 4%; background: #141722; color: #edf0fa;
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 1em; font-weight: normal; line-height: 1.45; text-align: left; border: 0; border-top: 1px solid #41495e;
+  border-radius: 0.4em; word-wrap: break-word; box-shadow: none;
+}
+.ygo-reading.ygo-spot { overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; font-size: 1em; line-height: 1.45; }
+.ygo-reading .ygo-spot-img { width: 25%; max-width: 8.3em; margin: 0 4% 0.35em 0; }
+.ygo-reading .ygo-spot-name { margin: 0.12em 0; font-size: 1.45em; line-height: 1.15; font-weight: bold; text-shadow: none; color: #fff; }
+.ygo-reading .ygo-spot-type { color: #ffda82; font-size: 0.92em; }
+.ygo-reading .ygo-spot-text { font-style: normal; color: #e3e9f7; font-size: 1em; line-height: 1.5; margin-top: 0.5em; }
+.ygo-reading .ygo-spot-stats { background: none; margin: 0.15em 0; padding: 0; font-size: 1em; }
+.ygo-reading .ygo-original { display: block; color: #bdc4d9; font-size: 0.86em; }
+.ygo-reading .ygo-bullet { display: inline-block; padding-left: 0.6em; color: #ffda82; }
+.ygo-night .ygo-card .ygo-stats .ygo-up, .ygo-reading .ygo-up { color: #8af5ad; }
+.ygo-night .ygo-card .ygo-stats .ygo-down, .ygo-reading .ygo-down { color: #ff938b; }
+.ygo-up:before { content: "↑"; }
+.ygo-down:before { content: "↓"; }
+.ygo-night .ygo-gy-card { display: block; width: 100%; padding: 0.4em 0; border: none; border-bottom: 1px solid #394055; background: none; color: #f0f3ff; margin: 0; box-shadow: none; text-align: left; font-size: 1em; }
+.ygo-night .ygo-gy-card summary { display: flex; align-items: center; list-style: none; }
+.ygo-night .ygo-gy-card summary:after { content: "+"; color: #ffd583; margin-left: auto; }
+.ygo-night .ygo-gy-card[open] summary:after { content: "−"; }
+.ygo-night .ygo-gy-card .ygo-thumb, .ygo-night .ygo-secret .ygo-sleeve { width: 2.6em; height: auto; display: inline-block; vertical-align: middle; }
+.ygo-night .ygo-gy-card .ygo-gy-name { display: inline; margin: 0 0.5em; padding: 0; height: auto; color: #f3f6fe; background: none; font-size: 1em; white-space: normal; }
+.ygo-chain, .ygo-reveal { margin: 1em auto; max-width: 44em; }
+.ygo-night .ygo-chain { margin: 0; }
+.ygo-sequence { font-size: 0.9em; color: #b7c7f0; }
+.ygo-resolve { font-weight: bold; margin-top: 0.6em; }
+.ygo-link-step { padding: 0.32em 0; }
+.ygo-link-step strong { color: #ffd479; }
+.ygo-outcome { color: #becfe3; }
+.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-bar { background: #102957; }
+.ygo-theme-city .ygo-zone { border-color: #5592d8; }
+.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-bar { background: #6a2130; }
+.ygo-theme-academy .ygo-zone { border-color: #bc8763; }
+.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-bar { background: #083843; }
+.ygo-theme-future .ygo-zone { border-color: #47becd; box-shadow: inset 0 0 0.75em #125068; }
+.ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
+.ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
+
+
+/* The scoreboard already carries the turn in one-on-one duels. */
+.ygo-night.ygo-solo .ygo-mid .ygo-turn { display: none; }
+.ygo-night .ygo-hand-size { display: block; color: #dce5f8; font-weight: normal; }
+.ygo-night .ygo-hand-label { text-align: left; padding: 0.3em 0.48em; }
+.ygo-night .ygo-hand .ygo-hname { color: inherit; }
+.ygo-night .ygo-hand .ygo-slot { min-width: 2em; }
+.ygo-night .ygo-hand .ygo-slot .ygo-mini { cursor: inherit; }
+.ygo-night .ygo-mid .ygo-zone { max-width: 3.7em; }
+.ygo-night .ygo-banish-empty { display: block; visibility: hidden; }
+.ygo-night .ygo-field .ygo-slot { word-wrap: break-word; }
+.ygo-reading.ygo-spot { min-height: 0; }
+.ygo-reading .ygo-spot-stats .ygo-s-atk, .ygo-reading .ygo-spot-stats .ygo-s-def { font-size: 1.05em; margin-right: 0.65em; }
+.ygo-night .ygo-gy-card.ygo-secret { cursor: default; }
+.ygo-night .ygo-pick summary:focus { outline: 2px solid #8dccff; outline-offset: -2px; }
+.ygo-night .ygo-hand .ygo-slot:focus { outline-offset: 2px; }

@@ -270,6 +270,27 @@ details { margin-top: 12px; }
 summary { cursor: pointer; font-weight: 700; }
 details[open] summary { margin-bottom: 8px; }
 .log-preview .ygo-log { margin: 0 0 10px; }
+
+.reader-toggle { margin: 0 0 10px; }
+#workskin [data-chosen] .ygo-slot, #workskin .ygo-slot[data-chosen] { outline: 2px dashed var(--sel); outline-offset: -2px; }
+#workskin [data-z] { cursor: pointer; }
+#workskin td[data-z]:hover .ygo-slot { background: rgba(245,218,131,.13); }
+#workskin td[data-z]:focus-visible .ygo-slot { outline: 2px solid #9adaff; }
+#workskin .ygo-night { margin: 0 auto; }
+.pile-edit { padding: 0 4px 10px; list-style:none; }
+.pile-edit details { margin-top: 0; }
+.pile-edit summary { font-size: 13px; }
+#chain-preview { margin: 10px auto; }
+#duel-art { margin-top: 12px; }
+#scene-note, #info-note { overflow-wrap: anywhere; }
+#copy-reveal { max-width:100%; overflow-wrap:anywhere; }
+@media(min-width:901px) {
+ .work { grid-template-rows: auto 1fr; }
+ .board-panel { position: relative; }
+}
+
+#workskin.preview [data-z] .ygo-banish-empty { visibility: visible; }
+
 </style>
 </head>
 <body>
@@ -1242,6 +1263,163 @@ details[open] summary { margin-bottom: 8px; }
    Defense Position card reaches every picture inside the card, so keep
    the pop-up's and the info panel's pictures upright. */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
+
+/* 20. Night board. Earlier selectors remain for previously published boards. */
+.ygo-duel.ygo-night {
+  padding: 0; border: 1px solid #303442; border-radius: 0.65em;
+  color: #f9faff; background: #000; font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.35; word-wrap: break-word; max-width: 44em;
+}
+.ygo-night *, .ygo-reading, .ygo-chain { box-sizing: border-box; }
+.ygo-night p, .ygo-reading p, .ygo-chain p { margin: 0; padding: 0; }
+.ygo-night .ygo-custom, .ygo-night .ygo-landscape { display: none; }
+.ygo-score { display: flex; align-items: center; background: #13121e; background: linear-gradient(110deg, #3c101b, #12121d 48%, #0b2654); padding: 0.75em 4%; border-radius: 0.6em 0.6em 0 0; }
+.ygo-score .ygo-bar { flex: 1; min-width: 0; }
+.ygo-night .ygo-bar { margin: 0; text-align: right; }
+.ygo-night .ygo-bar-opp { text-align: left; }
+.ygo-night .ygo-plate { display: block; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; text-align: inherit; color: #8ccaff; }
+.ygo-night .ygo-plate-opp { color: #ffa39e; }
+.ygo-night .ygo-plate-purple { color: #ceb0ff; }
+.ygo-night .ygo-plate-gold { color: #ffdb86; }
+.ygo-night .ygo-pname { font-size: 1em; color: #fff; text-shadow: none; }
+.ygo-night .ygo-lp-num { font-size: 1.5em; letter-spacing: 0; color: inherit; text-shadow: none; }
+.ygo-night .ygo-lp-tag { padding: 0; margin: 0; color: inherit; background: none; }
+.ygo-night .ygo-lp-track { background: #ffffff; background: rgba(255,255,255,0.15); height: 4px; clear: both; }
+.ygo-night .ygo-lp-fill { background: currentColor; height: 4px; }
+.ygo-night .ygo-plate-me .ygo-lp-fill { margin-left: auto; }
+.ygo-clock { padding: 0 3%; max-width: 36%; text-align: center; font-size: 0.9em; }
+.ygo-clock div:first-child { font-size: 1.15em; color: #ffda76; font-weight: bold; text-transform: uppercase; }
+.ygo-night .ygo-portrait { display: inline-block; width: 2.6em; max-width: 45%; height: auto; max-height: 3.2em; border-radius: 0.25em; vertical-align: middle; margin: 0 0.3em; }
+.ygo-ground { position: relative; background: #000; padding: 0.5em 1.5%; border-radius: 0.55em; }
+.ygo-scenery { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.58; }
+.ygo-night .ygo-scenery img { display: block; position: absolute; width: 130%; height: 198%; max-width: none; max-height: none; left: -15%; top: -41%; }
+.ygo-night .ygo-wide img { width: 100%; height: 100%; left: 0; top: 0; }
+.ygo-ground .ygo-bar, .ygo-ground .ygo-hand, .ygo-ground .ygo-scroll { position: relative; }
+.ygo-ground .ygo-bar { padding: 0.55em; background: #151b2c; }
+.ygo-night .ygo-hand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; margin: 0.25em 0 0.5em; }
+.ygo-night .ygo-hand-label { padding: 0.25em; margin: 0.2em; font-size: 0.78em; color: #dce5f8; background: #131825; border: 0; max-width: 24%; border-radius: 0.35em; }
+.ygo-night .ygo-pic .ygo-stat-label, .ygo-night .ygo-stats .ygo-stat-label { display: none; }
+.ygo-night .ygo-card .ygo-stats .ygo-up:before, .ygo-night .ygo-card .ygo-stats .ygo-down:before { font-size: 0.76em; }
+.ygo-night .ygo-pic .ygo-stats .ygo-a, .ygo-night .ygo-pic .ygo-stats .ygo-d { font-family: "Arial Narrow", Arial, sans-serif; font-size: 0.95em; }
+.ygo-night .ygo-clock, .ygo-night .ygo-score .ygo-pname { font-size: 0.9em; }
+.ygo-night .ygo-score { align-items: flex-end; }
+.ygo-night .ygo-clock { align-self: center; }
+.ygo-night .ygo-slot .ygo-card .ygo-stats { padding: 0; }
+.ygo-night .ygo-open .ygo-reading { position: static; }
+.ygo-night .ygo-pick[open] .ygo-slot .ygo-pop { display: none; }
+.ygo-night .ygo-hand-act { color: #ffdb82; }
+.ygo-night .ygo-scroll { overflow: visible; margin: 0.4em 0; }
+.ygo-night .ygo-field { display: block; min-width: 0; width: 100%; background: none; border: none; padding: 0; margin: 0; font-size: 1em; }
+.ygo-night .ygo-field tbody { display: block; }
+.ygo-night .ygo-field tr, .ygo-night .ygo-field .ygo-row { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border: none; background: none; }
+.ygo-night .ygo-field td, .ygo-night .ygo-field .ygo-cell, .ygo-night .ygo-pick { display: contents; }
+.ygo-night .ygo-pick[open]::details-content { display: contents; }
+.ygo-night details, .ygo-night summary { margin: 0; padding: 0; border: none; color: inherit; background: none; }
+.ygo-night summary { cursor: pointer; list-style: none; }
+.ygo-night summary::-webkit-details-marker { display: none; }
+.ygo-night .ygo-slot { display: block; text-align: center; min-width: 0; font-size: 1em; line-height: 1.2; font-weight: normal; }
+.ygo-night .ygo-field .ygo-slot { width: 14.28%; padding: 0.25em 0; }
+.ygo-night .ygo-hand .ygo-slot { width: 10%; max-width: 3.3em; margin: 0.16em 0.14em; }
+.ygo-night .ygo-slot .ygo-original { display: none; }
+.ygo-night .ygo-slot .ygo-card .ygo-stats .ygo-a, .ygo-night .ygo-slot .ygo-card .ygo-stats .ygo-d { overflow: hidden; text-overflow: ellipsis; }
+.ygo-night .ygo-card .ygo-pop, .ygo-night .ygo-mini .ygo-pop { z-index: 15; width: 18em; max-width: 45%; margin-top: -9em; }
+.ygo-night .ygo-card .ygo-pop img, .ygo-night .ygo-mini .ygo-pop img { width: 100%; height: auto; margin: 0; transform: none; }
+.ygo-night .ygo-field .ygo-card.ygo-def .ygo-stats .ygo-d { display: block; }
+.ygo-night .ygo-card.ygo-def .ygo-stats .ygo-a { display: none; }
+.ygo-night .ygo-card.ygo-def .ygo-cname { height: 1.3em; }
+.ygo-night .ygo-card.ygo-def .ygo-stats { margin: 0; }
+.ygo-night .ygo-open .ygo-reading .ygo-spot-img img { max-width: 100%; }
+.ygo-night .ygo-score .ygo-bar { flex-basis: 32%; }
+.ygo-night .ygo-card .ygo-stats .ygo-compact { font-size: 0.82em; }
+.ygo-night .ygo-slot .ygo-back, .ygo-night .ygo-slot .ygo-pile { cursor: inherit; }
+.ygo-night .ygo-card, .ygo-night .ygo-zone, .ygo-night .ygo-mini {
+  display: block; box-sizing: border-box; width: 88%; max-width: 5.3em; margin: auto;
+  aspect-ratio: 69 / 100; height: auto; border: 0; border-radius: 0.22em; padding: 0;
+  font-size: 0.65em; line-height: 1.2; overflow: hidden;
+}
+.ygo-night .ygo-zone { border: 1px solid #515462; background: rgba(0,0,0,0.47); display: flex; align-items: center; justify-content: center; color: #c8cbd7; text-transform: none; font-weight: normal; }
+.ygo-scenery ~ .ygo-scroll .ygo-zone { border-color: rgba(235,245,255,0.58); }
+.ygo-night .ygo-mini { width: 100%; max-width: none; }
+.ygo-night .ygo-mini-name, .ygo-night .ygo-cname { display: block; font-size: 1em; padding: 0.15em; text-align: center; height: 2.5em; line-height: 1.1; }
+.ygo-night .ygo-art, .ygo-night .ygo-mini-art { display: block; margin: 0; height: 36%; border: 0; line-height: 1.5; font-size: 1.65em; }
+.ygo-night .ygo-mini-art { height: 65%; }
+.ygo-night .ygo-mid .ygo-zone { width: 66%; max-width: 3.5em; }
+.ygo-night .ygo-phase, .ygo-night .ygo-turn, .ygo-banish-empty { display: inline-block; background: #131825; border: 0; padding: 0.25em; margin: 0; font-size: 0.74em; font-weight: bold; letter-spacing: 0; color: #e2e6f5; border-radius: 0.2em; }
+.ygo-night .ygo-turn-n { display: inline; color: inherit; font-size: 1em; }
+.ygo-banish-empty { color: #939bab; background: transparent; }
+.ygo-night .ygo-sleeve, .ygo-night .ygo-face, .ygo-night .ygo-top { width: 100%; height: 100%; display: block; margin: 0; }
+.ygo-night .ygo-back, .ygo-night .ygo-pic, .ygo-night .ygo-mini-pic { border: none; padding: 0; }
+.ygo-night .ygo-pile, .ygo-night .ygo-mini-pile { position: relative; box-shadow: 1px 1px #92775a, 2px 2px #111, 3px 3px #92775a; }
+.ygo-total { position: absolute; bottom: 0; left: 0; right: 0; display: block; background: rgba(7,10,22,0.85); padding: 0.22em 0; }
+.ygo-night .ygo-count, .ygo-night .ygo-plabel { display: block; text-align: center; text-transform: none; margin: 0; color: white; font-size: 1.05em; line-height: 1.1; letter-spacing: 0; text-shadow: none; }
+.ygo-night .ygo-count { font-size: 1.7em; }
+.ygo-night .ygo-stats { text-align: center; font-size: 1em; padding: 0; }
+.ygo-night .ygo-pic .ygo-stats { margin-top: -1.4em; height: 1.4em; line-height: 1.4; font-size: 1.16em; }
+.ygo-night .ygo-pic .ygo-a { color: white; }
+.ygo-night .ygo-pic .ygo-d, .ygo-night .ygo-pic.ygo-spell .ygo-stats, .ygo-night .ygo-pic.ygo-trap .ygo-stats { display: none; }
+.ygo-night .ygo-card.ygo-def { display: block; width: 94%; max-width: 7.6em; aspect-ratio: 100 / 69; height: auto; padding: 0; }
+.ygo-night .ygo-def .ygo-face, .ygo-night .ygo-def .ygo-sleeve { width: 69%; height: 145%; margin: -15.5% auto 0; transform: rotate(270deg); }
+.ygo-night .ygo-def.ygo-pic .ygo-stats { margin-top: -15.5%; top: -1.4em; }
+.ygo-night .ygo-def.ygo-pic .ygo-d { display: block; }
+.ygo-night .ygo-def .ygo-art { display: none; }
+.ygo-night .ygo-focus, .ygo-night .ygo-pick[open] .ygo-slot .ygo-card, .ygo-night .ygo-pick[open] .ygo-slot .ygo-mini { box-shadow: 0 0 0 2px #ffdb72, 0 0 0.8em #eab041; }
+.ygo-night summary:hover .ygo-card, .ygo-night summary:hover .ygo-mini { outline: 2px solid #fff2b9; }
+.ygo-night .ygo-open { display: block; order: 2; width: 100%; padding: 0.4em 0; text-align: left; }
+.ygo-night .ygo-list, .ygo-reading.ygo-spot, .ygo-chain {
+  display: block; width: 100%; margin: 0; padding: 1em 4%; background: #141722; color: #edf0fa;
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 1em; font-weight: normal; line-height: 1.45; text-align: left; border: 0; border-top: 1px solid #41495e;
+  border-radius: 0.4em; word-wrap: break-word; box-shadow: none;
+}
+.ygo-reading.ygo-spot { overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; font-size: 1em; line-height: 1.45; }
+.ygo-reading .ygo-spot-img { width: 25%; max-width: 8.3em; margin: 0 4% 0.35em 0; }
+.ygo-reading .ygo-spot-name { margin: 0.12em 0; font-size: 1.45em; line-height: 1.15; font-weight: bold; text-shadow: none; color: #fff; }
+.ygo-reading .ygo-spot-type { color: #ffda82; font-size: 0.92em; }
+.ygo-reading .ygo-spot-text { font-style: normal; color: #e3e9f7; font-size: 1em; line-height: 1.5; margin-top: 0.5em; }
+.ygo-reading .ygo-spot-stats { background: none; margin: 0.15em 0; padding: 0; font-size: 1em; }
+.ygo-reading .ygo-original { display: block; color: #bdc4d9; font-size: 0.86em; }
+.ygo-reading .ygo-bullet { display: inline-block; padding-left: 0.6em; color: #ffda82; }
+.ygo-night .ygo-card .ygo-stats .ygo-up, .ygo-reading .ygo-up { color: #8af5ad; }
+.ygo-night .ygo-card .ygo-stats .ygo-down, .ygo-reading .ygo-down { color: #ff938b; }
+.ygo-up:before { content: "↑"; }
+.ygo-down:before { content: "↓"; }
+.ygo-night .ygo-gy-card { display: block; width: 100%; padding: 0.4em 0; border: none; border-bottom: 1px solid #394055; background: none; color: #f0f3ff; margin: 0; box-shadow: none; text-align: left; font-size: 1em; }
+.ygo-night .ygo-gy-card summary { display: flex; align-items: center; list-style: none; }
+.ygo-night .ygo-gy-card summary:after { content: "+"; color: #ffd583; margin-left: auto; }
+.ygo-night .ygo-gy-card[open] summary:after { content: "−"; }
+.ygo-night .ygo-gy-card .ygo-thumb, .ygo-night .ygo-secret .ygo-sleeve { width: 2.6em; height: auto; display: inline-block; vertical-align: middle; }
+.ygo-night .ygo-gy-card .ygo-gy-name { display: inline; margin: 0 0.5em; padding: 0; height: auto; color: #f3f6fe; background: none; font-size: 1em; white-space: normal; }
+.ygo-chain, .ygo-reveal { margin: 1em auto; max-width: 44em; }
+.ygo-night .ygo-chain { margin: 0; }
+.ygo-sequence { font-size: 0.9em; color: #b7c7f0; }
+.ygo-resolve { font-weight: bold; margin-top: 0.6em; }
+.ygo-link-step { padding: 0.32em 0; }
+.ygo-link-step strong { color: #ffd479; }
+.ygo-outcome { color: #becfe3; }
+.ygo-theme-city .ygo-score, .ygo-theme-city .ygo-bar { background: #102957; }
+.ygo-theme-city .ygo-zone { border-color: #5592d8; }
+.ygo-theme-academy .ygo-score, .ygo-theme-academy .ygo-bar { background: #6a2130; }
+.ygo-theme-academy .ygo-zone { border-color: #bc8763; }
+.ygo-theme-future .ygo-score, .ygo-theme-future .ygo-bar { background: #083843; }
+.ygo-theme-future .ygo-zone { border-color: #47becd; box-shadow: inset 0 0 0.75em #125068; }
+.ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
+.ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
+
+
+/* The scoreboard already carries the turn in one-on-one duels. */
+.ygo-night.ygo-solo .ygo-mid .ygo-turn { display: none; }
+.ygo-night .ygo-hand-size { display: block; color: #dce5f8; font-weight: normal; }
+.ygo-night .ygo-hand-label { text-align: left; padding: 0.3em 0.48em; }
+.ygo-night .ygo-hand .ygo-hname { color: inherit; }
+.ygo-night .ygo-hand .ygo-slot { min-width: 2em; }
+.ygo-night .ygo-hand .ygo-slot .ygo-mini { cursor: inherit; }
+.ygo-night .ygo-mid .ygo-zone { max-width: 3.7em; }
+.ygo-night .ygo-banish-empty { display: block; visibility: hidden; }
+.ygo-night .ygo-field .ygo-slot { word-wrap: break-word; }
+.ygo-reading.ygo-spot { min-height: 0; }
+.ygo-reading .ygo-spot-stats .ygo-s-atk, .ygo-reading .ygo-spot-stats .ygo-s-def { font-size: 1.05em; margin-right: 0.65em; }
+.ygo-night .ygo-gy-card.ygo-secret { cursor: default; }
+.ygo-night .ygo-pick summary:focus { outline: 2px solid #8dccff; outline-offset: -2px; }
+.ygo-night .ygo-hand .ygo-slot:focus { outline-offset: 2px; }
 </script>
 
 <div class="page">
@@ -1267,7 +1445,7 @@ details[open] summary { margin-bottom: 8px; }
     <div class="skin-step">
       <ol class="site-ao3">
         <li>On AO3, go to <b>Dashboard → Skins → My Work Skins → Create Work Skin</b>.</li>
-        <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
+        <li>Paste the stylesheet in <b>CSS</b> and submit. For an existing skin, replace the old CSS once.</li>
         <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
       </ol>
       <ol class="site-fl">
@@ -1281,7 +1459,7 @@ details[open] summary { margin-bottom: 8px; }
       </div>
     </div>
     <details>
-      <summary>Show the Work Skin code</summary>
+      <summary>Show stylesheet code</summary>
       <textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea>
     </details>
   </section>
@@ -1324,7 +1502,7 @@ details[open] summary { margin-bottom: 8px; }
           <div class="field tag-only solo-lp"><label for="me2-lp">LP</label><input type="number" id="me2-lp" min="0" max="99999" step="100" data-p="me2.lp"></div>
           <div class="field tag-only"><label for="me2-hand">Cards in hand</label><input type="number" id="me2-hand" min="0" max="15" data-p="me2.cards"></div>
           <div class="tag-only"></div>
-          <div class="field tag-only" style="grid-column: span 3"><label for="active">Whose turn it is</label><select id="active" data-p="active"></select></div>
+          <div class="field" style="grid-column: span 3"><label for="active">Whose turn it is</label><select id="active" data-p="active"></select></div>
           <div class="field"><label for="turn">Turn</label><input type="number" id="turn" min="1" max="999" data-p="turn"></div>
           <div class="field" style="grid-column: span 2"><label for="phase">Phase</label>
             <select id="phase" data-p="phase">
@@ -1341,6 +1519,37 @@ details[open] summary { margin-bottom: 8px; }
         <p class="hint" id="info-note"></p>
       </section>
 
+      <section class="panel" aria-labelledby="look-h">
+        <h3 id="look-h">Board appearance</h3>
+        <div class="row2">
+          <div class="field"><label for="theme">Theme</label><select id="theme" data-p="theme">
+            <option value="void">Black void</option><option value="city">Battle City</option><option value="academy">Duel Academy</option><option value="future">Holographic</option>
+          </select></div>
+          <div class="field"><label for="era">Field layout</label><select id="era" data-p="era">
+            <option value="modern">Modern · Extra Zones</option><option value="classic">DM / GX · Classic</option>
+          </select></div>
+        </div>
+        <div class="field"><label for="scenery">Field Spell background</label><select id="scenery" data-p="scenery"></select>
+          <p class="hint" id="scene-note"></p></div>
+        <label class="check"><input type="checkbox" id="autoStats" data-p="autoStats"><span>Apply Sogen’s +200 ATK/DEF to Warriors and Beast-Warriors</span></label>
+        <p class="hint">Current values entered by hand or supplied by a replay take priority. Set other modifiers in the monster’s zone.</p>
+        <details><summary>Portraits and card sleeves</summary>
+          <p class="hint">Use direct HTTPS picture links. A blank sleeve uses the classic spiral back.</p>
+          <div id="duel-art"></div>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="story-h">
+        <h3 id="story-h">Between boards</h3>
+        <p class="hint">Select a revealed card to copy its picture, stats and effect into your prose.</p>
+        <div class="code-bar"><button class="btn-ghost" id="copy-reveal" type="button">Copy card reveal</button><span class="status" id="reveal-status" aria-live="polite"></span></div>
+        <div class="field"><label for="chain">Chain links in activation order</label>
+          <textarea rows="3" id="chain" placeholder="Monster Reborn | Negated&#10;Magic Jammer | Negates Monster Reborn"></textarea>
+          <p class="hint">One link per line. Use | before an optional outcome. The last link resolves first.</p>
+        </div>
+        <label class="check"><input id="includeChain" type="checkbox" data-p="includeChain"><span>Include the chain below the board</span></label>
+        <div class="log-preview" id="chain-preview"></div>
+        <div class="code-bar"><button class="btn-ghost" id="copy-chain" type="button">Copy chain</button><span id="chain-status" class="status" aria-live="polite"></span></div>
+      </section>
       <section class="panel" aria-labelledby="log-h">
         <h3 id="log-h">Damage line (optional)</h3>
         <p class="hint" style="margin-bottom:10px">A banner for attacks and LP changes, to put in the story between boards.</p>
@@ -1405,7 +1614,7 @@ details[open] summary { margin-bottom: 8px; }
 
     <section class="panel board-panel" aria-labelledby="board-h">
       <h2 id="board-h">Live preview</h2>
-      <p class="hint">Click any zone, or any card in a hand, to edit it. Point at cards to try the pop-ups and info panels, just like readers will.</p>
+      <p class="hint">Select a zone or hand card to edit it. Switch to reader view to open cards and piles.</p><label class="check reader-toggle"><input type="checkbox" id="reader-mode">Reader view</label>
       <div id="workskin" class="preview"><div id="preview"></div></div>
     </section>
 
@@ -1421,7 +1630,7 @@ details[open] summary { margin-bottom: 8px; }
       </ol>
       <div class="code-bar">
         <button type="button" class="btn" id="copy-board">Copy board code</button>
-        <span class="status" id="board-status" aria-live="polite"></span>
+        <span class="hint" id="board-length"></span><span class="status" id="board-status" aria-live="polite"></span>
       </div>
       <textarea class="code" id="board-out" readonly spellcheck="false" aria-label="Board code for AO3"></textarea>
       <details id="load-box">
@@ -1505,6 +1714,7 @@ details[open] summary { margin-bottom: 8px; }
   }
   /* Whether a zone is on the board in this kind of duel. */
   function zoneShown(s, k) {
+    if (s.era === "classic" && roleAt(k) === "emz") return false;
     var r = +k.split("-")[0];
     if (r < 5 || s.mode === "split" || isFfa(s)) return true;
     return s.mode === "shared" && (roleAt(k) === "deck" || roleAt(k) === "extra");
@@ -1519,7 +1729,7 @@ details[open] summary { margin-bottom: 8px; }
   function newCard(role) {
     var st = role === "st" || role === "field";
     return { name: "", frame: st ? "spell" : "effect", attr: "dark", level: 4, atk: "", def: "", typeLine: "", kind: role === "field" ? "Field" : "Normal",
-      text: "", pos: "atk", img: "", faceDown: false, revealed: false, usePic: false, pop: true, hover: true, glow: false, owner: "me" };
+      text: "", pos: "atk", img: "", faceDown: false, revealed: false, usePic: true, nowatk: "", nowdef: "", landscape: "", pop: false, hover: true, glow: false, owner: "me" };
   }
   /* A card in a hand starts hidden (card back); "revealed" turns it face-up. */
   function newHandCard() { return Object.assign(newCard("hand"), { usePic: true }); }
@@ -1536,62 +1746,52 @@ details[open] summary { margin-bottom: 8px; }
     });
     return { v: 2, opp: { name: "Opponent", lp: 8000, cards: handOf(5) }, me: { name: "Hero", lp: 8000, cards: handOf(5) },
       opp2: { name: "Opponent’s partner", lp: 8000, cards: handOf(5) }, me2: { name: "Hero’s partner", lp: 8000, cards: handOf(5) },
+      theme:"void", era:"modern", scenery:"auto", autoStats:true, chain:"", includeChain:false,
       mode: "single", teamLP: true, active: "me", turn: 1, phase: "DP",
       showInfo: true, zones: zones, log: { text: "⚔ Attack!", who: "opp", delta: -1000 } };
   }
   /* Boards saved before Tag Duels existed get the partners and their zones. */
   function upgrade(s) {
     var e = emptyState();
-    ["opp2", "me2", "mode", "teamLP", "active"].forEach(function (f) { if (s[f] == null) s[f] = e[f]; });
+    ["opp2", "me2", "mode", "teamLP", "active", "theme", "era", "scenery", "autoStats", "chain", "includeChain"].forEach(function (f) { if (s[f] == null) s[f] = e[f]; });
     Object.keys(e.zones).forEach(function (k) { if (!s.zones[k]) s.zones[k] = e.zones[k]; });
+    Object.values(s.zones).forEach(function(z){ if(z.list) z.list=z.list.map(function(it){return Object.assign(newCard("mon"),it);}); });
     return s;
   }
 
   function exampleState() {
-    var s = emptyState();
-    s.opp = { name: "Maximillion Pegasus", lp: 7000, cards: [
-      Object.assign(newHandCard(), { name: "Toon World", frame: "spell", kind: "Continuous", text: "Activate this card by paying 1000 LP.", revealed: true }),
-      newHandCard()] };
-    s.me = { name: "Yami Yugi", lp: 8000, cards: handOf(6) };
-    s.turn = 3; s.phase = "MP1";
-    s.zones["0-0"] = { count: 32, top: "back" }; s.zones["0-6"] = { count: 1, top: "back" }; s.zones["1-0"] = { count: 6, top: "trap" };
-    s.zones["3-6"] = { count: 1, top: "spell" }; s.zones["4-0"] = { count: 5, top: "back" }; s.zones["4-6"] = { count: 32, top: "back" };
-    var CR = "https://cdn.cardsrealm.com/images/cartas/";
-    s.zones["1-0"].list = [
-      { name: "Mirror Force", frame: "trap", img: CR + "ys15-saber-force-starter-deck/en/med/mirror-force-end16.png?2975" },
-      { name: "Toon Summoned Skull", frame: "effect", img: CR + "db1-dark-beginning-1/en/med/toon-summoned-skull-en040.png?572" },
-      { name: "Dragon Capture Jar", frame: "trap", img: CR + "db1-dark-beginning-1/en/med/dragon-capture-jar-en111.png?7924" },
-      { name: "Toon Mermaid", frame: "effect", img: CR + "db1-dark-beginning-1/en/med/toon-mermaid-en039.png?6261" },
-      { name: "Toon Table of Contents", frame: "spell", img: CR + "db2-dark-beginning-2/en/med/toon-table-of-contents-en121.png?5115" },
-      { name: "Manga Ryu-Ran", frame: "effect", img: CR + "db1-dark-beginning-1/en/med/manga-ryu-ran-en038.png?6801" }];
-    s.zones["4-0"].list = [
-      { name: "Dark Paladin", frame: "fusion", img: CR + "dr1-dark-revelation-volume-1/en/med/dark-paladin-en160.png?8827" },
-      { name: "Dark Magician Girl the Dragon Knight", frame: "fusion", img: CR + "drlg-dragons-of-legend/en/med/dark-magician-girl-the-dragon-knight-en004.png?233" }];
-    s.zones["0-6"].list = [{ name: "Thousand-Eyes Restrict", frame: "fusion", img: CR + "db1-dark-beginning-1/en/med/thousand-eyes-restrict-en195.png?1507" }];
-    s.zones["3-6"].list = [{ name: "Pot of Greed", frame: "spell", img: CR + "bp02-battle-pack-2-war-of-the-giants/en/med/pot-of-greed-en129.png?2521" }];
-    var img = "https://cdn.cardsrealm.com/images/cartas/ct13-2016-mega-tins/en/med/dark-magician-en003.png";
-    var dm = function (extra) {
-      return Object.assign(newCard("mon"), { name: "Dark Magician", frame: "normal", attr: "dark", level: 7, atk: "2500", def: "2100",
-        typeLine: "Spellcaster / Normal", text: "The ultimate wizard in terms of attack and defense.", img: img, hover: false }, extra);
-    };
-    s.zones["2-2"] = { kind: "card", card: dm({ owner: "me" }) };
-    s.zones["3-2"] = { kind: "card", card: dm({ usePic: true, glow: true }) };
-    s.zones["3-3"] = { kind: "card", card: dm({}) };
-    s.zones["4-2"] = { kind: "card", card: Object.assign(newCard("st"), { name: "Eternal Soul", frame: "trap", kind: "Continuous",
-      text: "Every \"Dark Magician\" in your Monster Zone is unaffected by your opponent's card effects. If this face-up card leaves the field: Destroy all monsters you control. You can only use the following effect of \"Eternal Soul\" once per turn. You can activate 1 of these effects; ● Special Summon 1 \"Dark Magician\" from your hand or GY. ● Add 1 \"Dark Magic Attack\" or \"Thousand Knives\" from your Deck to your hand." }) };
-    s.zones["4-3"] = { kind: "card", card: Object.assign(newCard("st"), { faceDown: true }) };
-    s.zones["4-4"] = { kind: "card", card: Object.assign(newCard("st"), { name: "Monster Reborn", frame: "spell", kind: "Normal",
-      text: "Target 1 monster in either GY; Special Summon it." }) };
-    s.log = { text: "⚔ Dark Magician attacks directly!", who: "opp", delta: -2500 };
+    var s=emptyState();
+    function sample(id,name,frame,props) {
+      return Object.assign(newCard("mon"), {name:name,frame:frame,revealed:true,img:"https://cdn.jsdelivr.net/gh/Karvp/ygocards@e41082d0e18aa4613c894d43e5ab2c4d6e76fae4/images/"+id+".jpg"},props);
+    }
+    function monster(id,name,type,level,atk,def,attr,extra) {
+      var c=sample(id,name,"normal",{typeLine:type+" / Normal",level:level,attr:attr,atk:String(atk),def:String(def)});
+      return Object.assign(c,extra);
+    }
+    var spell=sample(86318356,"Sogen","spell",{kind:"Field",glow:true,text:"All Warrior and Beast-Warrior monsters on the field gain 200 ATK/DEF."});
+    s.opp={name:"Yami Yugi",lp:6400,cards:[monster(46986414,"Dark Magician","Spellcaster",7,2500,2100,"dark",{text:"The ultimate wizard in terms of attack and defense."})].concat(handOf(3))};
+    s.me={name:"Joey Wheeler",lp:5200,cards:[
+      monster(88819587,"Baby Dragon","Dragon",3,1200,700,"wind"),
+      monster(71625222,"Time Wizard","Spellcaster",2,500,400,"light",{frame:"effect",typeLine:"Spellcaster / Effect",text:"Once per turn, call a coin toss. Win and destroy all opposing monsters. Lose and destroy as many of your monsters as possible, then take half the combined ATK of the face-up monsters destroyed this way as damage."}),
+      spell,sample(24094653,"Polymerization","spell",{text:"Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material."}),
+      monster(74677422,"Red-Eyes Black Dragon","Dragon",7,2400,2000,"dark")
+    ]};
+    s.turn=6; s.phase="MP1";
+    function place(k,c){s.zones[k]={kind:"card",card:c};}
+    place("1-3",monster(91152256,"Celtic Guardian","Warrior",4,1400,1200,"earth"));
+    place("3-3",monster(48305365,"Axe Raider","Warrior",4,1700,1150,"earth"));
+    ["0-2","4-4"].forEach(function(k){place(k,Object.assign(newCard("st"),{faceDown:true}));});
+    s.zones["0-0"].count=32; s.zones["4-6"].count=31;
+    s.zones["1-0"].list=[monster(15025844,"Mystical Elf","Spellcaster",4,800,2000,"light"),monster(32452818,"Beaver Warrior","Beast-Warrior",4,1200,1500,"earth")];
+    s.zones["3-6"].list=[monster(49791927,"Tiger Axe","Beast-Warrior",4,1300,1100,"earth"),monster(15480588,"Armored Lizard","Reptile",4,1500,1200,"earth")];
+    s.zones["0-6"].list=[monster(66889139,"Gaia the Dragon Champion","Dragon",7,2600,2100,"wind",{frame:"fusion",typeLine:"Dragon / Fusion",text:"Gaia The Fierce Knight + Curse of Dragon"}),{hidden:true}];
+    s.zones["4-0"].list=[monster(41462083,"Thousand Dragon","Dragon",7,2400,2000,"wind",{frame:"fusion",typeLine:"Dragon / Fusion",text:"Time Wizard + Baby Dragon"}),monster(45231177,"Flame Swordsman","Warrior",5,1800,1600,"fire",{frame:"fusion",typeLine:"Warrior / Fusion",text:"Flame Manipulator + Masaki the Legendary Swordsman"})];
+    ["0-6","4-0","1-0","3-6"].forEach(function(k){s.zones[k].count=2;});
+    s.log={text:"Axe Raider attacks Celtic Guardian!",who:"opp",delta:-300};
     return s;
   }
 
-  /* ---------- Building the AO3 code ---------- */
   function lpClass(lp) { return "ygo-w" + Math.max(0, Math.min(100, Math.round(lp / 80 / 5) * 5)); }
-  function statsPair(c) {
-    if (isMonster(c)) return ["ATK " + (c.atk === "" ? "?" : c.atk), c.frame === "link" ? "LINK-" + (c.level || "?") : "DEF " + (c.def === "" ? "?" : c.def)];
-    return [c.frame.toUpperCase(), SHORT[c.kind] || c.kind];
-  }
   function artClass(c) { return c.frame === "spell" ? "ygo-at-spell" : c.frame === "trap" ? "ygo-at-trap" : "ygo-at-" + c.attr; }
   function kanji(c) { return c.frame === "spell" ? "魔" : c.frame === "trap" ? "罠" : (ATTRS[c.attr] || ["?"])[0]; }
   function typeText(c) {
@@ -1606,131 +1806,209 @@ details[open] summary { margin-bottom: 8px; }
   function plateHTML(s, who) {
     var team = TEAM[who], shared = teamLP(s), lp = s[shared ? team : who].lp;
     var name = shared ? '<span class="ygo-pn">' + esc(s[team].name) + '</span> &amp; <span class="ygo-pn">' + esc(s[team + "2"].name) + "</span>" : esc(s[who].name);
+    name=portraits(s,who)+name;
     return ['<div class="ygo-bar' + (team === "opp" ? " ygo-bar-opp" : "") + '"><div class="ygo-plate ygo-plate-' + team + (who !== team && !shared ? " ygo-p2" : "") + (isFfa(s) && COLOUR[who] ? " ygo-plate-" + COLOUR[who] : "") + '">',
       '<span class="ygo-pname">' + name + "</span>",
       '<span class="ygo-lp"><span class="ygo-lp-tag">LP</span> <span class="ygo-lp-num">' + lp + "</span></span>",
       '<span class="ygo-lp-track"><span class="ygo-lp-fill ' + lpClass(lp) + '">&nbsp;</span></span>',
       "</div></div>"].join("\n");
   }
-  /* One card in a hand: a small back, or a face-up card when revealed.
-     extra = preview-only attributes (click target, selection), never in the AO3 code. */
-  function miniHTML(c, extra, selCls) {
-    if (!c.revealed) return '<span class="ygo-mini ygo-back' + selCls + '"' + extra + ">&nbsp;</span>";
-    var pic = c.usePic && c.img, cls = ["ygo-mini", "ygo-mini-up", "ygo-" + c.frame];
-    if (pic) cls.push("ygo-mini-pic");
-    if (c.glow) cls.push("ygo-focus");
-    var L = ['<div class="' + cls.join(" ") + selCls + '"' + extra + ">"];
-    if (pic) L.push('<img src="' + esc(c.img) + '" alt="' + esc(c.name || "Card") + '" width="48">');
-    else L.push('<span class="ygo-mini-name">' + esc(c.name || "?") + "</span>", '<span class="ygo-mini-art ' + artClass(c) + '">' + kanji(c) + "</span>");
-    if (c.pop && c.img) L.push('<span class="ygo-pop"><img src="' + esc(c.img) + '" alt="' + esc(c.name || "Card") + ' card" width="100"></span>');
-    if (c.hover && !c.glow) L.push(spotHTML(c, true));
-    L.push("</div>");
-    return L.join("\n");
+  /* Public HTML is built only from visible cards. Hidden slots carry no card metadata. */
+  var DEFAULT_BACK = "https://cdn.jsdelivr.net/gh/RedRaptor10/ygopro-classic@e743fc8be02e016f5e38ffd90b38e67921f83498/_main/_repository/themes/_default/extras/textures/covers/Back-EN.png";
+  var THEMES = ["void", "city", "academy", "future"];
+  var FIELD_KEYS = ["3-0", "1-6", "7-0", "6-6"];
+  function picture(value) {
+    try {
+      var url = new URL(String(value || "").trim());
+      return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : "";
+    } catch (_) { return ""; }
   }
-  /* A duelist's hand. In a Tag Duel the label names the duelist and marks whose turn it is,
-     and on a shared field a partner's own Deck and Extra Deck sit at the end of their hand. */
-  function handHTML(s, who, preview, sel) {
-    var team = TEAM[who], tag = isFour(s), p = s[who];
-    var L = ['<div class="ygo-hand ygo-hand-' + team + (who !== team ? " ygo-p2" : "") + '">'];
-    p.cards.forEach(function (c, i) {
-      var k = "h-" + who + "-" + i;
-      L.push(miniHTML(c, preview ? ' data-h="' + k + '" tabindex="0"' : "", preview && sel === k ? " is-sel" : ""));
+  function imageTag(url, alt, width, cls) {
+    return picture(url) ? '<img class="' + cls + '" width="' + width + '" alt="' + esc(alt) + '" src="' + esc(picture(url)) + '">' : "";
+  }
+  function sleeve(s, who) {
+    return imageTag(picture(s[who].sleeve) || DEFAULT_BACK, "Face-down card", 42, "ygo-sleeve");
+  }
+  function portraits(s, who) {
+    return (teamLP(s) ? [who, who+"2"] : [who]).map(function (p) {
+      return imageTag(s[p].portrait, "", 44, "ygo-portrait ygo-portrait-" + p);
+    }).join("");
+  }
+  function isField(s, k) {
+    var z = s.zones[k], c = z && z.card;
+    return FIELD_KEYS.indexOf(k) >= 0 && zoneShown(s,k) && z.kind === "card" && c && !c.faceDown && c.frame === "spell" && c.kind === "Field";
+  }
+  function sceneKey(s) {
+    var fields=FIELD_KEYS.filter(function(k){return isField(s,k);});
+    return fields.includes(s.scenery)?s.scenery:fields.find(function(k){var c=s.zones[k].card;return picture(c.img)||picture(c.landscape);})||fields[0];
+  }
+  function environment(s) {
+    if (s.scenery === "off") return "";
+    var k = sceneKey(s);
+    if (!k) return "";
+    var c = s.zones[k].card, landscape = picture(c.landscape), src = landscape || picture(c.img);
+    return src ? '<div class="ygo-scenery ygo-source-' + k + (landscape ? " ygo-wide" : "") + '">' +
+      imageTag(src, "", 1, "ygo-scene-img") + '</div>' : "";
+  }
+  function statValue(c, key) {
+    var value = c[key], now = c["now" + key];
+    return String(now == null || now === "" ? value == null ? "" : value : now);
+  }
+  function statStyle(c, key) {
+    var original = c[key], value = statValue(c,key);
+    return original === "" || value === "" || isNaN(+original) || isNaN(+value) || +value === +original ? "" :
+      +value > +original ? " ygo-up" : " ygo-down";
+  }
+  function statsPair(c) {
+    if (isMonster(c)) return ["ATK " + (statValue(c,"atk") || "?"), c.frame === "link" ? "LINK-" + (c.level || "?") : "DEF " + (statValue(c,"def") || "?")];
+    return [c.frame.toUpperCase(), SHORT[c.kind] || c.kind];
+  }
+  function statsHTML(c, panel) {
+    var sp=statsPair(c), a=panel?"ygo-s-atk":"ygo-a", d=panel?"ygo-s-def":"ygo-d";
+    function part(label, key, cls) {
+      var diff = isMonster(c) ? statStyle(c,key) : "";
+      if(!panel && isMonster(c) && statValue(c,key).length >= 5) cls+=" ygo-compact";
+      var text=esc(label);
+      if (!panel && isMonster(c)) text=text.replace(/^(ATK |DEF )/,'<span class="ygo-stat-label">$1</span>');
+      return '<span class="'+cls+diff+'">'+text+'</span>';
+    }
+    return '<span class="'+(panel?"ygo-spot-stats":"ygo-stats")+'">'+part(sp[0],"atk",a)+" "+part(sp[1],"def",d)+'</span>';
+  }
+  function originalStats(c) {
+    if (!isMonster(c) || (!c.nowatk && !c.nowdef)) return "";
+    return '<span class="ygo-original'+(c.nowatk && !c.autoatk?" ygo-manual-a":"")+(c.nowdef && !c.autodef?" ygo-manual-d":"")+'">Printed ATK <span class="ygo-base-a">'+esc(c.atk || "?")+'</span>' +
+      (c.frame==="link"?"":' · DEF <span class="ygo-base-d">'+esc(c.def || "?")+'</span>')+'</span>';
+  }
+  function spotHTML(c) {
+    var mon = isMonster(c), n = esc(c.level || "?"), top = "";
+    if (mon) {
+      top = c.frame === "link" ? "LINK-" + n : c.frame === "xyz" ? "Rank " + n : "★ ×" + n;
+      if (ATTRS[c.attr]) top += ' <span class="ygo-attr ygo-at-'+esc(c.attr)+'">'+ATTRS[c.attr][1]+'</span>';
+    } else top = '<span class="ygo-attr '+artClass(c)+'">'+c.frame.toUpperCase()+'</span>';
+    return '<div class="ygo-spot ygo-reading">' +
+      (picture(c.img) ? '<span class="ygo-spot-img">'+imageTag(c.img,c.name || "Card",132,"ygo-full")+'</span>' : "")+
+      '<span class="ygo-spot-top">'+top+'</span><span class="ygo-spot-name">'+esc(c.name || "Unnamed card")+'</span>'+
+      '<span class="ygo-spot-type">['+esc(typeText(c))+']</span>'+
+      (mon ? statsHTML(c,true)+originalStats(c) : "")+
+      (c.text ? '<span class="ygo-spot-text">'+esc(c.text.replace(/\s+/g," ")).replace(/\s*●\s*/g,' <span class="ygo-bullet">● </span>')+'</span>' : "")+
+      '</div>';
+  }
+  /* A summary takes one slot. Its expanded panel follows the whole row and pushes
+     the story down. There are no IDs, scripts or global targets shared by boards. */
+  function slot(body, panel, title, attrs) {
+    var head = ' class="ygo-slot"'+(title ? ' title="'+esc(title)+'"' : "")+(attrs || "");
+    return panel ? '<details class="ygo-pick"><summary'+head+'>'+body+'</summary><div class="ygo-open">'+panel+'</div></details>' :
+      '<div'+head+'>'+body+'</div>';
+  }
+  function cardSlot(s, c, role, who, attrs) {
+    var hand=role==="hand", monZone=role==="mon" || role==="emz", cls=hand?"ygo-mini":"ygo-card";
+    if (hand ? !c.revealed : c.faceDown) {
+      return slot('<span class="'+cls+' ygo-back'+(monZone?" ygo-def":"")+'">'+sleeve(s,who)+'</span>', "", "Face-down card", attrs);
+    }
+    var pic=c.usePic && picture(c.img), name=c.name || "Unnamed card";
+    cls += " ygo-"+c.frame+(hand?" ygo-mini-up":"")+(pic?(hand?" ygo-mini-pic":" ygo-pic"):"")+(c.glow?" ygo-focus":"");
+    if (monZone && isMonster(c) && c.pos==="def" && c.frame!=="link") cls+=" ygo-def";
+    if (role==="emz") {
+      var ow=isFfa(s)?c.owner:TEAM[c.owner];
+      cls+=COLOUR[ow]?" ygo-ring-"+COLOUR[ow]:ow==="opp"?" ygo-theirs":" ygo-mine";
+    }
+    var face = pic ? imageTag(c.img,name,hand?48:58,"ygo-face") :
+      '<span class="'+(hand?"ygo-mini-name":"ygo-cname")+'">'+esc(name)+'</span><span class="'+(hand?"ygo-mini-art":"ygo-art")+' '+artClass(c)+'">'+kanji(c)+'</span>';
+    if (!hand) face+=statsHTML(c,false);
+    if (c.pop && picture(c.img)) face+='<span class="ygo-pop">'+imageTag(c.img,name,140,"ygo-zoom")+'</span>';
+    if (picture(c.landscape)) face+='<span class="ygo-landscape" title="'+esc(picture(c.landscape))+'">&nbsp;</span>';
+    var panel = c.hover ? spotHTML(c) : "";
+    if (!panel) face+=originalStats(c);
+    return slot('<span class="'+cls+'">'+face+'</span>',panel,name,attrs);
+  }
+  function pilePanel(list, count, owner, role, s, who) {
+    var visible=list.filter(function (it) { return !it.hidden; }).length;
+    var heading = owner+"’s "+ROLE_NAME[role];
+    var content=list.map(function (it) {
+      if (it.hidden) return '<div class="ygo-gy-card ygo-secret">'+sleeve(s,who)+'<span class="ygo-gy-name">Face-down</span></div>';
+      var name=it.name || "Unnamed card";
+      return '<details class="ygo-gy-card ygo-'+it.frame+'"><summary>'+imageTag(it.img,name,48,"ygo-thumb")+
+        '<span class="ygo-gy-name">'+esc(name)+'</span></summary>'+spotHTML(it)+'</details>';
+    }).join("");
+    return '<div class="ygo-list"><strong>'+esc(heading)+'</strong> · '+visible+' of '+count+' revealed'+
+      (FACEUP.indexOf(role)>=0 && list.length>1?" · newest first":"")+content+
+      (count>list.length?'<div class="ygo-unlisted">'+(count-list.length)+' unlisted</div>':"")+'</div>';
+  }
+  function pileSlot(s,k,mini,attrs) {
+    var rc=k.split("-"), r=+rc[0], col=+rc[1], who=ownerAt(r,col), role=roleAt(k), z=s.zones[k];
+    var list=LISTED.indexOf(role)>=0 && z.list || [], count=Math.max(z.count,list.length), label=PILE_LABEL[role];
+    var face=FACEUP.indexOf(role)>=0, first=list[0], top=face && first?(first.hidden?"back":first.frame):z.top;
+    if (!count && !mini) return slot(role==="banished"?'<span class="ygo-banish-empty">Ban.</span>':'<span class="ygo-zone">'+label+'</span>',"",ROLE_NAME[role]);
+    var cls=(mini?"ygo-mini ygo-mini-pile ygo-mpile-"+role:"ygo-card ygo-pile")+" ygo-"+top;
+    var art=top==="back"?sleeve(s,who):first?imageTag(first.img,first.name,54,"ygo-top"):"";
+    var body='<span class="'+cls+'">'+art+'<span class="ygo-total"><span class="ygo-count">'+count+'</span> <span class="ygo-plabel">'+(role==="banished"?"Ban.":label)+'</span></span></span>';
+    return slot(body,list.length?pilePanel(list,count,pileOwner(s,r,role,col),role,s,who):"",ROLE_NAME[role],attrs);
+  }
+  function targetAttrs(k, preview, selected) {
+    return preview?' '+(isHandKey(k)?'data-h':'data-z')+'="'+k+'" tabindex="0"'+(selected===k?' data-chosen="yes"':""):"";
+  }
+  function handHTML(s,who,preview,selected) {
+    var team=TEAM[who], p=s[who], act=s.active===who;
+    var cards=p.cards.map(function(c,i){return cardSlot(s,c,"hand",who,targetAttrs("h-"+who+"-"+i,preview,selected));});
+    if (s.mode==="shared" && team!==who) ["deck","extra"].forEach(function(role){
+      var k=pileKey(who,role);cards.push(pileSlot(s,k,true,targetAttrs(k,preview,selected)));
     });
-    if (s.mode === "shared" && who !== team) ["deck", "extra"].forEach(function (role) { L.push(miniPileHTML(s, pileKey(who, role), preview, sel)); });
-    var act = tag && s.active === who;
-    L.push('<span class="ygo-hand-label' + (act ? " ygo-hand-act" : "") + '">' + (act ? "▶ " : "") +
-      (tag ? '<span class="ygo-hname">' + esc(p.name) + "</span> · " : "") + "Hand: " + p.cards.length + "</span>", "</div>");
-    return L.join("\n");
+    return '<div class="ygo-hand ygo-hand-'+team+(team!==who?' ygo-p2':'')+'"><div class="ygo-hand-label'+(act?' ygo-hand-act':'')+'">'+
+      (act?'▶ ':'')+'<span class="ygo-hname">'+esc(p.name)+'</span><span class="ygo-hand-size">Hand '+p.cards.length+'</span></div>'+cards.join("")+'</div>';
   }
-  /* A partner's Deck or Extra Deck, as a small pile beside their hand. */
-  function miniPileHTML(s, k, preview, sel) {
-    var role = roleAt(k), z = s.zones[k], list = role === "extra" && z.list || [], count = Math.max(z.count, list.length);
-    return '<div class="ygo-mini ygo-back ygo-mini-pile ygo-mpile-' + role + (preview && sel === k ? " is-sel" : "") + '"' +
-      (preview ? ' data-z="' + k + '" tabindex="0"' : "") + '><span class="ygo-count">' + count + '</span> <span class="ygo-plabel">' + PILE_LABEL[role] + "</span>" +
-      (list.length ? "\n" + gyPanelHTML(list, count, s[ownerOfRow(+k.split("-")[0])].name, role) + "\n" : "") + "</div>";
+  function cellHTML(s,r,col,preview,selected) {
+    var k=r+"-"+col, role=roleAt(k), z=s.zones[k], body;
+    if (role==="blank" || (role==="emz" && s.era==="classic")) return '<td>'+slot("&nbsp;")+'</td>';
+    if (role==="phase") body=slot('<span class="ygo-phase">'+esc(s.phase)+'</span>');
+    else if (role==="turn") body=slot('<span class="ygo-turn">Turn <span class="ygo-turn-n">'+s.turn+'</span></span>');
+    else if (PILES.indexOf(role)>=0) body=pileSlot(s,k,false);
+    else if (z.kind==="card") body=cardSlot(s,z.card,role,ownerAt(r,col)||z.card.owner);
+    else body=slot('<span class="ygo-zone">'+(role==="field"?"Field":"&nbsp;")+'</span>');
+    return '<td'+targetAttrs(k,preview,selected)+'>'+body+'</td>';
   }
-  function spotHTML(c, hover) {
-    var L = ['<div class="ygo-spot' + (hover ? " ygo-hover" : "") + '">'];
-    if (c.img) L.push('<span class="ygo-spot-img"><img src="' + esc(c.img) + '" alt="' + esc(c.name || "Card") + ' card" width="110"></span>');
-    var top;
-    if (isMonster(c)) {
-      var n = c.level || "?";
-      top = c.frame === "link" ? "LINK-" + n + " " : c.frame === "xyz" ? '<span class="ygo-lvl">★</span> Rank ' + n + " " : '<span class="ygo-lvl">★</span> ×' + n + " ";
-      if (ATTRS[c.attr]) top += '<span class="ygo-attr ygo-at-' + c.attr + '">' + ATTRS[c.attr][0] + " " + ATTRS[c.attr][1] + "</span>";
-    } else {
-      top = '<span class="ygo-attr ' + artClass(c) + '">' + kanji(c) + " " + c.frame.toUpperCase() + "</span>";
-    }
-    L.push('<span class="ygo-spot-top">' + top + "</span>");
-    if (isMonster(c)) {
-      var sp = statsPair(c);
-      L.push('<span class="ygo-spot-stats"><span class="ygo-s-atk">' + esc(sp[0]) + '</span> <span class="ygo-s-def">' + esc(sp[1]) + "</span></span>");
-    }
-    L.push('<span class="ygo-spot-name">' + esc(c.name || "Unnamed card") + "</span>");
-    L.push('<span class="ygo-spot-type">[' + esc(typeText(c)) + "]</span>");
-    if (c.text) L.push('<span class="ygo-spot-text">' + esc(c.text.replace(/\s*\n\s*/g, " ")) + "</span>");
-    L.push("</div>");
-    return L.join("\n");
+  function score(s,preview,selected) {
+    var center='<div class="ygo-clock"><div'+targetAttrs("2-5",preview,selected)+'>Turn '+s.turn+'</div><div'+targetAttrs("2-3",preview,selected)+'>'+esc(PHASE_NAME[s.phase] || s.phase)+'</div></div>';
+    return '<div class="ygo-score">'+plateHTML(s,"opp")+center+plateHTML(s,"me")+'</div>';
   }
-  function cardHTML(c, role, s) {
-    var monZone = role === "mon" || role === "emz";
-    if (c.faceDown) return '<div class="ygo-card ygo-back' + (monZone && isMonster(c) ? " ygo-def" : "") + '">&nbsp;</div>';
-    var def = monZone && isMonster(c) && c.frame !== "link" && c.pos === "def";
-    var pic = c.usePic && c.img;
-    var cls = ["ygo-card", "ygo-" + c.frame];
-    if (pic) cls.push("ygo-pic");
-    if (def) cls.push("ygo-def");
-    if (role === "emz") { /* whose card it is: a ring in its duelist's (or team's) colour */
-      var ow = s && isFfa(s) ? c.owner : TEAM[c.owner] || "me";
-      cls.push(COLOUR[ow] ? "ygo-ring-" + COLOUR[ow] : ow === "opp" ? "ygo-theirs" : "ygo-mine");
-    }
-    if (c.glow) cls.push("ygo-focus");
-    var sp = statsPair(c);
-    var L = ['<div class="' + cls.join(" ") + '">'];
-    if (pic) L.push('<img src="' + esc(c.img) + '" alt="' + esc(c.name || "Card") + '" width="66">');
-    else L.push('<span class="ygo-cname">' + esc(c.name || "?") + "</span>", '<span class="ygo-art ' + artClass(c) + '">' + kanji(c) + "</span>");
-    L.push('<span class="ygo-stats"><span class="ygo-a">' + esc(sp[0]) + '</span> <span class="ygo-d">' + esc(sp[1]) + "</span></span>");
-    if (c.pop && c.img) L.push('<span class="ygo-pop"><img src="' + esc(c.img) + '" alt="' + esc(c.name || "Card") + ' card" width="100"></span>');
-    if (c.hover && !c.glow) L.push(spotHTML(c, true));
-    L.push("</div>");
-    return L.join("\n");
-  }
-  /* A pile's card list: a hover panel inside the Graveyard or Extra Deck pile, so pointing
-     at (or tapping) the pile shows the cards in it. A Graveyard lists its newest card first. */
-  function gyPanelHTML(list, count, owner, role) {
-    var L = ['<div class="ygo-spot ygo-hover ygo-gy">',
-      '<span class="ygo-spot-name">' + esc(owner) + "’s " + ROLE_NAME[role] + "</span>",
-      '<span class="ygo-spot-type">[' + count + (count === 1 ? " card" : " cards") +
-        (count > list.length ? ", " + list.length + " shown" : "") + (FACEUP.indexOf(role) >= 0 && list.length > 1 ? ", newest first" : "") + "]</span>",
-      '<span class="ygo-gy-list">'];
-    list.forEach(function (it) {
-      var name = esc(it.name || "?");
-      L.push('<span class="ygo-gy-card ygo-' + (it.frame || "normal") + (it.img ? "" : " ygo-gy-text") + '">' +
-        (it.img ? '<img src="' + esc(it.img) + '" alt="' + name + '" width="44">' : "") +
-        '<span class="ygo-gy-name">' + name + "</span></span>");
+  function chainHTML(s) {
+    var links=s.chain.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+    if (!links.length) return "";
+    var lines=links.map(function(link,i){
+      var parts=link.split("|"), name=parts.shift().trim(), result=parts.join("|").trim();
+      return '<div class="ygo-link-step"><strong>CL '+(i+1)+'</strong> <span class="ygo-action">'+esc(name)+'</span>'+
+        (result?' · <span class="ygo-outcome">'+esc(result)+'</span>':'')+'</div>';
     });
-    L.push("</span>", "</div>");
-    return L.join("\n");
+    return '<div class="ygo-chain"><div class="ygo-sequence">Activation · '+links.map(function(link,i){return "CL "+(i+1)+" · "+esc(link.split("|")[0].trim());}).join(" → ")+'</div><div class="ygo-resolve">Resolution</div>'+lines.reverse().join("")+'</div>';
   }
-  function cellHTML(s, r, c, preview, sel) {
-    var role = LAYOUT[r][c], k = r + "-" + c, inner, z = s.zones[k];
-    if (role === "blank") inner = "&nbsp;";
-    else if (role === "phase") inner = '<span class="ygo-phase">' + esc(s.phase) + "</span>";
-    else if (role === "turn") inner = '<span class="ygo-turn"><span class="ygo-turn-l">Turn</span> <span class="ygo-turn-n">' + s.turn + "</span></span>";
-    else if (PILES.indexOf(role) >= 0) {
-      var list = LISTED.indexOf(role) >= 0 && z.list || [], count = Math.max(z.count, list.length);
-      var top = FACEUP.indexOf(role) >= 0 && list.length ? list[0].frame : z.top; /* the Extra Deck stays face-down */
-      inner = count > 0
-        ? '<div class="ygo-card ' + (top === "back" ? "ygo-back" : "ygo-" + top) + ' ygo-pile"><span class="ygo-count">' + count + '</span> <span class="ygo-plabel">' + PILE_LABEL[role] + "</span>" +
-          (list.length ? "\n" + gyPanelHTML(list, count, pileOwner(s, r, role, c), role) + "\n" : "") + "</div>"
-        : role === "banished" ? "&nbsp;" /* no banished cards: a blank space, as the middle row always had */
-        : '<div class="ygo-zone">' + PILE_LABEL[role] + "</div>";
-    } else {
-      inner = z.kind === "card" ? cardHTML(z.card, role, s) : '<div class="ygo-zone">' + (role === "field" ? "Field" : "&nbsp;") + "</div>";
+  function boardHTML(s,preview,selected) {
+    var four=isFour(s), split=four && s.mode!=="shared", team=teamLP(s);
+    var cls="ygo-duel ygo-night ygo-theme-"+s.theme+(!four?" ygo-solo":"")+(s.autoStats?"":" ygo-manual")+(s.era==="classic"?" ygo-classic":"")+
+      (isFfa(s)?" ygo-ffa":isTag(s)?" ygo-tag ygo-tag-"+s.mode+(team?" ygo-tag-team":""):"")+
+      (s.scenery==="off"?" ygo-no-scene":FIELD_KEYS.indexOf(s.scenery)>=0?" ygo-prefer-"+s.scenery:"")+(s.showInfo?"":" ygo-no-info");
+    var L=['<div class="'+cls+'">'];
+    inPlay(s).forEach(function(w){var src=picture(s[w].sleeve); if(src)L.push('<div class="ygo-custom ygo-custom-'+w+'" title="'+esc(src)+'">&nbsp;</div>');});
+    function hand(who){return handHTML(s,who,preview,selected);}
+    if (!four) L.push(score(s,preview,selected));
+    L.push('<div class="ygo-ground">'+environment(s));
+    if (four) {
+      L.push(plateHTML(s,team?"opp":"opp2"),hand("opp2"));
+      if (split) L.push(fieldHTML(s,PARTNER_ROWS.opp2,"ygo-field-p2",preview,selected));
+      if (!team) L.push(plateHTML(s,"opp"));
     }
-    var attrs = "";
-    if (preview && role !== "blank") attrs = ' data-z="' + k + '" tabindex="0"' + (sel === k ? ' class="is-sel"' : "");
-    return "<td" + attrs + ">" + inner + "</td>";
+    L.push(hand("opp"),fieldHTML(s,MAIN_ROWS,"",preview,selected),hand("me"));
+    if (four) {
+      if (!team) L.push(plateHTML(s,"me"));
+      if (split) L.push(fieldHTML(s,PARTNER_ROWS.me2,"ygo-field-p2",preview,selected));
+      L.push(hand("me2"),plateHTML(s,team?"me":"me2"));
+    }
+    L.push("</div>");
+    var g=glowCard(s);
+    if (s.showInfo && g) L.push('<div class="ygo-feature">'+spotHTML(g)+'</div>');
+    if (s.includeChain) L.push(chainHTML(s));
+    L.push("</div>");
+    return L.join("").replace(/>\s*\n\s*</g,"><");
   }
+
   /* Every card readers can see: face-up cards on the field and revealed cards in hands. */
   function eachCard(s, fn) {
     Object.keys(s.zones).forEach(function (k) { var z = s.zones[k]; if (z.kind === "card" && z.card && !z.card.faceDown && zoneShown(s, k)) fn(z.card, k); });
@@ -1742,13 +2020,6 @@ details[open] summary { margin-bottom: 8px; }
     DUELISTS.forEach(function (who) { s[who].cards.forEach(fn); });
   }
   function glowCard(s) { var g = null; eachCard(s, function (c) { if (c.glow && !g) g = c; }); return g; }
-  function anyHover(s) {
-    var h = false; eachCard(s, function (c) { if (c.hover && !c.glow) h = true; });
-    /* A pile's card list is a hover panel too. */
-    Object.keys(s.zones).forEach(function (k) { if (LISTED.indexOf(roleAt(k)) >= 0 && s.zones[k].list && s.zones[k].list.length && zoneShown(s, k)) h = true; });
-    return h;
-  }
-
   /* One field mat. Partners' own halves (separate fields) are extra mats marked ygo-field-p2. */
   function fieldHTML(s, rows, cls, preview, sel) {
     var colour = function (r) { var who = ownerOfRow(r); return isFfa(s) && COLOUR[who] ? " ygo-" + COLOUR[who] : ""; };
@@ -1759,30 +2030,6 @@ details[open] summary { margin-bottom: 8px; }
       L.push("</tr>");
     });
     L.push("</table></div>");
-    return L.join("\n");
-  }
-  /* Top to bottom: the opponent's team, the field, the hero's team. In a Tag Duel each partner
-     sits on the outside, and a team that shares its Life Points has one plate on the outer edge. */
-  function boardHTML(s, preview, sel) {
-    var tag = isFour(s), split = s.mode === "split" || isFfa(s), team = teamLP(s);
-    var L = ['<div class="ygo-duel' + (isFfa(s) ? " ygo-ffa" : tag ? " ygo-tag ygo-tag-" + s.mode + (team ? " ygo-tag-team" : "") : "") + '">'];
-    var hand = function (who) { return handHTML(s, who, preview, sel); };
-    if (!tag) L.push(plateHTML(s, "opp"), hand("opp"), fieldHTML(s, MAIN_ROWS, "", preview, sel), hand("me"), plateHTML(s, "me"));
-    else {
-      L.push(plateHTML(s, team ? "opp" : "opp2"), hand("opp2"));
-      if (split) L.push(fieldHTML(s, PARTNER_ROWS.opp2, "ygo-field-p2", preview, sel));
-      if (!team) L.push(plateHTML(s, "opp"));
-      L.push(hand("opp"), fieldHTML(s, MAIN_ROWS, "", preview, sel), hand("me"));
-      if (!team) L.push(plateHTML(s, "me"));
-      if (split) L.push(fieldHTML(s, PARTNER_ROWS.me2, "ygo-field-p2", preview, sel));
-      L.push(hand("me2"), plateHTML(s, team ? "me" : "me2"));
-    }
-    if (s.showInfo) {
-      var g = glowCard(s);
-      if (g) L.push(spotHTML(g, false));
-      else if (anyHover(s)) L.push('<div class="ygo-spot">\n<span class="ygo-spot-name">Card details</span>\n<span class="ygo-spot-text">Point at a card to see its details.</span>\n</div>');
-    }
-    L.push("</div>");
     return L.join("\n");
   }
   function logResult(s) {
@@ -1814,6 +2061,17 @@ details[open] summary { margin-bottom: 8px; }
     var sa = txt(sp.querySelector(".ygo-s-atk")), sd = txt(sp.querySelector(".ygo-s-def"));
     if (sa) c.atk = sa.replace(/^ATK\s*/, "").replace(/^\?$/, "");
     if (sd && !/^LINK-/.test(sd)) c.def = sd.replace(/^DEF\s*/, "").replace(/^\?$/, "");
+    readOriginal(c,sp);
+  }
+  function readOriginal(c,sp) {
+    var original=sp.querySelector(".ygo-original");
+    if(original) ["atk","def"].forEach(function(key){
+      var node=original.querySelector(".ygo-base-"+key[0]);
+      if(!node)return;
+      var base=txt(node).replace(/^\?$/,"");
+      c["now"+key]=original.classList.contains("ygo-manual-"+key[0]) ? c[key] : "";
+      c[key]=base;
+    });
   }
   function parseCard(el, role) {
     var c = newCard(role);
@@ -1841,6 +2099,7 @@ details[open] summary { margin-bottom: 8px; }
     var hv = el.querySelector(".ygo-hover");
     c.hover = !!hv;
     if (hv) fillFromSpot(c, hv);
+    else if (el.closest(".ygo-night")) parseReading(el,c);
     return c;
   }
   function parseMini(el) {
@@ -1860,13 +2119,17 @@ details[open] summary { margin-bottom: 8px; }
     var hv = el.querySelector(".ygo-hover");
     c.hover = !!hv;
     if (hv) fillFromSpot(c, hv);
+    else if (el.closest(".ygo-night")) parseReading(el,c);
     return c;
   }
   /* A pile (on the field, or beside a partner's hand) and its card list. p = null: an empty zone. */
   function parsePile(p, role) {
     var z = p ? { count: clampInt(txt(p.querySelector(".ygo-count")), 0, 99), top: p.classList.contains("ygo-back") ? "back" : frameOf(p) || "normal" }
       : { count: 0, top: FACEUP.indexOf(role) >= 0 ? "normal" : "back" };
-    if (p && LISTED.indexOf(role) >= 0) z.list = Array.prototype.map.call(p.querySelectorAll(".ygo-gy-card"), function (el) {
+    if (p && LISTED.indexOf(role) >= 0) z.list = Array.prototype.map.call((p.closest(".ygo-pick") || p).querySelectorAll(".ygo-gy-card"), function (el) {
+      if(el.classList.contains("ygo-secret")) return {hidden:true};
+      var panel=el.querySelector(".ygo-reading");
+      if(panel){var c=newCard("mon");c.frame=frameOf(el)||"normal";fillFromSpot(c,panel);return c;}
       var im = el.querySelector("img");
       return { name: txt(el.querySelector(".ygo-gy-name")) || (im ? im.getAttribute("alt") || "" : ""), frame: frameOf(el) || "normal", img: im ? im.getAttribute("src") || "" : "" };
     });
@@ -1930,6 +2193,11 @@ details[open] summary { margin-bottom: 8px; }
     var mats = duel.querySelectorAll(".ygo-field-p2");
     if (mats[0]) parseRows(s, mats[0].querySelectorAll("tr, .ygo-row"), PARTNER_ROWS.opp2);
     if (mats[1]) parseRows(s, mats[1].querySelectorAll("tr, .ygo-row"), PARTNER_ROWS.me2);
+    if (cl.contains("ygo-night")) {
+      var featured=duel.querySelector(".ygo-feature .ygo-reading"), focus=glowCard(s);
+      if (featured && focus) fillFromSpot(focus,featured);
+      return readOptions(s,duel);
+    }
     var spot = null;
     Array.prototype.forEach.call(duel.querySelectorAll(".ygo-spot"), function (el) { if (!spot && !el.classList.contains("ygo-hover")) spot = el; });
     s.showInfo = !!spot;
@@ -1976,6 +2244,7 @@ details[open] summary { margin-bottom: 8px; }
     /* The editor also merges spans that sit side by side with the same class into one, so six
        card backs in a hand would become one. Hand cards are divs on fiction.live. */
     Array.prototype.forEach.call(doc.body.querySelectorAll("span.ygo-mini"), function (s) { swap(s, "div"); });
+    Array.from(doc.querySelectorAll("summary,details")).reverse().forEach(function(el){swap(el,"div",el.tagName==="SUMMARY"?"ygo-fl-trigger":"ygo-fl-pick");});
     var duel = doc.body.querySelector(".ygo-duel"); if (duel) duel.classList.add("ygo-fl");
     return doc.body.innerHTML;
   }
@@ -1988,7 +2257,7 @@ details[open] summary { margin-bottom: 8px; }
     return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*>\s*/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim() + "\n";
   }
   function skinCode() { return site === "fl" ? flCSS(RAW_SKIN) : RAW_SKIN; }
-  function boardCode(s) { return site === "fl" ? toFL(boardHTML(s, false)) : boardHTML(s, false); }
+  function boardCode(s) { s=withModifiers(s); return site === "fl" ? toFL(boardHTML(s, false)) : boardHTML(s, false); }
   /* Shows the steps for the site being posted to. */
   function syncSite() {
     $("#site-" + site).checked = true;
@@ -2011,26 +2280,202 @@ details[open] summary { margin-bottom: 8px; }
 
   /* ---------- Rendering ---------- */
   var preview = $("#preview"), boardOut = $("#board-out"), editor = $("#zone-editor");
+  /* Compute the reader's numbers without overwriting printed stats in the draft. */
+  function withModifiers(s) {
+    if (!s.autoStats) return s;
+    var boosts=FIELD_KEYS.filter(function(k){return isField(s,k) && /^sogen$/i.test(s.zones[k].card.name.trim());}).length;
+    if (!boosts) return s;
+    var view=Object.assign({},s,{zones:Object.assign({},s.zones)});
+    eachCard(s,function(c,k){
+      if (!k || !/^(mon|emz)$/.test(roleAt(k)) || !isMonster(c) || !/^(beast[- ]warrior|warrior)\b/i.test(c.typeLine.trim())) return;
+      var clone=Object.assign({},c);
+      ["atk","def"].forEach(function(key){
+        if (key==="def" && c.frame==="link") return;
+        if (!c["now"+key] && /^\d+$/.test(c[key])) {
+          clone["now"+key]=String(+c[key]+200*boosts);
+          clone["auto"+key]=true;
+        }
+      });
+      view.zones[k]={kind:"card",card:clone};
+    });
+    return view;
+  }
+  function parseReading(el,c) {
+    var pick=el.closest(".ygo-pick"), panel=pick && pick.querySelector(".ygo-reading");
+    var bg=el.querySelector(".ygo-landscape");
+    if (bg) c.landscape=picture(bg.getAttribute("title"));
+    c.hover=!!panel;
+    if (panel) fillFromSpot(c,panel);
+    else if (el.querySelector(".ygo-original")) readOriginal(c,el);
+    return c;
+  }
+  function readOptions(s,duel) {
+    var classes=duel.classList;
+    s.theme=THEMES.find(function(t){return classes.contains("ygo-theme-"+t);}) || "void";
+    s.era=classes.contains("ygo-classic")?"classic":"modern";
+    s.scenery=classes.contains("ygo-no-scene")?"off":FIELD_KEYS.find(function(k){return classes.contains("ygo-prefer-"+k);}) || "auto";
+    s.autoStats=!classes.contains("ygo-manual");
+    s.showInfo=!classes.contains("ygo-no-info");
+    inPlay(s).forEach(function(who){
+      var portrait=duel.querySelector(".ygo-portrait-"+who), back=duel.querySelector(".ygo-custom-"+who);
+      s[who].portrait=portrait?picture(portrait.getAttribute("src")):"";
+      s[who].sleeve=back?picture(back.getAttribute("title")):"";
+    });
+    var steps=Array.from(duel.querySelectorAll(".ygo-link-step"));
+    s.chain=steps.reverse().map(function(el){
+      var outcome=txt(el.querySelector(".ygo-outcome"));
+      return txt(el.querySelector(".ygo-action"))+(outcome?" | "+outcome:"");
+    }).join("\n");
+    s.includeChain=!!steps.length;
+    return s;
+  }
+  function fieldChoices() {
+    return [["auto","Automatic"],["off","No background"]].concat(FIELD_KEYS.filter(function(k){return zoneShown(state,k);}).map(function(k){
+      return [k,state[ownerOfRow(+k[0])].name+"’s field"];
+    }));
+  }
+  function artFields() {
+    $("#duel-art").innerHTML=inPlay(state).map(function(w){
+      return '<div class="row2">'+["portrait","sleeve"].map(function(key){
+        return '<div class="field"><label for="'+w+'-'+key+'">'+esc(state[w].name)+" · "+key+'</label><input type="url" id="'+w+'-'+key+'" data-who="'+w+'" data-art="'+key+'" value="'+esc(state[w][key])+'" placeholder="https://"></div>';
+      }).join("")+'</div>';
+    }).join("");
+  }
+  function fillDesign() {
+    $("#theme").value=state.theme; $("#era").value=state.era;
+    $("#scenery").innerHTML=opt(fieldChoices(),state.scenery);
+    $("#autoStats").checked=state.autoStats; $("#chain").value=state.chain;
+    $("#includeChain").checked=state.includeChain;
+    artFields();
+  }
+  function revealCard() {
+    var c=cur();
+    if (!c || (isHandKey(sel)?!c.revealed:c.faceDown || !zoneShown(state,sel))) return null;
+    return isHandKey(sel)?c:withModifiers(state).zones[sel].card;
+  }
+  function updateTools(){
+    var c=revealCard();
+    $("#copy-reveal").disabled=!c;
+    $("#copy-reveal").textContent=c && c.name?"Copy reveal · "+c.name:"Copy card reveal";
+    $("#copy-chain").disabled=!chainHTML(state);
+    $("#chain-preview").innerHTML=chainHTML(state);
+    var chosen=sceneKey(state);
+    $("#scene-note").textContent=state.scenery==="off"?"The field stays black.":!chosen?
+      "A face-up Field Spell supplies the scenery. Select its zone to add a landscape.":
+      (environment(state)?"Showing ":"Add a picture or landscape for ")+(state.zones[chosen].card.name || "the Field Spell")+".";
+    $("#board-length").textContent=boardOut.value.length.toLocaleString()+" characters";
+  }
+  $("#duel-art").addEventListener("input",function(e){
+    var d=e.target.dataset;if (d.art) { state[d.who][d.art]=e.target.value;render(); }
+  });
+  $("#chain").addEventListener("input",function(){state.chain=this.value;render();});
+  $("#copy-chain").addEventListener("click",function(){copy(chainHTML(state),null,$("#chain-status"));});
+  function copyReveal(status){
+    var c=revealCard(); if (!c) return;
+    var markup='<div class="ygo-reveal">'+spotHTML(c)+'</div>';
+    copy(site==="fl"?toFL(markup):markup,null,status);
+  }
+  $("#copy-reveal").addEventListener("click",function(){copyReveal($("#reveal-status"));});
+  $("#reader-mode").addEventListener("change",function(){render();});
+  function playField(){
+    var t=target(), k=fieldKey(t.side);
+    if (!k || state.zones[k].kind==="card") return;
+    var c=state[t.side].cards.splice(t.i,1)[0];
+    c.faceDown=false;
+    state.zones[k]={kind:"card",card:c};if(state.scenery!=="off")state.scenery=k;
+    sel=k;lookupMsg="";fillSideInputs();render();renderEditor();
+  }
+  function fieldKey(who) {
+    var side=state.mode==="shared"?TEAM[who]:who;
+    return FIELD_KEYS.find(function(k){return ownerOfRow(+k[0])===side;});
+  }
+  function extraControls(c,t) {
+    var h="";
+    function input(key,label,value,type) {
+      return '<div class="field"><label for="f-'+key+'">'+label+'</label><input type="'+(type || "text")+'" data-f="'+key+'" id="f-'+key+'" value="'+esc(value)+'"></div>';
+    }
+    if (!t.hand && isMonster(c) && (t.role==="mon"||t.role==="emz")) {
+      h+='<div class="row2">'+input("nowatk","Current ATK",c.nowatk)+(c.frame==="link"?"":input("nowdef","Current DEF",c.nowdef))+'</div>'+
+        '<p class="hint">Leave blank to use printed values and automatic bonuses.</p>';
+    }
+    if (t.role==="field" || (c.frame==="spell" && c.kind==="Field")) {
+      h+=input("landscape","Landscape URL (optional)",c.landscape,"url")+
+        '<p class="hint">Without a landscape, the board uses the artwork area of the card picture.</p>';
+      if(t.hand) {
+        var busy=state.zones[fieldKey(t.side)].kind==="card";
+        h+='<button type="button" class="btn" id="play-field"'+(busy?' disabled':'')+'>'+(busy?"Empty the Field Zone first":"Play face-up in the Field Zone")+'</button>';
+      }
+    }
+    return h;
+  }
+  function pileEdit(it,i){
+    function box(key,label,type) {
+      var a=' data-item="'+i+'" data-prop="'+key+'"';
+      return '<div class="field"><label>'+label+(type==="area"?'<textarea rows="3"'+a+'>'+esc(it[key])+'</textarea>':'<input type="'+type+'"'+a+' value="'+esc(it[key])+'">')+'</label></div>';
+    }
+    return '<li class="pile-edit"><details><summary>Edit card or visibility</summary>'+
+      '<label class="check"><input type="checkbox" data-item="'+i+'" data-prop="hidden"'+(it.hidden?" checked":"")+'>Conceal from readers</label>'+
+      box("name","Card name","text")+box("img","Picture URL","url")+
+      '<label>Frame<select data-item="'+i+'" data-prop="frame">'+opt(FRAMES,it.frame)+'</select></label>'+
+      (isMonster(it)?box("typeLine","Type line","text")+'<div class="row2">'+box("atk","ATK","text")+box("def","DEF","text")+'</div>'+
+        '<div class="row2">'+box("level","Level / Rank / Link","number")+'<label>Attribute<select data-item="'+i+'" data-prop="attr">'+opt(Object.keys(ATTRS).map(function(a){return [a,ATTRS[a][1]];}),it.attr)+'</select></label></div>':
+        '<label>Kind<select data-item="'+i+'" data-prop="kind">'+opt(KINDS[it.frame].map(function(k){return [k,k];}),it.kind)+'</select></label>')+
+      box("text","Card text","area")+'</details></li>';
+  }
+  function pileChange(e){
+    var d=e.target.dataset, z=gyZone();
+    if (!d.prop || !z) return;
+    var it=z.list[+d.item];
+    it[d.prop]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+    if (d.prop==="level") it.level=clampInt(it.level,0,13);
+    if (d.prop==="frame" && !isMonster(it) && !KINDS[it.frame].includes(it.kind)) it.kind="Normal";
+    render();
+    if(e.type==="change" && ["frame","hidden","name","img"].includes(d.prop)){
+      var row=e.target.closest(".pile-edit"),prev=row.previousElementSibling;
+      var holder=document.createElement("ul"); holder.innerHTML=gyRowsHTML(z);
+      prev.replaceWith(holder.children[2*(+d.item)].cloneNode(true));
+      if(d.prop==="frame"){ row.outerHTML=pileEdit(it,+d.item); $("#gy-list").querySelectorAll(".pile-edit details")[+d.item].open=true; }
+    }
+  }
+  editor.addEventListener("input",pileChange);
+  editor.addEventListener("change",pileChange);
+  function addCustom(hidden){
+    var z=gyZone();if(!z)return;
+    var it=Object.assign(newCard("mon"),{name:$("#gy-name").value.trim(),hidden:hidden});
+    if(!z.list)z.list=[];
+    z.list.unshift(it);gyCount(z);gyDraft="";lookupMsg="";renderEditor();render();
+    var row=$("#gy-list .pile-edit details");
+    if(!hidden){row.open=true;$("input[data-prop=name]",row).focus();}
+  }
+
+
   function render() {
-    preview.innerHTML = boardHTML(state, true, sel);
+    var reading=$("#reader-mode").checked;
+    preview.innerHTML = reading && site==="fl" ? boardCode(state) : boardHTML(withModifiers(state), !reading, sel);
+    // Table cells use display:contents. Keep keyboard focus on their visible slots.
+    if (!reading) preview.querySelectorAll("td[data-z]").forEach(function (cell) {
+      var item = cell.querySelector(".ygo-slot");
+      cell.removeAttribute("tabindex");
+      item.tabIndex = 0;
+      item.setAttribute("aria-label", item.title || ROLE_NAME[roleAt(cell.dataset.z)] || item.textContent.trim());
+    });
     boardOut.value = boardCode(state);
     $("#log-preview").innerHTML = logHTML(state);
     var g = glowCard(state), note = $("#info-note");
-    if (!state.showInfo) note.textContent = anyHover(state) ? "Turned off. Cards set to swap the info panel will cover the hero's name plate instead, so keep it on." : "";
-    else if (g) note.textContent = "Showing " + (g.name || "the highlighted card") + ", the highlighted card.";
-    else if (anyHover(state)) note.textContent = "No card is highlighted, so the panel says “Point at a card to see its details.”";
-    else note.textContent = "Highlight a card (in its zone settings) to show its details here.";
+    note.textContent=state.showInfo && g?"Featured card · "+(g.name||"Unnamed card"):"Highlight a visible card to feature it below the board.";
+    updateTools();
     save();
   }
 
   function fillSideInputs() {
+    if (!FIELD_KEYS.filter(function(k){return zoneShown(state,k);}).includes(state.scenery) && state.scenery!=="off") state.scenery="auto";
     DUELISTS.forEach(function (who) {
       $("#" + who + "-name").value = state[who].name; $("#" + who + "-lp").value = state[who].lp; $("#" + who + "-hand").value = state[who].cards.length;
     });
     $("#mode").value = state.mode; $("#shared-life").checked = state.teamLP;
     $("#turn").value = state.turn; $("#phase").value = state.phase; $("#show-info").checked = state.showInfo;
     $("#log-text").value = state.log.text; $("#log-delta").value = state.log.delta;
-    syncTagUI();
+    syncTagUI(); fillDesign();
   }
   /* What each duelist is called in the form, top of the board first. */
   var FORM_NAMES = {
@@ -2051,7 +2496,8 @@ details[open] summary { margin-bottom: 8px; }
       ? "Each team shares one field and Graveyard. The partners on the outside keep their own Deck and Extra Deck, shown beside their hands."
       : state.mode === "split" ? "Every duelist has their own field. The partners’ fields sit on the outside, above and below the main field."
       : "Every duelist has their own field and Life Points, and a colour of their own: purple, red, blue and gold, top to bottom.";
-    $("#active").innerHTML = opt(DUELISTS.map(function (who) { return [who, state[who].name]; }), state.active);
+    if(!inPlay(state).includes(state.active))state.active=TEAM[state.active]||"me";
+    $("#active").innerHTML = opt(inPlay(state).map(function (who) { return [who, state[who].name]; }), state.active);
     fillLogWho();
   }
   function fillLogWho() {
@@ -2105,12 +2551,12 @@ details[open] summary { margin-bottom: 8px; }
     return list.map(function (it, i) {
       return '<li class="gy-row">' +
         (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '<span class="gy-swatch ygo-' + esc(it.frame) + '"></span>') +
-        '<span class="gy-name">' + esc(it.name || "?") + "<small>" + esc(label[it.frame] || "") + (i === 0 && isGY ? " · on top" : "") + "</small></span>" +
+        '<span class="gy-name">' + esc((it.hidden?"Hidden · ":"")+(it.name || "?")) + "<small>" + esc(label[it.frame] || "") + (i === 0 && isGY ? " · on top" : "") + "</small></span>" +
         '<span class="gy-btns">' +
         '<button type="button" class="btn-ghost" data-gy="up" data-i="' + i + '" aria-label="Move ' + esc(it.name) + ' up"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
         '<button type="button" class="btn-ghost" data-gy="down" data-i="' + i + '" aria-label="Move ' + esc(it.name) + ' down"' + (i === list.length - 1 ? " disabled" : "") + ">↓</button>" +
         '<button type="button" class="btn-ghost danger" data-gy="del" data-i="' + i + '" aria-label="Remove ' + esc(it.name) + '">✕</button>' +
-        "</span></li>";
+        "</span></li>"+pileEdit(it,i);
     }).join("");
   }
   /* The selected Graveyard or Extra Deck, when one is selected. */
@@ -2132,10 +2578,10 @@ details[open] summary { margin-bottom: 8px; }
   }
   function setGYMsg(z, msg) { if (gyZone() !== z) return; lookupMsg = msg; var out = $("#lookup-out"); if (out) out.innerHTML = msg; }
   /* Puts a card on top of the selected Graveyard, then fetches its picture. */
-  function addToGY(name, frame) {
+  function addToGY(name, frame, data) {
     var z = gyZone(); if (!z || !name) return;
     if (!z.list) z.list = [];
-    var it = { name: name, frame: frame || "normal", img: "" };
+    var it=Object.assign(newCard("mon"),{name:name,frame:frame||"normal"}); if(data)fillCard(it,data);
     z.list.unshift(it);
     gyCount(z);
     gyDraft = "";
@@ -2146,8 +2592,13 @@ details[open] summary { margin-bottom: 8px; }
     if ($("#gy-name")) $("#gy-name").focus();
     var added = "✓ Added " + esc(name) + ".";
     getPicture(name).then(function (src) {
+      if (!z.list.includes(it) || it.img || it.name!==name) return;
       if (src) it.img = src;
-      refreshGY(z);
+      render();
+      if (gyZone()===z && $("#gy-list")) {
+        var row=$("#gy-list").querySelectorAll(".gy-row")[z.list.indexOf(it)];
+        if(row && src){row.firstElementChild.outerHTML=imageTag(src,"",30,"gy-thumb");row.nextElementSibling.querySelector("[data-prop=img]").value=src;}
+      }
       setGYMsg(z, src ? '<p class="hint ok">' + added + " Picture from Cardsrealm.</p>" : '<p class="hint">' + added + " Cardsrealm has no picture of this card, so it shows as a coloured box.</p>");
     }, function () {
       setTimeout(function () {
@@ -2183,11 +2634,12 @@ details[open] summary { margin-bottom: 8px; }
         '<label for="gy-name">Add a card</label><div class="inline"><input type="text" id="gy-name" autocomplete="off" placeholder="Card name" value="' + esc(gyDraft) + '">' +
         '<button type="button" class="btn" id="lookup-btn">Look up</button></div>' +
         '<div class="lookup-out" id="lookup-out" aria-live="polite">' + lookupMsg + "</div>" +
+        '<div class="code-bar"><button type="button" class="btn-ghost" id="custom-pile">Add custom card</button><button type="button" class="btn-ghost" id="hidden-pile">Add face-down</button></div>'+
         '<p class="hint">' + (ban
-          ? "Readers see this list, with each card’s picture, when they point at or tap the pile. A newly banished card goes on top. With no banished cards, this spot stays blank on the board."
+          ? "Readers can open the pile to see revealed cards. A newly banished card goes on top. With no banished cards, this spot stays blank on the board."
           : gy
-          ? "Readers see this list, with each card’s picture, when they point at or tap the Graveyard. A new card goes on top. You don’t have to list every card: the pile can hold more than you list."
-          : "Readers see this list, with each card’s picture, when they point at or tap the Extra Deck. List only the cards readers should know about: the rest stay secret, and the pile still shows the full number.") + "</p></div>";
+          ? "Readers can open the Graveyard to see revealed cards. A new card goes on top. You don’t have to list every card: the pile can hold more than you list."
+          : "Readers can open the Extra Deck. Omit unknown cards or mark individual entries face-down. The count still includes them.") + "</p></div>";
       return h;
     }
     if (!t.hand) {
@@ -2209,12 +2661,12 @@ details[open] summary { margin-bottom: 8px; }
       h += '<div class="row3"><div class="field"><label for="f-attr">Attribute</label><select id="f-attr" data-f="attr">' +
         opt(Object.keys(ATTRS).map(function (a) { return [a, ATTRS[a][0] + " " + ATTRS[a][1]]; }), c.attr) + "</select></div>" +
         '<div class="field"><label for="f-level">' + lvLabel + '</label><input type="number" id="f-level" min="0" max="13" data-f="level" value="' + esc(c.level) + '"></div><div></div></div>';
-      h += '<div class="row2"><div class="field"><label for="f-atk">ATK</label><input type="text" id="f-atk" inputmode="numeric" data-f="atk" value="' + esc(c.atk) + '"></div>' +
-        (c.frame === "link" ? "<div></div>" : '<div class="field"><label for="f-def">DEF</label><input type="text" id="f-def" inputmode="numeric" data-f="def" value="' + esc(c.def) + '"></div>') + "</div>";
+      h += '<div class="row2"><div class="field"><label for="f-atk">Printed ATK</label><input type="text" id="f-atk" inputmode="numeric" data-f="atk" value="' + esc(c.atk) + '"></div>' +
+        (c.frame === "link" ? "<div></div>" : '<div class="field"><label for="f-def">Printed DEF</label><input type="text" id="f-def" inputmode="numeric" data-f="def" value="' + esc(c.def) + '"></div>') + "</div>";
       if (monZone && c.frame !== "link") h += '<div class="field"><span class="legend">Position</span>' + seg("f-pos", "pos", [["atk", "Attack"], ["def", "Defense"]], c.pos) + "</div>";
       h += '<div class="field"><label for="f-type">Type line</label><input type="text" id="f-type" data-f="typeLine" placeholder="Spellcaster / Normal" value="' + esc(c.typeLine) + '"></div>';
     } else {
-      h += '<div class="field"><label for="f-kindsel">' + (c.frame === "spell" ? "Spell" : "Trap") + ' kind</label><select id="f-kindsel" data-f="kind">' +
+      h += '<div class="field"><label for="f-kindsel">' + (c.frame === "spell" ? "Spell" : "Trap") + ' kind</label><select id="f-kindsel" data-f="kind" data-struct>' +
         opt(KINDS[c.frame].map(function (k) { return [k, k]; }), c.kind) + "</select></div>";
     }
     h += '<div class="field"><label for="f-text">Card text</label><textarea id="f-text" rows="4" data-f="text">' + esc(c.text) + "</textarea></div>";
@@ -2222,15 +2674,17 @@ details[open] summary { margin-bottom: 8px; }
       '<input type="url" id="f-img" data-f="img" placeholder="https://i.imgur.com/abc123.png" value="' + esc(c.img) + '">' +
       '<p class="hint" id="img-status"></p></div><img id="img-thumb" alt="" hidden></div>' +
       '<p class="hint">Look up fills this in from Cardsrealm. To use a different picture, paste its direct link (it usually ends in .png or .jpg).</p></div>';
+    h+=extraControls(c,t);
     var noImg = !c.img;
     h += '<div class="checks">' +
       check("f-usepic", "usePic", c.usePic, (t.hand ? "Show the picture in the hand" : "Show the picture on the field") + " instead of the drawn card", noImg) +
       check("f-pop", "pop", c.pop, "Pop up the picture when a reader points at the card", noImg) +
-      check("f-hover", "hover", c.hover, "Swap the info panel to this card when pointed at") +
+      check("f-hover", "hover", c.hover, "Let readers open this card’s details") +
       check("f-glow", "glow", c.glow, "Highlight this card (golden glow; the info panel shows it)") + "</div>";
     if (role === "emz") h += '<div class="field"><label for="f-owner">Belongs to</label><select id="f-owner" data-f="owner">' +
       (isFfa(state) ? opt(DUELISTS.map(function (who) { return [who, state[who].name]; }), c.owner)
         : opt([["me", teamName(state, "me")], ["opp", teamName(state, "opp")]], TEAM[c.owner] || "me")) + "</select></div>";
+    if(t.hand ? c.revealed : !c.faceDown) h+='<div class="code-bar"><button type="button" class="btn-ghost" id="quick-reveal">Copy card reveal</button><span id="quick-status" class="status" aria-live="polite"></span></div>';
     if (t.hand) {
       var last = state[t.side].cards.length - 1;
       h += '<div class="code-bar">' +
@@ -2254,16 +2708,18 @@ details[open] summary { margin-bottom: 8px; }
     var f = el.dataset.f, t = target();
     if (!t) return;
     var z = t.z;
-    if (f === "kind") {
+    if (f === "kind" && el.type==="radio") {
       if (el.value === "card") state.zones[sel] = { kind: "card", card: z.card || newCard(t.role) };
       else state.zones[sel] = { kind: "empty", card: z.card };
       return;
     }
-    if (f === "count") { z.count = clampInt(el.value, 0, 99); return; }
+    if (f === "count") { z.count = clampInt(el.value, (z.list||[]).length, 99); return; }
     if (f === "top") { z.top = el.value; return; }
     var c = t.card, v = el.type === "checkbox" ? el.checked : el.value;
     if (f === "level") v = clampInt(v, 0, 13);
+    if (f === "frame" && v === "link") c.nowdef="";
     if (f === "glow" && v) allCards(state, function (o) { o.glow = false; });
+    if (f==="img" && !c.img && v.trim()){c.usePic=true;$("#f-usepic").checked=true;}
     c[f] = v;
     if (f === "frame" && !isMonster(c) && KINDS[c.frame].indexOf(c.kind) < 0) c.kind = "Normal";
     if (f === "img") {
@@ -2285,6 +2741,9 @@ details[open] summary { margin-bottom: 8px; }
     }
   });
   editor.addEventListener("click", function (e) {
+    if(e.target.id==="quick-reveal"){copyReveal($("#quick-status"));return;}
+    if(e.target.id==="play-field"){playField();return;}
+    if(e.target.id==="custom-pile" || e.target.id==="hidden-pile"){addCustom(e.target.id==="hidden-pile");return;}
     if (e.target.id === "lookup-btn") { doLookup(); return; }
     if (e.target.id === "clear-zone") { state.zones[sel] = { kind: "empty" }; lookupMsg = ""; render(); renderEditor(); return; }
     if (e.target.id === "hand-left" || e.target.id === "hand-right") {
@@ -2325,6 +2784,7 @@ details[open] summary { margin-bottom: 8px; }
     if (!c || !st) return;
     var url = String(c.img || "").trim(), hint = linkHint(url);
     th.hidden = true;
+    if (url && !picture(url)) {st.className="hint bad";st.textContent="Use a direct HTTPS image URL.";return;}
     if (!url) { st.className = "hint"; st.textContent = ""; return; }
     st.className = "hint"; st.textContent = "Checking the link…";
     var probe = new Image();
@@ -2369,6 +2829,7 @@ details[open] summary { margin-bottom: 8px; }
     fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?fname=" + encodeURIComponent(q) + "&num=10&offset=0")
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
+        if ($("#lookup-out")!==out || inp.value.trim()!==q) return;
         var data = res.ok && res.j && res.j.data || [];
         if (!data.length) {
           lookupMsg = '<p class="hint bad">No card found matching “' + esc(q) + '”. Check the spelling' +
@@ -2381,7 +2842,7 @@ details[open] summary { margin-bottom: 8px; }
             return '<button type="button" class="result" data-i="' + i + '"><b>' + esc(d.name) + "</b><span>" + esc(d.type) + "</span></button>";
           }).join("") + "</div>";
         }
-        if ($("#lookup-out")) $("#lookup-out").innerHTML = lookupMsg;
+        if ($("#lookup-out")===out) out.innerHTML = lookupMsg;
       })
       .catch(function () {
         /* the refusal report can arrive just after the failed request, so look a moment later */
@@ -2401,10 +2862,10 @@ details[open] summary { margin-bottom: 8px; }
     return FRAME_IDS.indexOf(ft) < 0 ? "effect" : ft;
   }
   function applyResult(d) {
-    if (d && gyZone()) { addToGY(d.name, frameOfResult(d)); return; }
+    if (d && gyZone()) { addToGY(d.name, frameOfResult(d), d); return; }
     var c = cur(); if (!c || !d) return;
     c.img = ""; /* the old picture may belong to another card; fetchPicture fills in the new one */
-    fillCard(c, d);
+    fillCard(c, d); c.usePic=true; c.nowatk=c.nowdef=c.landscape="";
     lookupMsg = '<p class="hint ok">✓ Filled in ' + esc(d.name) + ". Getting its picture from Cardsrealm…</p>";
     render(); renderEditor();
     fetchPicture(c, d.name);
@@ -2448,7 +2909,7 @@ details[open] summary { margin-bottom: 8px; }
   }
   function fetchPicture(c, name) {
     function done(msg, src) {
-      if (c.name !== name) return; /* the writer renamed or re-looked-up the card meanwhile */
+      if (c.name !== name || c.img) return; /* the writer renamed or re-looked-up the card meanwhile */
       if (src) c.img = src;
       render();
       if (cur() !== c) return;
@@ -2667,7 +3128,7 @@ details[open] summary { margin-bottom: 8px; }
           else if (m.location === LOC.MZONE) p.mz = list;
           else if (m.location === LOC.SZONE) p.sz = list;
           else if (m.location === LOC.GRAVE) p.gy = list.map(function (c) { return c ? c[0] : 0; });
-          else if (m.location === LOC.REMOVED) p.ban = list.map(function (c) { return c ? c[0] : 0; });
+          else if (m.location === LOC.REMOVED) p.ban = list.map(function (c) { return c && !(c[1] & 10) ? c[0] : 0; });
           else if (m.location === LOC.EXTRA) p.extra = list.map(function (c) { return c ? c[0] : 0; });
           break;
         case "GameMove":
@@ -2681,7 +3142,7 @@ details[open] summary { margin-bottom: 8px; }
             else if (fl === LOC.DECK) fc.deck = Math.max(0, fc.deck - 1);
           }
           if (tc && !(tl & LOC.OVERLAY)) {
-            if ((to = pile(m.currentController, tl))) to.splice(Math.min(m.currentSequence, to.length), 0, m.cardCode);
+            if ((to = pile(m.currentController, tl))) to.splice(Math.min(m.currentSequence, to.length), 0, tl===LOC.REMOVED && (m.currentPosition & 10) ? 0 : m.cardCode);
             else if ((z = zone(m.currentController, tl))) z[m.currentSequence] = [m.cardCode, m.currentPosition, null, null, 0];
             else if (tl === LOC.HAND) tc.hand.splice(Math.min(m.currentSequence, tc.hand.length), 0, m.cardCode);
             else if (tl === LOC.DECK) tc.deck++;
@@ -2785,30 +3246,31 @@ details[open] summary { margin-bottom: 8px; }
       fillCard(c, d);
       if (replay.pics[d.name]) c.img = replay.pics[d.name];
     } else if (code) c.name = "Card " + code; /* not in the card database (yet): its Dueling Nexus number */
-    c.pop = !!c.img;
+    c.pop = false;
     c.usePic = role === "hand" || !!(replay.opts.pics && c.img);
     if (ent) {
       var pos = ent[1] || 1;
       c.faceDown = !!(pos & 10);                 /* face-down Attack (2) or Defense (8) */
       c.pos = pos & 12 ? "def" : "atk";          /* face-up (4) or face-down (8) Defense */
       if (isMonster(c) && !c.faceDown) {         /* the stats right now, boosts included */
-        if (ent[2] != null && ent[2] >= 0) c.atk = String(ent[2]);
-        if (ent[3] != null && ent[3] >= 0 && c.frame !== "link") c.def = String(ent[3]);
+        if (ent[2] != null && ent[2] >= 0) c.nowatk = String(ent[2]);
+        if (ent[3] != null && ent[3] >= 0 && c.frame !== "link") c.nowdef = String(ent[3]);
       }
     }
     return c;
   }
   function rListItem(code) {
     var d = replay.info[code];
-    return { name: d ? d.name : rName(code), frame: d ? frameOfResult(d) : "normal", img: d && replay.pics[d.name] || "" };
+    return code?rCard(code,"mon"):{hidden:true};
   }
   /* The board at the shown step, with the hero's side at the bottom. */
   function rBoard() {
     var st = replay.steps[replay.i], b = st.b, me = replay.hero, s = emptyState(), glowCode = st.ev.code;
-    s.turn = Math.max(1, b.turn); s.phase = b.phase;
+    s.turn = Math.max(1, b.turn); s.phase = b.phase; s.active=b.turnPlayer===me?"me":"opp";
+    s.theme=state.theme;s.era=state.era;s.autoStats=false;
     [[me, "me"], [1 - me, "opp"]].forEach(function (pair) {
       var P = b.p[pair[0]], side = pair[1], mine = side === "me";
-      s[side].name = replay.names[pair[0]];
+      s[side].name = replay.names[pair[0]];s[side].portrait=state[side].portrait;s[side].sleeve=state[side].sleeve;
       s[side].lp = P.lp;
       s[side].cards = P.hand.map(function (code) { var c = rCard(code, "hand"); c.revealed = mine && replay.opts.hand && !!code; return c; });
       function put(k, code, role, ent) {
@@ -2933,8 +3395,9 @@ details[open] summary { margin-bottom: 8px; }
         state[path[0]] = v;
       }
       render();
-      if (el.id === "mode" || el.id === "shared-life") { fillSideInputs(); checkSel(); if (sel) renderEditor(); }
-      if (/name$/.test(el.id)) { syncTagUI(); if (sel) renderEditor(); }
+      if (el.id === "mode" || el.id === "shared-life") { fillSideInputs(); render(); checkSel(); if (sel) renderEditor(); }
+      if (el.id==="era") {checkSel(); if(sel)renderEditor();}
+      if (/name$/.test(el.id)) { syncTagUI(); fillDesign(); if (sel) renderEditor(); }
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-l]"), function (el) {
@@ -2952,7 +3415,7 @@ details[open] summary { margin-bottom: 8px; }
     var h = el.closest && el.closest("[data-h]"); if (h) return h.dataset.h;
     var z = el.closest && el.closest("[data-z]"); return z ? z.dataset.z : null;
   }
-  preview.addEventListener("click", function (e) { var k = clickTarget(e.target); if (k) pick(k); });
+  preview.addEventListener("click", function (e) { var k = clickTarget(e.target); if (k) { e.preventDefault();pick(k); } });
   preview.addEventListener("keydown", function (e) {
     var k = clickTarget(e.target);
     if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(k); }
@@ -2965,7 +3428,7 @@ details[open] summary { margin-bottom: 8px; }
     sel = k; lookupMsg = ""; gyDraft = "";
     render(); renderEditor();
     var again = preview.querySelector(isHandKey(k) ? '[data-h="' + k + '"]' : '[data-z="' + k + '"]');
-    if (again) again.focus({ preventScroll: true });
+    if (again) (again.querySelector(".ygo-slot") || again).focus({ preventScroll: true });
     if (window.matchMedia("(max-width: 900px)").matches) $("#zone-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -2973,8 +3436,10 @@ details[open] summary { margin-bottom: 8px; }
   function flash(el, msg) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 2600); }
   function copy(text, ta, status) {
     var fallback = function () {
-      if (ta) { ta.focus(); ta.select(); }
+      var temp=!ta; if(temp){ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);}
+      ta.focus();ta.select();
       var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (temp && ok) ta.remove();else if(temp)ta.scrollIntoView();
       flash(status, ok ? "Copied." : "Selected: press Ctrl+C (or ⌘C) to copy.");
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { flash(status, "Copied."); }, fallback);
@@ -2996,10 +3461,10 @@ details[open] summary { margin-bottom: 8px; }
   $("#load-btn").addEventListener("click", function () {
     var st = $("#load-status");
     try {
-      state = parseBoard($("#load-in").value);
+      state = upgrade(parseBoard($("#load-in").value));
       if (/ygo-fl|ygo-row/.test($("#load-in").value) && site !== "fl") { site = "fl"; try { localStorage.setItem(SITE_KEY, site); } catch (e) { /* storage unavailable */ } syncSite(); }
       sel = null; lookupMsg = ""; fillSideInputs(); render(); renderEditor();
-      st.className = "hint ok"; st.textContent = "Loaded. Cards without their own info panel keep their name and stats, but not their level or text.";
+      st.className = "hint ok"; st.textContent = "Loaded. Secret cards remain anonymous. Cards without details keep only their visible information.";
     } catch (e) {
       st.className = "hint bad"; st.textContent = "That doesn’t look like a board from this builder. Paste the whole board code, from the first <div class=\"ygo-duel\"> to the end.";
     }
@@ -3025,6 +3490,7 @@ details[open] summary { margin-bottom: 8px; }
   var logStyle = document.createElement("style");
   logStyle.textContent = scoped.replace(/#workskin /g, "#workskin-log ");
   document.head.appendChild(logStyle);
+  var chainStyle=document.createElement("style");chainStyle.textContent=scoped.replace(/#workskin /g,"#chain-preview ");document.head.appendChild(chainStyle);
 
   /* ---------- Replay controls ---------- */
   var bm = $("#nexus-bm");

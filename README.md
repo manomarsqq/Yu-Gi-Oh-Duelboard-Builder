@@ -1,27 +1,37 @@
 # Duel Board Builder
 
-Make Yu-Gi-Oh! duel boards for your AO3 or fiction.live story by clicking and typing — no code to write.
+Open [index.html](index.html) in a browser to build a Yu-Gi-Oh! duel for AO3 or fiction.live. The editor saves your current board in that browser. Copy a scene before switching examples or replay steps.
 
-**Open the builder:**
+## Try the example
 
-## What it does
+1. Choose **Load the example duel**. Select Sogen, the green Field Spell in the middle of Joey’s hand.
+2. Choose **Play face-up in the Field Zone**. The hand shrinks, grassland replaces the black field, and both Warriors gain 200 ATK and DEF. Select the Field Zone and choose **Empty this zone** to remove the scenery and bonus.
+3. Turn on **Reader view**. Open a face-up card, Graveyard, Extra Deck or banished pile. Open a listed card to see its picture and details. Close the section with the same control. Switch Reader view off to edit again.
 
-- Shows the whole field: both duelists' LP, hands, Deck/Extra Deck/Graveyard piles, Monster, Spell & Trap, Field and Extra Monster Zones, phase and turn.
-- **Look up** fills in a card's type, attribute, level, ATK/DEF and text by name, from [YGOPRODeck](https://ygoprodeck.com/api-guide/)'s free card database, and its picture from [Cardsrealm](https://cardsrealm.com/en-us/api).
-- Cards in hand can be kept secret or **revealed** face-up.
+## Publishing on AO3
+
+1. Choose **AO3** and **Copy the Work Skin**. In *Dashboard → Skins → My Work Skins*, create a Work Skin or replace the previous builder CSS in your existing one. Preserve any unrelated rules you added. The stylesheet retains styling for older boards.
+2. Select the Work Skin on your work’s Edit page. Use **Copy board code** for each scene, then paste into the chapter editor in **HTML** mode. Leave blank lines between your prose and each block. Use Preview before posting.
+3. Check the chapter with and without creator styling. The field layout needs the Work Skin. Cards and piles use native expandable HTML, so the text still opens without JavaScript or hover. Remote pictures require a working host and the reader’s image settings must allow them.
+4. To continue the duel, paste the HTML into **Edit a board you made before**. A pasted scene restores what readers could see. Hidden identities stay in the browser draft only. Loading another board replaces that draft.
+
+## Setting the scene
+
+- **Board appearance** offers a black field, Battle City, Duel Academy and holographic accents. Choose classic DM / GX to hide both Extra Monster Zones. Switching back restores their draft contents. The classic export omits those zones’ cards.
+- **Field Spells** use the artwork area of the linked card image. Set a landscape URL in the Field Zone for a different crop or custom card. Automatic selection checks the bottom and top fields, then the partners. Choose a preferred field when multiple spells are active, or turn scenery off. Set cards do not reveal their scenery.
+- **Stats** show the current ATK in Attack Position or DEF in Defense Position. Green and red arrows mark changes. The details show both current and printed values. Each active Sogen adds 200 to Warriors and Beast-Warriors identified by the type line. You can disable this rule. Use **Current ATK** and **Current DEF** for other effects. Explicit current values override the automatic bonus. Replay stats come from the replay.
+- **Portraits and card sleeves** take direct image links for each duelist. Leave a sleeve blank to use the classic back.
+- **Visibility** is per card. Reveal individual hand cards, set cards face-down and mark pile entries as concealed, or enter a total larger than the visible list. The Main Deck shows a count. The export omits hidden names, pictures and effects. Check that your own chain descriptions and damage lines avoid spoilers.
+- **Card reveals** can be copied from a selected public card for use between paragraphs. Use **Highlight this card** to feature its details below the field.
+- **Chains** take one activation per line, optionally followed by a vertical bar and its result. The builder displays activation order and lists outcomes in reverse. Include the chain below the board or copy it separately. The author supplies the outcomes.
+- **Damage lines** preview LP before and after a change. Copy the line before applying the change to the board.
+
+## Other duel formats
+
+
 - **Tag Duels** (two against two): each team can share one field and Graveyard, with each partner's own Deck and Extra Deck beside their hand, or every duelist can have their own field. Each team can share its Life Points, or every duelist can have their own. The board marks whose turn it is.
 - **All against all:** four duelists, each with their own field, Life Points and colour.
 - **Dueling Nexus replays:** paste a replay link from duelingnexus.com and step through the duel (every summon, activation, attack and phase), copying a board for any moment. Card details and pictures are filled in automatically, and each Dueling Nexus account can be given the name to use in your story (remembered for later replays). If a link won't load, a *Copy from Dueling Nexus* bookmark can copy the replay from its page instead (in browsers that keep scripts as bookmarks, like Chrome).
-- **Graveyard, Extra Deck and banished lists:** readers point at or tap a Graveyard, Extra Deck or banished pile to see the cards in it, with pictures. A Graveyard lists its newest card first; for an Extra Deck you list only the cards readers should know about.
-- Real card pictures: on the field, as a pop-up when a reader points at a card, or in the info panel. The builder checks each picture link and explains what's wrong with a bad one.
-- Pointing at a card can swap the info panel to that card's details.
-- **Copy board code** gives you HTML to paste into your chapter (in AO3's HTML mode, or fiction.live's Source view). Paste a board back in to keep editing it next turn.
-- **Where you're posting** (AO3 or Fiction.live) at the top of the builder changes the board code and the steps to suit that site.
-
-## Using it on AO3
-
-1. **Once per work:** copy the Work Skin (the button in the builder, or `ao3-work-skin.css`), create it under *Dashboard → Skins → My Work Skins → Create Work Skin*, and select it on your work's Edit page.
-2. Build your board, press **Copy board code**, and paste it into your chapter with the editor in **HTML** mode.
 
 ## Using it on fiction.live
 
@@ -35,12 +45,21 @@ Fiction.live's editor breaks tables apart and cleans HTML out of a story's CSS, 
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The builder. Everything it needs is inside this one file. |
+| `index.html` | The builder. Open locally in a browser. Lookups and linked images use the internet. |
 | `ao3-work-skin.css` | The AO3 Work Skin, with comments explaining every part. The builder makes fiction.live's copy from it. |
-| `duel-board-template.html` | A hand-written, commented example board, for anyone who wants to edit the HTML directly. |
+| `duel-board-template.html` | The original annotated template, kept for older chapters. |
+| `sogen-example.html` | Current AO3 chapter fragment with Sogen in play. Paste it in HTML mode or load it back into the builder. |
 
 ## Pictures
 
 AO3 can't store images, so boards link to pictures hosted elsewhere. **Look up** fills in the card's picture link from Cardsrealm's image server for you.
 
 To use a different picture, upload it to an image host and paste the **direct** link (it usually ends in `.png` or `.jpg`). YGOPRODeck asks people not to link its card pictures directly, so save those and re-host them instead.
+
+New cards can use **Look up** for data from [YGOPRODeck](https://ygoprodeck.com/api-guide/) and art from [Cardsrealm](https://cardsrealm.com/en-us/api). For a custom card, enter the name, type, text and image link yourself. Pile editors also offer **Add custom card**. The sample uses [linked card images](https://github.com/Karvp/ygocards) and a [spiral back](https://github.com/RedRaptor10/ygopro-classic). Like all remote pictures, they depend on their hosts.
+
+## Maintenance
+
+Keep the contents of `ao3-work-skin.css` identical to the embedded `skin-css` block in `index.html`. AO3 adds the `#workskin` prefix. The first 19 sections preserve existing chapters. The night board uses section 20 in addition to those rules.
+
+When changing the exporter, check the [chapter HTML filter](https://github.com/otwcode/otwarchive/blob/master/config/initializers/gem-plugin_config/sanitizer_config.rb), [paragraph conversion](https://github.com/otwcode/otwarchive/blob/master/lib/paragraph_maker.rb), [CSS cleaner](https://github.com/otwcode/otwarchive/blob/master/lib/css_cleaner.rb) and [Work Skin rules](https://github.com/otwcode/otwarchive/blob/master/app/models/work_skin.rb). Test a saved board after filtering and re-import it. Check that private names, face-down artwork and hidden effects never reach the exported markup.
