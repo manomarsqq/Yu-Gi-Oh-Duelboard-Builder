@@ -921,9 +921,9 @@
    19. FICTION.LIVE
    The same stylesheet works on fiction.live: paste it into your story's
    CSS page (your story's address with /css at the end; scripting must
-   be on in Story Settings). Use the builder's "Copy the story CSS",
-   which leaves out these comments: fiction.live mangles anything in
-   them that looks like HTML. Fiction.live's editor breaks tables apart,
+   be on in Story Settings). Use the builder's "Copy the story CSS", which
+   also writes the colours so that fiction.live doesn't tie them to
+   light or dark mode. Fiction.live's editor breaks tables apart,
    so a board made for fiction.live builds the field from divs instead,
    and has ygo-fl on the board:
      <div class="ygo-duel ygo-fl"> ...
@@ -944,7 +944,7 @@
 .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell .ygo-pop { right: auto; left: 0.8em; }
 /* Posting drops each picture's alt text, so a picture card carries its
    name in a hidden strip (for loading the board back into the builder). */
-.ygo-duel .ygo-fl-name { display: none; }
+.ygo-duel.ygo-fl .ygo-fl-name { display: none; }
 /* The editor wraps loose text and small parts in paragraphs. These make
    the paragraphs invisible to the layout, so the parts sit as if the
    paragraph wasn't there. */
@@ -959,9 +959,8 @@
 /* ...but a Defense Position picture keeps the margins that centre it
    once it's turned (section 13). */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic img { margin: -15.625% 0 0 15.625%; }
-/* Fiction.live runs a story's CSS through an HTML cleaner that turns
-   ">" into "&gt;", so its copy of this stylesheet (from the builder)
-   has no comments and no ">". There, section 13's turned picture for a
+/* Fiction.live's copy of this stylesheet (from the builder) has no
+   comments and no ">". There, section 13's turned picture for a
    Defense Position card reaches every picture inside the card, so keep
    the pop-up's and the info panel's pictures upright. */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
@@ -1171,6 +1170,13 @@
 .ygo-night .ygo-terrain .ygo-zone { background: rgba(0,0,0,0.42); }
 .ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
 .ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
+.ygo-night .ygo-fl-pick:hover .ygo-slot .ygo-pop { display: none; }
+/* On fiction.live each picture sits in a <figure>, and section 19 resets both. Let scenery run past
+   the edges of its mat, and keep portraits and pile thumbnails on the same line as the name. */
+.ygo-night.ygo-fl.ygo-fl .ygo-scenery img { max-width: none; }
+.ygo-night.ygo-fl .ygo-pname figure, .ygo-night.ygo-fl .ygo-gy-card .ygo-fl-trigger figure, .ygo-night.ygo-fl .ygo-secret figure { display: inline; }
+.ygo-night.ygo-fl.ygo-fl .ygo-portrait { margin: 0 0.3em; }
+.ygo-night .ygo-gy-card .ygo-fl-trigger { display: flex; align-items: center; }
 
 
 /* The scoreboard already carries the turn in one-on-one duels. */

@@ -1241,9 +1241,9 @@ details[open] summary { margin-bottom: 8px; }
    19. FICTION.LIVE
    The same stylesheet works on fiction.live: paste it into your story's
    CSS page (your story's address with /css at the end; scripting must
-   be on in Story Settings). Use the builder's "Copy the story CSS",
-   which leaves out these comments: fiction.live mangles anything in
-   them that looks like HTML. Fiction.live's editor breaks tables apart,
+   be on in Story Settings). Use the builder's "Copy the story CSS", which
+   also writes the colours so that fiction.live doesn't tie them to
+   light or dark mode. Fiction.live's editor breaks tables apart,
    so a board made for fiction.live builds the field from divs instead,
    and has ygo-fl on the board:
      <div class="ygo-duel ygo-fl"> ...
@@ -1264,7 +1264,7 @@ details[open] summary { margin-bottom: 8px; }
 .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell + .ygo-cell .ygo-pop { right: auto; left: 0.8em; }
 /* Posting drops each picture's alt text, so a picture card carries its
    name in a hidden strip (for loading the board back into the builder). */
-.ygo-duel .ygo-fl-name { display: none; }
+.ygo-duel.ygo-fl .ygo-fl-name { display: none; }
 /* The editor wraps loose text and small parts in paragraphs. These make
    the paragraphs invisible to the layout, so the parts sit as if the
    paragraph wasn't there. */
@@ -1279,9 +1279,8 @@ details[open] summary { margin-bottom: 8px; }
 /* ...but a Defense Position picture keeps the margins that centre it
    once it's turned (section 13). */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic img { margin: -15.625% 0 0 15.625%; }
-/* Fiction.live runs a story's CSS through an HTML cleaner that turns
-   ">" into "&gt;", so its copy of this stylesheet (from the builder)
-   has no comments and no ">". There, section 13's turned picture for a
+/* Fiction.live's copy of this stylesheet (from the builder) has no
+   comments and no ">". There, section 13's turned picture for a
    Defense Position card reaches every picture inside the card, so keep
    the pop-up's and the info panel's pictures upright. */
 .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-pop img, .ygo-duel.ygo-fl .ygo-def.ygo-pic .ygo-spot img { width: 100%; margin: 0; transform: rotate(0deg); }
@@ -1491,6 +1490,13 @@ details[open] summary { margin-bottom: 8px; }
 .ygo-night .ygo-terrain .ygo-zone { background: rgba(0,0,0,0.42); }
 .ygo-night .ygo-fl-pick .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick .ygo-spot { display: none; }
 .ygo-night .ygo-fl-pick:hover .ygo-open, .ygo-night .ygo-gy-card.ygo-fl-pick:hover .ygo-spot { display: block; }
+.ygo-night .ygo-fl-pick:hover .ygo-slot .ygo-pop { display: none; }
+/* On fiction.live each picture sits in a <figure>, and section 19 resets both. Let scenery run past
+   the edges of its mat, and keep portraits and pile thumbnails on the same line as the name. */
+.ygo-night.ygo-fl.ygo-fl .ygo-scenery img { max-width: none; }
+.ygo-night.ygo-fl .ygo-pname figure, .ygo-night.ygo-fl .ygo-gy-card .ygo-fl-trigger figure, .ygo-night.ygo-fl .ygo-secret figure { display: inline; }
+.ygo-night.ygo-fl.ygo-fl .ygo-portrait { margin: 0 0.3em; }
+.ygo-night .ygo-gy-card .ygo-fl-trigger { display: flex; align-items: center; }
 
 
 /* The scoreboard already carries the turn in one-on-one duels. */
@@ -2013,7 +2019,7 @@ details[open] summary { margin-bottom: 8px; }
       if (m) input[m[1]] = m[2];
     });
     var image = duel.querySelector(".ygo-playmat");
-    if (image) input.photo = image.getAttribute("title");
+    if (image) input.photo = stashed(image);
     s.paints = {};
     s.paints[s.theme] = safePaint(input);
   }
@@ -2130,7 +2136,7 @@ details[open] summary { margin-bottom: 8px; }
     setPaint(d.paint);
   });
   $("#paint-reset").addEventListener("click",function () { setPaint({}); });
-  $("#paint-copy").addEventListener("click",function () { copy(paintCSS(paintFor(state)),null,$("#paint-status")); });
+  $("#paint-copy").addEventListener("click",function () { var css = paintCSS(paintFor(state)); copy(site === "fl" ? flCSS(css) : css,null,$("#paint-status")); });
   library();
 
   function setPaint(p, editing) {
@@ -2637,6 +2643,7 @@ details[open] summary { margin-bottom: 8px; }
      and breaks apart a span that holds other spans. So a board for fiction.live builds the field
      from divs (ygo-row, ygo-cell) and turns every span that holds other parts into a div.
      ygo-fl on the board switches on the matching rules (section 19 of the Work Skin). */
+  function stashed(el) { return el ? el.getAttribute("title") || el.getAttribute("data-ygo-url") || "" : ""; }
   function toFL(html) {
     var doc = new DOMParser().parseFromString("<body>" + html + "</body>", "text/html");
     function swap(el, tag, cls) {
@@ -2670,17 +2677,55 @@ details[open] summary { margin-bottom: 8px; }
     /* The editor also merges spans that sit side by side with the same class into one, so six
        card backs in a hand would become one. Hand cards are divs on fiction.live. */
     Array.prototype.forEach.call(doc.body.querySelectorAll("span.ygo-mini"), function (s) { swap(s, "div"); });
+    /* Posting can throw away a span with nothing but a space in it (an LP bar, an empty zone, a
+       tower in the skyline). A div is kept. */
+    Array.prototype.forEach.call(doc.body.querySelectorAll("span"), function (s) {
+      if (!s.children.length && !s.textContent.replace(/\u00a0/g, " ").trim()) swap(s, "div");
+    });
+    /* Titles are dropped too, but data-* is kept. These hold the picture links (playmat, card
+       backs, landscapes) needed for loading the board back in. */
+    Array.prototype.forEach.call(doc.body.querySelectorAll(".ygo-custom[title], .ygo-landscape[title]"), function (el) {
+      el.setAttribute("data-ygo-url", el.getAttribute("title"));
+      el.removeAttribute("title");
+    });
     Array.from(doc.querySelectorAll("summary,details")).reverse().forEach(function(el){swap(el,"div",el.tagName==="SUMMARY"?"ygo-fl-trigger":"ygo-fl-pick");});
     var duel = doc.body.querySelector(".ygo-duel"); if (duel) duel.classList.add("ygo-fl");
     return doc.body.innerHTML;
   }
   var SITE_KEY = "ygo-duel-builder-site", site = "ao3";
   try { if (localStorage.getItem(SITE_KEY) === "fl") site = "fl"; } catch (e) { /* storage unavailable */ }
-  /* Fiction.live runs a story's CSS through an HTML cleaner: it deletes anything that looks like
-     a tag (the Work Skin's comments show HTML examples) and turns ">" into "&gt;", breaking the rule.
-     So its copy has no comments, and "A > B" becomes "A B" (section 19 of the skin keeps that safe). */
+  /* Fiction.live sorts a story's colours into light and dark mode. A rule that sets a strong text
+     colour without a background, or a background without a text colour, only works in the mode it
+     thinks suits it, and there it outranks the other rules. A board brings its own background, so
+     its colours must hold in every mode. Colours written like this are left alone:
+     background: #111 none, and color: color-mix(in srgb, #fff 100%, #fff). */
+  function steadyColours(css) {
+    return css.replace(/\{([^{}]*)\}/g, function (all, body) {
+      var parts = body.split(";"), text = false, solid = false, image = false;
+      var KEYWORD = /^(none|transparent|inherit|initial|unset|currentcolor)$/i;
+      var read = function (part) {
+        var m = part.match(/^\s*(color|background(?:-color)?)\s*:\s*([\s\S]*?)\s*$/i);
+        return m && { key: m[1].toLowerCase(), value: m[2] };
+      };
+      parts.forEach(function (part) {
+        var d = read(part); if (!d) return;
+        if (d.key === "color") text = true;
+        else if (/gradient\(|url\(/i.test(d.value)) image = true;
+        else if (!KEYWORD.test(d.value)) solid = true;
+      });
+      return "{" + parts.map(function (part) {
+        var d = read(part); if (!d || KEYWORD.test(d.value)) return part;
+        if (d.key === "color") return solid || image ? part : part.replace(d.value, function (v) { return "color-mix(in srgb, " + v + " 100%, " + v + ")"; });
+        return text || image ? part : part.replace(/background(?:-color)?(\s*:)/i, "background$1").replace(/\s*$/, " none$&");
+      }).join(";") + "}";
+    });
+  }
+  /* A story's CSS used to go through an HTML cleaner that deleted anything that looks like a tag
+     (the Work Skin's comments show HTML examples) and turned ">" into "&gt;". It keeps ">" now, but
+     this copy still has no comments and no ">" ("A > B" becomes "A B", which section 19 of the skin
+     keeps safe), so it works either way. */
   function flCSS(css) {
-    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*>\s*/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim() + "\n";
+    return steadyColours(css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*>\s*/g, " ")).replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim() + "\n";
   }
   function skinCode() {
     var extra = libraryCSS();
@@ -2873,7 +2918,7 @@ details[open] summary { margin-bottom: 8px; }
   function parseReading(el,c) {
     var pick=el.closest(".ygo-pick"), panel=pick && pick.querySelector(".ygo-reading");
     var bg=el.querySelector(".ygo-landscape");
-    if (bg) c.landscape=picture(bg.getAttribute("title"));
+    if (bg) c.landscape=picture(stashed(bg));
     c.hover=!!panel;
     if (panel) fillFromSpot(c,panel);
     else {
@@ -2897,7 +2942,7 @@ details[open] summary { margin-bottom: 8px; }
     inPlay(s).forEach(function(who){
       var portrait=duel.querySelector(".ygo-portrait-"+who), back=duel.querySelector(".ygo-custom-"+who);
       s[who].portrait=portrait?picture(portrait.getAttribute("src")):"";
-      s[who].sleeve=back?picture(back.getAttribute("title")):"";
+      s[who].sleeve=back?picture(stashed(back)):"";
     });
     var steps=Array.from(duel.querySelectorAll(".ygo-link-step"));
     s.chain=steps.reverse().map(function(el){
@@ -2948,7 +2993,7 @@ details[open] summary { margin-bottom: 8px; }
     var d=e.target.dataset;if (d.art) { state[d.who][d.art]=e.target.value;render(); }
   });
   $("#chain").addEventListener("input",function(){state.chain=this.value;render();});
-  $("#copy-chain").addEventListener("click",function(){copy(chainHTML(state),null,$("#chain-status"));});
+  $("#copy-chain").addEventListener("click",function(){var markup=chainHTML(state);copy(site==="fl"?toFL(markup):markup,null,$("#chain-status"));});
   function copyReveal(status){
     var c=revealCard(); if (!c) return;
     var markup='<div class="ygo-reveal">'+spotHTML(c)+'</div>';

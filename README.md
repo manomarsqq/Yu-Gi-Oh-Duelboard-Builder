@@ -49,7 +49,7 @@ Open [index.html](index.html) in a browser to build a Yu-Gi-Oh! duel for AO3 or 
 2. **Once per story:** turn on **scripting** in your story's Story Settings (fiction.live only uses a story's CSS while it's on). Open your story's CSS page by adding `/css` to the end of the story's address, press **Copy the story CSS** in the builder, and paste it into the box. It saves by itself.
 3. Build your board, press **Copy board code**, click **Source** in the update editor's toolbar, paste, click **Source** again, and post the update.
 
-Fiction.live's editor breaks tables apart and cleans HTML out of a story's CSS, so its board code builds the field from divs and its stylesheet has no comments. Use the builder's fiction.live versions rather than the AO3 ones.
+Fiction.live's editor breaks tables apart, so its board code builds the field from divs. The site also ties single colors in a story's CSS to light or dark mode, so the builder writes its stylesheet's colors in a form that holds in both. Use the builder's fiction.live versions rather than the AO3 ones, and paste the story CSS again after updating the builder. Card and pile details open on hover there.
 
 ## Files
 
